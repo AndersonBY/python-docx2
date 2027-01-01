@@ -11,7 +11,13 @@ from typing_extensions import TypeAlias
 from docx.enum.section import WD_HEADER_FOOTER, WD_ORIENTATION, WD_SECTION_START
 from docx.oxml.ns import nsmap
 from docx.oxml.shared import CT_OnOff
-from docx.oxml.simpletypes import ST_SignedTwipsMeasure, ST_TwipsMeasure, XsdString
+from docx.oxml.simpletypes import (
+    ST_DecimalNumber,
+    ST_OnOff,
+    ST_SignedTwipsMeasure,
+    ST_TwipsMeasure,
+    XsdString,
+)
 from docx.oxml.table import CT_Tbl
 from docx.oxml.text.paragraph import CT_P
 from docx.oxml.xmlchemy import (
@@ -97,11 +103,26 @@ class CT_PageSz(BaseOxmlElement):
     )
 
 
+class CT_Cols(BaseOxmlElement):
+    """``<w:cols>`` element, defining the text columns in a section."""
+
+    num: int | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+        "w:num", ST_DecimalNumber
+    )
+    space: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+        "w:space", ST_TwipsMeasure
+    )
+    sep: bool | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+        "w:sep", ST_OnOff
+    )
+
+
 class CT_SectPr(BaseOxmlElement):
     """`w:sectPr` element, the container element for section properties."""
 
     get_or_add_pgMar: Callable[[], CT_PageMar]
     get_or_add_pgSz: Callable[[], CT_PageSz]
+    get_or_add_cols: Callable[[], CT_Cols]
     get_or_add_titlePg: Callable[[], CT_OnOff]
     get_or_add_type: Callable[[], CT_SectType]
     _add_footerReference: Callable[[], CT_HdrFtrRef]
@@ -141,6 +162,9 @@ class CT_SectPr(BaseOxmlElement):
     )
     pgMar: CT_PageMar | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
         "w:pgMar", successors=_tag_seq[5:]
+    )
+    cols: CT_Cols | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+        "w:cols", successors=_tag_seq[10:]
     )
     titlePg: CT_OnOff | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
         "w:titlePg", successors=_tag_seq[14:]
@@ -192,6 +216,38 @@ class CT_SectPr(BaseOxmlElement):
         cloned_sectPr = deepcopy(self)
         cloned_sectPr.attrib.clear()
         return cloned_sectPr
+
+    @property
+    def column_count(self) -> int:
+        """Number of text columns in this section, defaulting to one."""
+        cols = self.cols
+        return 1 if cols is None or cols.num is None else cols.num
+
+    @column_count.setter
+    def column_count(self, value: int):
+        if value < 1:
+            raise ValueError("column_count must be at least 1")
+        self.get_or_add_cols().num = value
+
+    @property
+    def column_separator(self) -> bool:
+        """Whether a vertical separator line is drawn between text columns."""
+        cols = self.cols
+        return False if cols is None or cols.sep is None else cols.sep
+
+    @column_separator.setter
+    def column_separator(self, value: bool):
+        self.get_or_add_cols().sep = value
+
+    @property
+    def column_spacing(self) -> Length | None:
+        """Spacing between text columns, or |None| when no spacing is specified."""
+        cols = self.cols
+        return None if cols is None else cols.space
+
+    @column_spacing.setter
+    def column_spacing(self, value: Length | None):
+        self.get_or_add_cols().space = value
 
     @property
     def footer(self) -> Length | None:

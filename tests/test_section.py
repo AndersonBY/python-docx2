@@ -138,6 +138,110 @@ class DescribeSection:
         assert different_first_page_header_footer is expected_value
 
     @pytest.mark.parametrize(
+        ("sectPr_cxml", "expected_value"),
+        [
+            ("w:sectPr", 1),
+            ("w:sectPr/w:cols", 1),
+            ("w:sectPr/w:cols{w:num=3}", 3),
+        ],
+    )
+    def it_knows_its_column_count(
+        self, sectPr_cxml: str, expected_value: int, document_part_: Mock
+    ):
+        sectPr = cast(CT_SectPr, element(sectPr_cxml))
+        section = Section(sectPr, document_part_)
+
+        assert section.column_count == expected_value
+
+    @pytest.mark.parametrize(
+        ("value", "expected_cxml"),
+        [
+            (1, "w:sectPr/w:cols{w:num=1}"),
+            (3, "w:sectPr/w:cols{w:num=3}"),
+        ],
+    )
+    def it_can_change_its_column_count(self, value: int, expected_cxml: str, document_part_: Mock):
+        sectPr = cast(CT_SectPr, element("w:sectPr"))
+        section = Section(sectPr, document_part_)
+
+        section.column_count = value
+
+        assert sectPr.xml == xml(expected_cxml)
+
+    def it_rejects_a_column_count_less_than_one(self, document_part_: Mock):
+        section = Section(cast(CT_SectPr, element("w:sectPr")), document_part_)
+
+        with pytest.raises(ValueError, match="at least 1"):
+            section.column_count = 0
+
+    @pytest.mark.parametrize(
+        ("sectPr_cxml", "expected_value"),
+        [
+            ("w:sectPr", None),
+            ("w:sectPr/w:cols", None),
+            ("w:sectPr/w:cols{w:space=720}", Inches(0.5)),
+        ],
+    )
+    def it_knows_its_column_spacing(
+        self, sectPr_cxml: str, expected_value: Length | None, document_part_: Mock
+    ):
+        sectPr = cast(CT_SectPr, element(sectPr_cxml))
+        section = Section(sectPr, document_part_)
+
+        assert section.column_spacing == expected_value
+
+    @pytest.mark.parametrize(
+        ("value", "expected_cxml"),
+        [
+            (None, "w:sectPr/w:cols"),
+            (Inches(0.5), "w:sectPr/w:cols{w:space=720}"),
+        ],
+    )
+    def it_can_change_its_column_spacing(
+        self, value: Length | None, expected_cxml: str, document_part_: Mock
+    ):
+        sectPr = cast(CT_SectPr, element("w:sectPr"))
+        section = Section(sectPr, document_part_)
+
+        section.column_spacing = value
+
+        assert sectPr.xml == xml(expected_cxml)
+
+    @pytest.mark.parametrize(
+        ("sectPr_cxml", "expected_value"),
+        [
+            ("w:sectPr", False),
+            ("w:sectPr/w:cols", False),
+            ("w:sectPr/w:cols{w:sep=1}", True),
+            ("w:sectPr/w:cols{w:sep=0}", False),
+        ],
+    )
+    def it_knows_its_column_separator(
+        self, sectPr_cxml: str, expected_value: bool, document_part_: Mock
+    ):
+        sectPr = cast(CT_SectPr, element(sectPr_cxml))
+        section = Section(sectPr, document_part_)
+
+        assert section.column_separator is expected_value
+
+    @pytest.mark.parametrize(
+        ("value", "expected_cxml"),
+        [
+            (True, "w:sectPr/w:cols{w:sep=1}"),
+            (False, "w:sectPr/w:cols{w:sep=0}"),
+        ],
+    )
+    def it_can_change_its_column_separator(
+        self, value: bool, expected_cxml: str, document_part_: Mock
+    ):
+        sectPr = cast(CT_SectPr, element("w:sectPr"))
+        section = Section(sectPr, document_part_)
+
+        section.column_separator = value
+
+        assert sectPr.xml == xml(expected_cxml)
+
+    @pytest.mark.parametrize(
         ("sectPr_cxml", "value", "expected_cxml"),
         [
             ("w:sectPr", True, "w:sectPr/w:titlePg"),

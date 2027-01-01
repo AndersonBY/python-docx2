@@ -46,6 +46,33 @@ class Section:
         self._sectPr.bottom_margin = value
 
     @property
+    def column_count(self) -> int:
+        """Number of text columns in this section. Read/write, minimum value is 1."""
+        return self._sectPr.column_count
+
+    @column_count.setter
+    def column_count(self, value: int):
+        self._sectPr.column_count = value
+
+    @property
+    def column_separator(self) -> bool:
+        """True when a vertical separator line is drawn between text columns."""
+        return self._sectPr.column_separator
+
+    @column_separator.setter
+    def column_separator(self, value: bool):
+        self._sectPr.column_separator = value
+
+    @property
+    def column_spacing(self) -> Length | None:
+        """Spacing between text columns, in EMU, or None when unspecified."""
+        return self._sectPr.column_spacing
+
+    @column_spacing.setter
+    def column_spacing(self, value: Length | None):
+        self._sectPr.column_spacing = value
+
+    @property
     def different_first_page_header_footer(self) -> bool:
         """True if this section displays a distinct first-page header and footer.
 

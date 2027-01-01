@@ -64,8 +64,8 @@ Section properties
 
 .. currentmodule:: docx.section
 
-The |Section| object has eleven properties that allow page layout settings to
-be discovered and specified.
+The |Section| object has properties that allow page layout settings to be
+discovered and specified.
 
 
 Section start type
@@ -119,3 +119,17 @@ determine where text appears on the page::
     >>> section.right_margin = Inches(1)
     >>> section.left_margin, section.right_margin
     (1371600, 914400)
+
+
+Text columns
+~~~~~~~~~~~~
+
+Text can flow through multiple columns within a section. The number of columns,
+the space between them, and the separator line can be configured independently::
+
+    >>> section.column_count = 2
+    >>> section.column_spacing = Inches(0.5)
+    >>> section.column_separator = True
+
+``column_count`` must be at least 1. ``column_spacing`` is a |Length| value or
+``None`` when no spacing is specified. ``column_separator`` is a boolean.

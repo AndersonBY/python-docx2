@@ -3,6 +3,12 @@
 Release History
 ---------------
 
+1.2.18 (2027-01-01)
++++++++++++++++++++
+
+- Add section properties for text column count, spacing, and separator lines.
+
+
 1.2.17 (2027-01-01)
 +++++++++++++++++++
 
