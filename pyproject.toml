@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0.0"]
+requires = ["setuptools>=77.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,61 +9,83 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.7",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Office/Business :: Office Suites",
     "Topic :: Software Development :: Libraries",
 ]
 dependencies = [
-    "lxml>=3.1.0",
+    "lxml>=6.2.1",
     "typing_extensions>=4.9.0",
 ]
 description = "Create, read, and update Microsoft Word .docx files."
 dynamic = ["version"]
 keywords = ["docx", "office", "openxml", "word"]
-license = { text = "MIT" }
+license = "MIT"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.12"
+
+[project.optional-dependencies]
+docs = [
+    "sphinx>=8.2,<10",
+    "sphinx-rtd-theme>=3.0,<4",
+]
 
 [dependency-groups]
-dev = [
-    "Jinja2==2.11.3",
-    "MarkupSafe==0.23",
-    "Sphinx==1.8.6",
-    "alabaster<0.7.14",
+test = [
     "behave>=1.2.6",
     "pyparsing>=3.2.3",
-    "pyright>=1.1.401",
     "pytest>=8.4.0",
+    "pytest-cov>=6.2.1",
+    "pytest-xdist>=3.8.0",
+]
+
+lint = [
     "ruff>=0.11.13",
-    "tox>=4.26.0",
-    "twine>=6.1.0",
+]
+
+typecheck = [
+    "pyright>=1.1.401",
     "types-lxml-multi-subclass>=2025.3.30",
 ]
 
+docs = [
+    "sphinx>=8.2,<10",
+    "sphinx-rtd-theme>=3.0,<4",
+]
+
+build = [
+    "build>=1.2",
+    "twine>=6.1.0",
+]
+
+dev = [
+    {include-group = "test"},
+    {include-group = "lint"},
+    {include-group = "typecheck"},
+    {include-group = "docs"},
+    {include-group = "build"},
+]
+
 [project.urls]
-Changelog = "https://github.com/python-openxml/python-docx/blob/master/HISTORY.rst"
+Changelog = "https://github.com/AndersonBY/python-docx/blob/master/HISTORY.rst"
 Documentation = "https://python-docx.readthedocs.org/en/latest/"
-Homepage = "https://github.com/python-openxml/python-docx"
-Repository = "https://github.com/python-openxml/python-docx"
+Homepage = "https://github.com/AndersonBY/python-docx"
+Repository = "https://github.com/AndersonBY/python-docx"
 
 [tool.pyright]
 include = ["src/docx", "tests"]
 pythonPlatform = "All"
-pythonVersion = "3.9"
+pythonVersion = "3.12"
 reportImportCycles = false
 reportUnnecessaryCast = true
 reportUnnecessaryTypeIgnoreComment = true
 stubPath = "./typings"
 typeCheckingMode = "strict"
-verboseOutput = true
 venvPath = "."
 venv = ".venv"
 
@@ -87,7 +109,6 @@ norecursedirs = [
     ".git",
     "ref",
     "_scratch",
-    ".tox",
 ]
 python_files = ["test_*.py"]
 python_classes = ["Test", "Describe"]
@@ -96,7 +117,7 @@ python_functions = ["it_", "its_", "they_", "and_", "but_"]
 [tool.ruff]
 exclude = []
 line-length = 100
-target-version = "py38"
+target-version = "py312"
 
 [tool.ruff.lint]
 ignore = [

@@ -1,10 +1,12 @@
 """Provides a general interface to a `physical` OPC package, such as a zip file."""
 
 import os
-from zipfile import ZIP_DEFLATED, ZipFile, is_zipfile
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, is_zipfile
 
 from docx.opc.exceptions import PackageNotFoundError
 from docx.opc.packuri import CONTENT_TYPES_URI
+
+_PRECOMPRESSED_MEDIA_EXTENSIONS = frozenset(("gif", "jpeg", "jpg", "png", "webp"))
 
 
 class PhysPkgReader:
@@ -116,4 +118,7 @@ class _ZipPkgWriter(PhysPkgWriter):
     def write(self, pack_uri, blob):
         """Write `blob` to this zip package with the membername corresponding to
         `pack_uri`."""
-        self._zipf.writestr(pack_uri.membername, blob)
+        compression = (
+            ZIP_STORED if pack_uri.ext.lower() in _PRECOMPRESSED_MEDIA_EXTENSIONS else ZIP_DEFLATED
+        )
+        self._zipf.writestr(pack_uri.membername, blob, compress_type=compression)

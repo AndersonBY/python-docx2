@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, List
 
+from docx.oxml.ns import qn
 from docx.oxml.simpletypes import ST_OnOff, ST_String, XsdString
 from docx.oxml.text.run import CT_R
 from docx.oxml.xmlchemy import (
@@ -11,6 +12,8 @@ from docx.oxml.xmlchemy import (
     OptionalAttribute,
     ZeroOrMore,
 )
+
+_W_R = qn("w:r")
 
 if TYPE_CHECKING:
     from docx.oxml.text.pagebreak import CT_LastRenderedPageBreak
@@ -42,4 +45,4 @@ class CT_Hyperlink(BaseOxmlElement):
 
         `CT_Hyperlink` stores the hyperlink-text as one or more `w:r` children.
         """
-        return "".join(r.text for r in self.xpath("w:r"))
+        return "".join(child.text for child in self if child.tag == _W_R)

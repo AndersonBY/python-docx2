@@ -12,6 +12,17 @@ from docx.oxml.text.font import CT_RPr
 from docx.oxml.xmlchemy import BaseOxmlElement, OptionalAttribute, ZeroOrMore, ZeroOrOne
 from docx.shared import TextAccumulator
 
+_TEXT_CONTENT_TAGS = frozenset(
+    {
+        qn("w:br"),
+        qn("w:cr"),
+        qn("w:noBreakHyphen"),
+        qn("w:ptab"),
+        qn("w:t"),
+        qn("w:tab"),
+    }
+)
+
 if TYPE_CHECKING:
     from docx.oxml.shape import CT_Anchor, CT_Inline
     from docx.oxml.text.pagebreak import CT_LastRenderedPageBreak
@@ -133,9 +144,7 @@ class CT_R(BaseOxmlElement):
         Inner-content child elements like `w:tab` are translated to their text
         equivalent.
         """
-        return "".join(
-            str(e) for e in self.xpath("w:br | w:cr | w:noBreakHyphen | w:ptab | w:t | w:tab")
-        )
+        return "".join(str(child) for child in self if child.tag in _TEXT_CONTENT_TAGS)
 
     @text.setter
     def text(self, text: str):  # pyright: ignore[reportIncompatibleMethodOverride]

@@ -2,7 +2,7 @@
 
 import hashlib
 import io
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 import pytest
 
@@ -159,6 +159,25 @@ class DescribeZipPkgWriter:
         zipf.close()
         retrieved_blob_sha1 = hashlib.sha1(retrieved_blob).hexdigest()
         assert retrieved_blob_sha1 == written_blob_sha1
+
+    @pytest.mark.parametrize(
+        ("pack_uri", "expected_compression"),
+        [
+            (PackURI("/word/media/image1.png"), ZIP_STORED),
+            (PackURI("/word/media/image2.jpeg"), ZIP_STORED),
+            (PackURI("/word/document.xml"), ZIP_DEFLATED),
+        ],
+    )
+    def it_uses_media_appropriate_compression(self, pkg_file, pack_uri, expected_compression):
+        pkg_writer = PhysPkgWriter(pkg_file)
+        pkg_writer.write(pack_uri, b"package content")
+        pkg_writer.close()
+
+        zipf = ZipFile(pkg_file, "r")
+        compression = zipf.getinfo(pack_uri.membername).compress_type
+        zipf.close()
+
+        assert compression == expected_compression
 
     # fixtures ---------------------------------------------
 

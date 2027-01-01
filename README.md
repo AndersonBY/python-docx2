@@ -4,6 +4,8 @@
 
 ## Installation
 
+Python 3.12 or newer is required.
+
 ```
 pip install python-docx
 ```

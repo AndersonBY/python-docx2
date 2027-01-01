@@ -1,10 +1,14 @@
 /build/
 .coverage
 /dist/
-/docs/.build/
+/docs/_build/
 /src/*.egg-info
 *.pyc
 .pytest_cache/
 _scratch/
 Session.vim
-/.tox/
+.venv/
+.ruff_cache/
+.pyright/
+.mypy_cache/
+*.egg-info/
