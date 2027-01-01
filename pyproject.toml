@@ -72,10 +72,10 @@ dev = [
 ]
 
 [project.urls]
-Changelog = "https://github.com/AndersonBY/python-docx/blob/master/HISTORY.rst"
+Changelog = "https://github.com/AndersonBY/python-docx2/blob/master/HISTORY.rst"
 Documentation = "https://python-docx.readthedocs.org/en/latest/"
-Homepage = "https://github.com/AndersonBY/python-docx"
-Repository = "https://github.com/AndersonBY/python-docx"
+Homepage = "https://github.com/AndersonBY/python-docx2"
+Repository = "https://github.com/AndersonBY/python-docx2"
 
 [tool.pyright]
 include = ["src/docx", "tests"]
