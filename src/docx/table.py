@@ -343,7 +343,7 @@ class _Column(Parented):
     @property
     def cells(self) -> tuple[_Cell, ...]:
         """Sequence of |_Cell| instances corresponding to cells in this column."""
-        return tuple(self.table.column_cells(self._index))
+        return tuple(self.table.column_cells(self.index))
 
     @property
     def table(self) -> Table:
@@ -360,9 +360,13 @@ class _Column(Parented):
         self._gridCol.w = value
 
     @property
-    def _index(self):
+    def index(self) -> int:
         """Index of this column in its table, starting from zero."""
         return self._gridCol.gridCol_idx
+
+    @property
+    def _index(self):
+        return self.index
 
 
 class _Columns(Parented):
@@ -520,9 +524,13 @@ class _Row(Parented):
         return self._parent.table
 
     @property
-    def _index(self) -> int:
+    def index(self) -> int:
         """Index of this row in its table, starting from zero."""
         return self._tr.tr_idx
+
+    @property
+    def _index(self) -> int:
+        return self.index
 
 
 class _Rows(Parented):

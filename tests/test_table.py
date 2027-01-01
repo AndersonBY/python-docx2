@@ -582,9 +582,9 @@ class Describe_Cell:
 class Describe_Column:
     """Unit-test suite for `docx.table._Cell` objects."""
 
-    def it_provides_access_to_its_cells(self, _index_prop_: Mock, table_prop_: Mock, table_: Mock):
+    def it_provides_access_to_its_cells(self, index_prop_: Mock, table_prop_: Mock, table_: Mock):
         table_prop_.return_value = table_
-        _index_prop_.return_value = 4
+        index_prop_.return_value = 4
         column = _Column(cast(CT_TblGridCol, element("w:gridCol{w:w=500}")), table_)
         table_.column_cells.return_value = [3, 2, 1]
 
@@ -640,12 +640,13 @@ class Describe_Column:
         gridCol = tbl.tblGrid.gridCol_lst[1]
         column = _Column(gridCol, table_)
         assert column._index == 1
+        assert column.index == 1
 
     # fixtures -------------------------------------------------------
 
     @pytest.fixture
-    def _index_prop_(self, request: FixtureRequest):
-        return property_mock(request, _Column, "_index")
+    def index_prop_(self, request: FixtureRequest):
+        return property_mock(request, _Column, "index")
 
     @pytest.fixture
     def parent_(self, request: FixtureRequest):
@@ -867,6 +868,7 @@ class Describe_Row:
         tbl = element("w:tbl/(w:tr,w:tr,w:tr)")
         row = _Row(cast(CT_Row, tbl[1]), parent_)
         assert row._index == 1
+        assert row.index == 1
 
     # fixtures -------------------------------------------------------
 
