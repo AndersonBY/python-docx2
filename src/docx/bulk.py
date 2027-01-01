@@ -75,7 +75,7 @@ class BulkDocumentBuilder:
         if not paragraphs:
             return 0
 
-        batch = parse_xml(f'<w:batch {nsdecls("w")}>{"".join(paragraphs)}</w:batch>')
+        batch = parse_xml(f"<w:batch {nsdecls('w')}>{''.join(paragraphs)}</w:batch>")
         sectPr = self._body.sectPr
         if sectPr is not None:
             self._body.remove(sectPr)
