@@ -72,28 +72,58 @@ class DescribeTable:
         columns = table.columns
         assert isinstance(columns, _Columns)
 
-    def it_provides_access_to_the_cells_in_a_column(
-        self, _cells_: Mock, _column_count_: Mock, document_: Mock
-    ):
-        table = Table(cast(CT_Tbl, element("w:tbl")), document_)
-        _cells_.return_value = [0, 1, 2, 3, 4, 5, 6, 7, 8]
-        _column_count_.return_value = 3
-        column_idx = 1
+    def it_provides_access_to_the_cells_in_a_column(self, document_: Mock):
+        table = Table(
+            cast(
+                CT_Tbl,
+                element(
+                    "w:tbl/(w:tblGrid/(w:gridCol,w:gridCol,w:gridCol),"
+                    "w:tr/(w:tc,w:tc,w:tc),w:tr/(w:tc,w:tc,w:tc),"
+                    "w:tr/(w:tc,w:tc,w:tc))"
+                ),
+            ),
+            document_,
+        )
 
-        column_cells = table.column_cells(column_idx)
+        column_cells = table.column_cells(1)
 
-        assert column_cells == [1, 4, 7]
+        assert [cell._tc for cell in column_cells] == [tr.tc_lst[1] for tr in table._tbl.tr_lst]
 
-    def it_provides_access_to_the_cells_in_a_row(
-        self, _cells_: Mock, _column_count_: Mock, document_: Mock
-    ):
-        table = Table(cast(CT_Tbl, element("w:tbl")), document_)
-        _cells_.return_value = [0, 1, 2, 3, 4, 5, 6, 7, 8]
-        _column_count_.return_value = 3
+    def it_provides_access_to_the_cells_in_a_row(self, document_: Mock):
+        table = Table(
+            cast(
+                CT_Tbl,
+                element(
+                    "w:tbl/(w:tblGrid/(w:gridCol,w:gridCol),w:tr/(w:tc,w:tc),w:tr/(w:tc,w:tc))"
+                ),
+            ),
+            document_,
+        )
 
         row_cells = table.row_cells(1)
 
-        assert row_cells == [3, 4, 5]
+        assert [cell._tc for cell in row_cells] == [
+            table._tbl.tr_lst[1].tc_lst[0],
+            table._tbl.tr_lst[1].tc_lst[1],
+        ]
+
+    def it_skips_omitted_grid_columns_when_accessing_a_column(self, document_: Mock):
+        table = Table(
+            cast(
+                CT_Tbl,
+                element(
+                    "w:tbl/(w:tblGrid/(w:gridCol,w:gridCol,w:gridCol),"
+                    "w:tr/(w:trPr/w:gridBefore{w:val=1},w:tc,w:tc),"
+                    "w:tr/(w:tc,w:tc))"
+                ),
+            ),
+            document_,
+        )
+
+        cells = table.column_cells(0)
+
+        assert len(cells) == 1
+        assert cells[0]._tc is table._tbl.tr_lst[1].tc_lst[0]
 
     @pytest.mark.parametrize(
         ("tbl_cxml", "expected_value"),
@@ -296,14 +326,6 @@ class DescribeTable:
         assert column_count == expected_value
 
     # fixtures -------------------------------------------------------
-
-    @pytest.fixture
-    def _cells_(self, request: FixtureRequest):
-        return property_mock(request, Table, "_cells")
-
-    @pytest.fixture
-    def _column_count_(self, request: FixtureRequest):
-        return property_mock(request, Table, "_column_count")
 
     @pytest.fixture
     def document_(self, request: FixtureRequest):

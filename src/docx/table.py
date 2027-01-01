@@ -87,14 +87,19 @@ class Table(StoryChild):
 
         (0, 0) is the top, left-most cell.
         """
-        cell_idx = col_idx + (row_idx * self._column_count)
-        return self._cells[cell_idx]
+        tr = self._tbl.tr_lst[row_idx]
+        return self._cell_at_grid_offset(tr, col_idx)
 
     def column_cells(self, column_idx: int) -> list[_Cell]:
         """Sequence of cells in the column at `column_idx` in this table."""
-        cells = self._cells
-        idxs = range(column_idx, len(cells), self._column_count)
-        return [cells[idx] for idx in idxs]
+        cells = []
+        cell_cache: dict[CT_Tc, _Cell] = {}
+        for tr in self._tbl.tr_lst:
+            try:
+                cells.append(self._cell_at_grid_offset(tr, column_idx, cell_cache))
+            except ValueError:
+                continue
+        return cells
 
     @lazyproperty
     def columns(self):
@@ -106,10 +111,7 @@ class Table(StoryChild):
 
         Sequence of cells in the row at `row_idx` in this table.
         """
-        column_count = self._column_count
-        start = row_idx * column_count
-        end = start + column_count
-        return self._cells[start:end]
+        return list(self.rows[row_idx].cells)
 
     @lazyproperty
     def rows(self) -> _Rows:
@@ -167,17 +169,32 @@ class Table(StoryChild):
         If the table contains a span, one or more |_Cell| object references are
         repeated.
         """
-        col_count = self._column_count
         cells: list[_Cell] = []
-        for tc in self._tbl.iter_tcs():
-            for grid_span_idx in range(tc.grid_span):
-                if tc.vMerge == ST_Merge.CONTINUE:
-                    cells.append(cells[-col_count])
-                elif grid_span_idx > 0:
-                    cells.append(cells[-1])
-                else:
-                    cells.append(_Cell(tc, self))
+        cell_cache: dict[CT_Tc, _Cell] = {}
+        for tr in self._tbl.tr_lst:
+            for tc in tr.tc_lst:
+                cell = self._cell_for_tc(tc, cell_cache)
+                cells.extend(cell for _ in range(tc.grid_span))
         return cells
+
+    def _cell_at_grid_offset(
+        self, tr: CT_Row, grid_offset: int, cell_cache: dict[CT_Tc, _Cell] | None = None
+    ) -> _Cell:
+        """Return the cell occupying `grid_offset` in `tr`."""
+        for tc in tr.tc_lst:
+            if tc.grid_offset <= grid_offset < tc.grid_offset + tc.grid_span:
+                return self._cell_for_tc(tc, cell_cache)
+        raise ValueError(f"no cell at grid_offset={grid_offset}")
+
+    def _cell_for_tc(self, tc: CT_Tc, cell_cache: dict[CT_Tc, _Cell] | None = None) -> _Cell:
+        """Return the proxy for `tc`, resolving a vertical merge to its root cell."""
+        if tc.vMerge == ST_Merge.CONTINUE:
+            return self._cell_for_tc(tc._tc_above, cell_cache)
+        if cell_cache is None:
+            return _Cell(tc, self)
+        if tc not in cell_cache:
+            cell_cache[tc] = _Cell(tc, self)
+        return cell_cache[tc]
 
     @property
     def _column_count(self):
