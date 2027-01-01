@@ -9,12 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.shared import Parented
 from docx.text.run import Run
 
 if TYPE_CHECKING:
     import docx.types as t
     from docx.oxml.text.hyperlink import CT_Hyperlink
+    from docx.styles.style import CharacterStyle
 
 
 class Hyperlink(Parented):
@@ -41,7 +43,15 @@ class Hyperlink(Parented):
         reference (like "_Toc147925734") is stored in the `.fragment` property.
         """
         rId = self._hyperlink.rId
-        return self._parent.part.rels[rId].target_ref if rId else ""
+        return self.part.rels[rId].target_ref if rId else ""
+
+    @address.setter
+    def address(self, value: str):
+        old_rId = self._hyperlink.rId
+        new_rId = self.part.relate_to(value, RT.HYPERLINK, is_external=True) if value else None
+        self._hyperlink.rId = new_rId
+        if old_rId and old_rId != new_rId:
+            self.part.drop_rel(old_rId)
 
     @property
     def contains_page_break(self) -> bool:
@@ -79,6 +89,15 @@ class Hyperlink(Parented):
         """
         return self._hyperlink.anchor or ""
 
+    def add_run(self, text: str = "", style: str | CharacterStyle | None = None) -> Run:
+        """Append a run to this hyperlink and return it."""
+        run = Run(self._hyperlink.add_r(), self)
+        if text:
+            run.text = text
+        if style is not None:
+            run.style = style
+        return run
+
     @property
     def runs(self) -> list[Run]:
         """List of |Run| instances in this hyperlink.
@@ -99,6 +118,12 @@ class Hyperlink(Parented):
         they are not reflected in this text.
         """
         return self._hyperlink.text
+
+    @text.setter
+    def text(self, value: str):
+        for run in list(self._hyperlink.r_lst):
+            self._hyperlink.remove(run)
+        self.add_run(value)
 
     @property
     def url(self) -> str:

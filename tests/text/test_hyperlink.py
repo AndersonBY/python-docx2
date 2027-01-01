@@ -4,6 +4,7 @@ from typing import cast
 
 import pytest
 
+from docx import Document
 from docx import types as t
 from docx.opc.rel import _Relationship  # pyright: ignore[reportPrivateUsage]
 from docx.oxml.text.hyperlink import CT_Hyperlink
@@ -32,6 +33,15 @@ class DescribeHyperlink:
         hyperlink = Hyperlink(hlink, fake_parent)
 
         assert hyperlink.address == expected_value
+
+    def it_can_add_a_run(self):
+        document = Document()
+        hyperlink = document.add_paragraph().add_hyperlink()
+
+        run = hyperlink.add_run("example")
+
+        assert run.text == "example"
+        assert hyperlink.text == "example"
 
     @pytest.mark.parametrize(
         ("hlink_cxml", "expected_value"),

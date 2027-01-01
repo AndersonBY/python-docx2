@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Iterator, List, cast
 
 from docx.enum.style import WD_STYLE_TYPE
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml.text.run import CT_R
 from docx.shared import StoryChild
 from docx.styles.style import ParagraphStyle
@@ -42,6 +43,19 @@ class Paragraph(StoryChild):
         if style:
             run.style = style
         return run
+
+    def add_hyperlink(self, address: str = "", text: str = "", fragment: str = "") -> Hyperlink:
+        """Append a hyperlink and return it.
+
+        `address` is the external target, `fragment` is an optional document anchor,
+        and `text` is added as the first run. Additional formatted runs can be appended
+        with :meth:`Hyperlink.add_run`.
+        """
+        rId = self.part.relate_to(address, RT.HYPERLINK, is_external=True) if address else None
+        hyperlink = Hyperlink(self._p.add_hyperlink(rId, fragment or None), self)
+        if text:
+            hyperlink.add_run(text)
+        return hyperlink
 
     @property
     def alignment(self) -> WD_PARAGRAPH_ALIGNMENT | None:

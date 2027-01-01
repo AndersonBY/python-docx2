@@ -40,6 +40,14 @@ class CT_P(BaseOxmlElement):
         self.addprevious(new_p)
         return new_p
 
+    def add_hyperlink(self, rId: str | None = None, anchor: str | None = None) -> CT_Hyperlink:
+        """Return a newly appended ``w:hyperlink`` element."""
+        hyperlink = cast("CT_Hyperlink", OxmlElement("w:hyperlink"))
+        hyperlink.rId = rId
+        hyperlink.anchor = anchor
+        self.append(hyperlink)
+        return hyperlink
+
     @property
     def alignment(self) -> WD_PARAGRAPH_ALIGNMENT | None:
         """The value of the `<w:jc>` grandchild element or |None| if not present."""

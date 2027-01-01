@@ -33,6 +33,20 @@ of an inline item generally specify the font in which the content appears,
 things like typeface, font size, bold, and italic.
 
 
+Hyperlinks
+----------
+
+Create a hyperlink with one or more formatted runs using
+:meth:`~docx.text.paragraph.Paragraph.add_hyperlink` and
+:meth:`~docx.text.hyperlink.Hyperlink.add_run`::
+
+    >>> paragraph = document.add_paragraph()
+    >>> hyperlink = paragraph.add_hyperlink('https://example.com', 'Example')
+    >>> hyperlink.add_run(' link').bold = True
+
+The hyperlink ``text`` and external ``address`` can be updated after creation.
+
+
 Paragraph properties
 --------------------
 

@@ -4,6 +4,7 @@ from typing import List, cast
 
 import pytest
 
+from docx import Document
 from docx import types as t
 from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -161,6 +162,28 @@ class DescribeParagraph:
         paragraph, text, expected_text = text_set_fixture
         paragraph.text = text
         assert paragraph.text == expected_text
+
+    def it_can_add_a_hyperlink_with_multiple_runs(self):
+        document = Document()
+        paragraph = document.add_paragraph()
+
+        hyperlink = paragraph.add_hyperlink("https://example.com", "Example")
+        hyperlink.add_run(" link").bold = True
+
+        assert hyperlink.address == "https://example.com"
+        assert hyperlink.text == "Example link"
+        assert paragraph.text == "Example link"
+        assert len(hyperlink.runs) == 2
+
+    def it_can_update_hyperlink_text_and_address(self):
+        document = Document()
+        hyperlink = document.add_paragraph().add_hyperlink("https://example.com", "Old")
+
+        hyperlink.text = "New"
+        hyperlink.address = "https://example.org"
+
+        assert hyperlink.text == "New"
+        assert hyperlink.address == "https://example.org"
 
     def it_preserves_comment_anchors_when_replacing_text(self):
         paragraph = Paragraph(

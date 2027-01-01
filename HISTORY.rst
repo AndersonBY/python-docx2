@@ -3,6 +3,12 @@
 Release History
 ---------------
 
+1.2.19 (2027-01-01)
++++++++++++++++++++
+
+- Add public APIs for creating and updating multi-run hyperlinks.
+
+
 1.2.18 (2027-01-01)
 +++++++++++++++++++
 
