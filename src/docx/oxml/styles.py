@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from docx.enum.style import WD_STYLE_TYPE
+from docx.oxml.ns import qn
 from docx.oxml.simpletypes import ST_DecimalNumber, ST_OnOff, ST_String
 from docx.oxml.xmlchemy import (
     BaseOxmlElement,
@@ -54,10 +55,14 @@ class CT_LatentStyles(BaseOxmlElement):
 
     def get_by_name(self, name):
         """Return the `w:lsdException` child having `name`, or |None| if not found."""
-        found = self.xpath('w:lsdException[@w:name="%s"]' % name)
-        if not found:
-            return None
-        return found[0]
+        return next(
+            (
+                exception
+                for exception in self.lsdException_lst
+                if exception.get(qn("w:name")) == name
+            ),
+            None,
+        )
 
     def set_bool_prop(self, attr_name, value):
         """Set the on/off attribute having `attr_name` to `value`."""
@@ -304,16 +309,14 @@ class CT_Styles(BaseOxmlElement):
 
         |None| if not found.
         """
-        xpath = f'w:style[@w:styleId="{styleId}"]'
-        return next(iter(self.xpath(xpath)), None)
+        return next((style for style in self._iter_styles() if style.styleId == styleId), None)
 
     def get_by_name(self, name: str) -> CT_Style | None:
         """`w:style` child with `w:name` grandchild having value `name`.
 
         |None| if not found.
         """
-        xpath = 'w:style[w:name/@w:val="%s"]' % name
-        return next(iter(self.xpath(xpath)), None)
+        return next((style for style in self._iter_styles() if style.name_val == name), None)
 
     def _iter_styles(self):
         """Generate each of the `w:style` child elements in document order."""
