@@ -2,6 +2,7 @@
 
 import hashlib
 import io
+import os
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 import pytest
@@ -129,6 +130,11 @@ class DescribeZipPkgWriter:
     def it_is_used_by_PhysPkgWriter_unconditionally(self, tmp_docx_path):
         phys_writer = PhysPkgWriter(tmp_docx_path)
         assert isinstance(phys_writer, _ZipPkgWriter)
+
+    @pytest.mark.skipif(os.name != "nt", reason="Windows filename rules are platform-specific")
+    def it_rejects_a_path_with_an_invalid_colon(self):
+        with pytest.raises(ValueError, match="invalid colon"):
+            PhysPkgWriter("Test:Test.docx")
 
     def it_opens_pkg_file_zip_on_construction(self, ZipFile_):
         pkg_file = Mock(name="pkg_file")

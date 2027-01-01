@@ -31,6 +31,10 @@ class PhysPkgWriter:
     """Factory for physical package writer objects."""
 
     def __new__(cls, pkg_file):
+        if isinstance(pkg_file, str) and os.name == "nt":
+            _, path = os.path.splitdrive(pkg_file)
+            if ":" in path:
+                raise ValueError("package path contains an invalid colon")
         return super(PhysPkgWriter, cls).__new__(_ZipPkgWriter)
 
 
