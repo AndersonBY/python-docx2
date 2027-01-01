@@ -154,6 +154,23 @@ class DescribeParagraph:
         paragraph.text = text
         assert paragraph.text == expected_text
 
+    def it_preserves_comment_anchors_when_replacing_text(self):
+        paragraph = Paragraph(
+            element(
+                'w:p/(w:commentRangeStart{w:id=2},w:r/w:t"old",'
+                "w:commentRangeEnd{w:id=2},"
+                "w:r/w:commentReference{w:id=2})"
+            ),
+            None,
+        )
+
+        paragraph.text = "new"
+
+        assert paragraph.text == "new"
+        assert paragraph._p.xpath("count(./w:commentRangeStart[@w:id='2'])") == 1
+        assert paragraph._p.xpath("count(./w:commentRangeEnd[@w:id='2'])") == 1
+        assert paragraph._p.xpath("count(.//w:commentReference[@w:id='2'])") == 1
+
     def it_knows_its_alignment_value(self, alignment_get_fixture):
         paragraph, expected_value = alignment_get_fixture
         assert paragraph.alignment == expected_value

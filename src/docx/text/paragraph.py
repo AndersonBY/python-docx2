@@ -164,8 +164,19 @@ class Paragraph(StoryChild):
 
     @text.setter
     def text(self, text: str | None):
+        comment_ids = list(
+            dict.fromkeys(
+                self._p.xpath(
+                    "./w:commentRangeStart/@w:id | "
+                    "./w:commentRangeEnd/@w:id | "
+                    ".//w:commentReference/@w:id"
+                )
+            )
+        )
         self.clear()
-        self.add_run(text)
+        run = self.add_run(text)
+        for comment_id in reversed(comment_ids):
+            run.mark_comment_range(run, int(comment_id))
 
     def _insert_paragraph_before(self):
         """Return a newly created paragraph, inserted directly before this paragraph."""
