@@ -7,9 +7,15 @@ from typing import TYPE_CHECKING, Callable, Iterator, List, cast
 from docx.oxml.drawing import CT_Drawing
 from docx.oxml.ns import qn
 from docx.oxml.parser import OxmlElement
-from docx.oxml.simpletypes import ST_BrClear, ST_BrType
+from docx.oxml.simpletypes import ST_BrClear, ST_BrType, XsdString
 from docx.oxml.text.font import CT_RPr
-from docx.oxml.xmlchemy import BaseOxmlElement, OptionalAttribute, ZeroOrMore, ZeroOrOne
+from docx.oxml.xmlchemy import (
+    BaseOxmlElement,
+    OptionalAttribute,
+    RequiredAttribute,
+    ZeroOrMore,
+    ZeroOrOne,
+)
 from docx.shared import TextAccumulator
 
 _TEXT_CONTENT_TAGS = frozenset(
@@ -18,6 +24,7 @@ _TEXT_CONTENT_TAGS = frozenset(
         qn("w:cr"),
         qn("w:noBreakHyphen"),
         qn("w:ptab"),
+        qn("w:sym"),
         qn("w:t"),
         qn("w:tab"),
     }
@@ -85,6 +92,7 @@ class CT_R(BaseOxmlElement):
                 " | w:lastRenderedPageBreak"
                 " | w:noBreakHyphen"
                 " | w:ptab"
+                " | w:sym"
                 " | w:t"
                 " | w:tab"
             ):
@@ -244,6 +252,16 @@ class CT_PTab(BaseOxmlElement):
         for all run inner-context text elements.
         """
         return "\t"
+
+
+class CT_Sym(BaseOxmlElement):
+    """`<w:sym>` element, representing a symbol character in a run."""
+
+    char: str = RequiredAttribute("w:char", XsdString)  # pyright: ignore[reportAssignmentType]
+
+    def __str__(self) -> str:
+        """Return the Unicode character represented by the hexadecimal code point."""
+        return chr(int(self.char, 16))
 
 
 # -- CT_Tab functionality is provided by CT_TabStop which also uses `w:tab` tag. That

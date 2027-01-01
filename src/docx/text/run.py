@@ -161,10 +161,11 @@ class Run(StoryChild):
         future releases.
 
         There are a number of element-types that can appear inside a run, but most of
-        those (w:br, w:cr, w:noBreakHyphen, w:t, w:tab) have a clear plain-text
-        equivalent. Any contiguous range of such elements is generated as a single
-        `str`. Rendered page-break and drawing elements are generated individually. Any
-        other elements are ignored.
+        those (w:br, w:cr, w:noBreakHyphen, w:sym, w:t, w:tab) have a clear plain-text
+        equivalent. A ``w:sym`` element contributes the Unicode character identified by
+        its hexadecimal ``w:char`` attribute. Any contiguous range of these elements is
+        generated as a single `str`. Rendered page-break and drawing elements are
+        generated individually. Any other elements are ignored.
         """
         for item in self._r.inner_content_items:
             if isinstance(item, str):
@@ -212,7 +213,8 @@ class Run(StoryChild):
         character. Note that a `<w:br>` element can indicate a page break or column
         break as well as a line break. Only line-break `<w:br>` elements translate to
         a `\\n` character. Others are ignored. All other content child elements, such as
-        `<w:drawing>`, are ignored.
+        `<w:drawing>`, are ignored. A `<w:sym>` element contributes the Unicode character
+        identified by its hexadecimal `w:char` attribute.
 
         Assigning text to this property has the reverse effect, translating each `\\t`
         character to a `<w:tab/>` element and each `\\n` or `\\r` character to a

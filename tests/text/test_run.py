@@ -102,7 +102,7 @@ class DescribeRun:
             ('w:r/(w:t"foo",w:cr,w:t"bar")', ["str"]),
             # -- page-breaks are a form of inner-content --
             (
-                'w:r/(w:t"abc",w:br,w:lastRenderedPageBreak,w:noBreakHyphen,w:t"def")',
+                'w:r/(w:t"abc",w:br,w:lastRenderedPageBreak,w:noBreakHyphen,w:sym{w:char=F0DC},w:t"def")',
                 ["str", "RenderedPageBreak", "str"],
             ),
             # -- as are drawings --

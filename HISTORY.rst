@@ -3,6 +3,12 @@
 Release History
 ---------------
 
+1.2.16 (2027-01-01)
++++++++++++++++++++
+
+- Read symbol characters stored in ``w:sym`` run elements.
+
+
 1.2.0 (2025-06-16)
 ++++++++++++++++++
 
