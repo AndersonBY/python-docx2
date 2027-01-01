@@ -149,6 +149,14 @@ class DescribeParagraph:
         paragraph = Paragraph(element(p_cxml), None)
         assert paragraph.text == expected_value
 
+    def it_includes_text_inside_legacy_smart_tags(self):
+        paragraph = Paragraph(
+            element('w:p/(w:r/w:t"before",w:smartTag/w:r/w:t"inside",w:r/w:t"after")'),
+            None,
+        )
+
+        assert paragraph.text == "beforeinsideafter"
+
     def it_can_replace_the_text_it_contains(self, text_set_fixture):
         paragraph, text, expected_text = text_set_fixture
         paragraph.text = text

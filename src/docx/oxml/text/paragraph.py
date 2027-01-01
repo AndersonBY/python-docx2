@@ -103,7 +103,15 @@ class CT_P(BaseOxmlElement):
         Inner-content child elements like `w:r` and `w:hyperlink` are translated to
         their text equivalent.
         """
-        return "".join(child.text for child in self if child.tag in (_W_R, _W_HYPERLINK))
+
+        def iter_text(element: BaseOxmlElement):
+            for child in element:
+                if child.tag in (_W_R, _W_HYPERLINK):
+                    yield child.text
+                elif child.tag != qn("w:pPr"):
+                    yield from iter_text(child)
+
+        return "".join(iter_text(self))
 
     def _insert_pPr(self, pPr: CT_PPr) -> CT_PPr:
         self.insert(0, pPr)
