@@ -8,6 +8,7 @@ from typing import cast
 
 import pytest
 
+from docx import Document as DocumentFactoryFn
 from docx.document import Document
 from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import (
@@ -528,6 +529,23 @@ class Describe_Cell:
 
         assert isinstance(table, Table)
         assert cell._element.xml == snippet_seq("new-tbl")[1]
+
+    def it_can_add_a_styled_table(self):
+        document = DocumentFactoryFn()
+        outer_table = document.add_table(rows=1, cols=1)
+
+        nested_table = outer_table.cell(0, 0).add_table(1, 1, style="Table Grid")
+
+        assert nested_table.style.name == "Table Grid"
+
+    def it_rejects_a_missing_nested_table_style_before_inserting(self):
+        document = DocumentFactoryFn()
+        cell = document.add_table(rows=1, cols=1).cell(0, 0)
+
+        with pytest.raises(KeyError):
+            cell.add_table(1, 1, style="Missing Table Style")
+
+        assert cell.tables == []
 
     def it_can_merge_itself_with_other_cells(
         self, tc_: Mock, tc_2_: Mock, parent_: Mock, merged_tc_: Mock
