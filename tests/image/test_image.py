@@ -1,6 +1,7 @@
 """Unit test suite for docx.image package"""
 
 import io
+from pathlib import Path
 
 import pytest
 
@@ -27,6 +28,11 @@ from ..unitutil.mock import (
 
 
 class DescribeImage:
+    def it_can_construct_from_an_image_path_object(self):
+        image = Image.from_file(Path(test_file("python-icon.png")))
+
+        assert image.filename == "python-icon.png"
+
     def it_can_construct_from_an_image_blob(self, blob_, BytesIO_, _from_stream_, stream_, image_):
         image = Image.from_blob(blob_)
 
