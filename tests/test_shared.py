@@ -128,6 +128,14 @@ class DescribeRGBColor:
         rgb = RGBColor.from_string("123456")
         assert rgb == RGBColor(0x12, 0x34, 0x56)
 
+    def it_can_construct_from_a_three_digit_hex_string_rgb_value(self):
+        rgb = RGBColor.from_string("1fC")
+        assert rgb == RGBColor(0x11, 0xFF, 0xCC)
+
+    def it_raises_for_an_invalid_hex_string_rgb_value(self):
+        with pytest.raises(ValueError, match="Invalid RGB hex string"):
+            RGBColor.from_string("12345g")
+
     def it_can_provide_a_hex_string_rgb_value(self):
         assert str(RGBColor(0xF3, 0x8A, 0x56)) == "F38A56"
 

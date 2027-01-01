@@ -142,10 +142,17 @@ class RGBColor(Tuple[int, int, int]):
 
     @classmethod
     def from_string(cls, rgb_hex_str: str) -> RGBColor:
-        """Return a new instance from an RGB color hex string like ``'3C2F80'``."""
-        r = int(rgb_hex_str[:2], 16)
-        g = int(rgb_hex_str[2:4], 16)
-        b = int(rgb_hex_str[4:], 16)
+        """Return a new instance from a 3- or 6-digit RGB hex string."""
+        if len(rgb_hex_str) == 3:
+            rgb_hex_str = "".join(digit * 2 for digit in rgb_hex_str)
+        if len(rgb_hex_str) != 6:
+            raise ValueError(f"Invalid RGB hex string: {rgb_hex_str}")
+        try:
+            r = int(rgb_hex_str[:2], 16)
+            g = int(rgb_hex_str[2:4], 16)
+            b = int(rgb_hex_str[4:], 16)
+        except ValueError as exc:
+            raise ValueError(f"Invalid RGB hex string: {rgb_hex_str}") from exc
         return cls(r, g, b)
 
 

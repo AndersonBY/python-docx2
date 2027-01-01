@@ -580,21 +580,19 @@ class CT_Tc(BaseOxmlElement):
         cells to form vertical spans.
         """
 
-        def vMerge_val(top_tc: CT_Tc):
-            return (
-                ST_Merge.CONTINUE
-                if top_tc is not self
-                else None
-                if height == 1
-                else ST_Merge.RESTART
-            )
-
         top_tc = self if top_tc is None else top_tc
-        self._span_to_width(width, top_tc, vMerge_val(top_tc))
-        if height > 1:
-            tc_below = self._tc_below
+        tc = self
+        for row_idx in range(height):
+            if tc is top_tc:
+                v_merge = None if height == 1 else ST_Merge.RESTART
+            else:
+                v_merge = ST_Merge.CONTINUE
+            tc._span_to_width(width, top_tc, v_merge)
+            if row_idx == height - 1:
+                break
+            tc_below = tc._tc_below
             assert tc_below is not None
-            tc_below._grow_to(width, height - 1, top_tc)
+            tc = tc_below
 
     def _insert_tcPr(self, tcPr: CT_TcPr) -> CT_TcPr:
         """Override default `._insert_tcPr()`."""

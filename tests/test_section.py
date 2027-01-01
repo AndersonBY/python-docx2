@@ -447,6 +447,7 @@ class DescribeSection:
         [
             ("w:sectPr/w:pgMar{w:left=120}", "left_margin", 76200),
             ("w:sectPr/w:pgMar{w:right=240}", "right_margin", 152400),
+            ("w:sectPr/w:pgMar{w:right=0.218505859375}", "right_margin", 0),
             ("w:sectPr/w:pgMar{w:top=-360}", "top_margin", -228600),
             ("w:sectPr/w:pgMar{w:bottom=480}", "bottom_margin", 304800),
             ("w:sectPr/w:pgMar{w:gutter=600}", "gutter", 381000),

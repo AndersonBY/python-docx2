@@ -124,6 +124,8 @@ class Describe_TiffParser:
             (3, 100, 200, 254, 508),
             (2, None, None, 72, 72),
             (None, 96, 100, 96, 100),
+            (2, "300", "not-a-number", 300, 72),
+            (2, 0, 0, 72, 72),
         ]
     )
     def dpi_fixture(self, request):
@@ -440,3 +442,11 @@ class Describe_RationalIfdEntry:
         stream_rdr = StreamReader(io.BytesIO(bytes_), BIG_ENDIAN)
         val = _RationalIfdEntry._parse_value(stream_rdr, None, 1, 0)
         assert val == 0.5
+
+    def it_returns_zero_for_a_rational_entry_with_a_zero_denominator(self):
+        bytes_ = b"\x00\x00\x00\x2a\x00\x00\x00\x00"
+        stream_rdr = StreamReader(io.BytesIO(bytes_), BIG_ENDIAN)
+
+        val = _RationalIfdEntry._parse_value(stream_rdr, None, 1, 0)
+
+        assert val == 0

@@ -104,7 +104,12 @@ class _TiffParser:
             return 72
         # resolution_unit == 2 for inches, 3 for centimeters
         units_per_inch = 1 if resolution_unit == 2 else 2.54
-        dots_per_unit = ifd_entries[resolution_tag]
+        try:
+            dots_per_unit = float(ifd_entries[resolution_tag])
+        except (TypeError, ValueError):
+            return 72
+        if dots_per_unit <= 0:
+            return 72
         return int(round(dots_per_unit * units_per_inch))
 
     @classmethod
@@ -284,6 +289,8 @@ class _RationalIfdEntry(_IfdEntry):
         if value_count == 1:
             numerator = stream_rdr.read_long(value_offset)
             denominator = stream_rdr.read_long(value_offset, 4)
+            if denominator == 0:
+                return 0
             return numerator / denominator
         else:  # pragma: no cover
             return "Multi-value Rational NOT IMPLEMENTED"

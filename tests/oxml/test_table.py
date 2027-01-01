@@ -12,6 +12,7 @@ from docx.exceptions import InvalidSpanError
 from docx.oxml.parser import parse_xml
 from docx.oxml.table import CT_Row, CT_Tbl, CT_Tc
 from docx.oxml.text.paragraph import CT_P
+from docx.shared import Inches
 
 from ..unitutil.cxml import element, xml
 from ..unitutil.file import snippet_seq
@@ -190,6 +191,14 @@ class DescribeCT_Tc:
                 call(width, tc, "continue"),
             ][start:end]
         )
+
+    def it_can_merge_a_table_with_more_rows_than_the_python_recursion_limit(self):
+        tbl = CT_Tbl.new_tbl(rows=1000, cols=1, width=Inches(1))
+
+        tbl.tr_lst[0].tc_lst[0].merge(tbl.tr_lst[-1].tc_lst[0])
+
+        assert tbl.tr_lst[0].tc_lst[0].vMerge == "restart"
+        assert tbl.tr_lst[-1].tc_lst[0].vMerge == "continue"
 
     def it_can_extend_its_horz_span_to_help_merge(
         self, top_tc_: Mock, grid_span_: Mock, _move_content_to_: Mock, _swallow_next_tc_: Mock
