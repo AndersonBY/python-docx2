@@ -870,6 +870,24 @@ class Describe_Row:
         assert row._index == 1
         assert row.index == 1
 
+    @pytest.mark.parametrize(
+        ("initial_cxml", "value", "expected_cxml"),
+        [
+            ("w:tr", True, "w:tr/w:trPr/w:tblHeader"),
+            ("w:tr", False, "w:tr/w:trPr/w:tblHeader{w:val=0}"),
+            ("w:tr/w:trPr/w:tblHeader", None, "w:tr/w:trPr"),
+        ],
+    )
+    def it_controls_repeating_header_rows(
+        self, initial_cxml: str, value: bool | None, expected_cxml: str, parent_: Mock
+    ):
+        row = _Row(cast(CT_Row, element(initial_cxml)), parent_)
+
+        row.repeat_as_header = value
+
+        assert row.repeat_as_header is value
+        assert row._tr.xml == xml(expected_cxml)
+
     # fixtures -------------------------------------------------------
 
     @pytest.fixture

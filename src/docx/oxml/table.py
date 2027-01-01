@@ -78,6 +78,21 @@ class CT_Row(BaseOxmlElement):
             return 0
         return trPr.grid_before
 
+    @property
+    def tblHeader_val(self) -> bool | None:
+        """Whether this row is marked as a repeating table header, or |None| if unset."""
+        trPr = self.trPr
+        if trPr is None:
+            return None
+        return trPr.tblHeader_val
+
+    @tblHeader_val.setter
+    def tblHeader_val(self, value: bool | None):
+        if value is None and self.trPr is None:
+            return
+        trPr = self.get_or_add_trPr()
+        trPr.tblHeader_val = value
+
     def tc_at_grid_offset(self, grid_offset: int) -> CT_Tc:
         """The `tc` element in this tr at exact `grid offset`.
 
@@ -921,6 +936,9 @@ class CT_TrPr(BaseOxmlElement):
     gridBefore: CT_DecimalNumber | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
         "w:gridBefore", successors=_tag_seq[3:]
     )
+    tblHeader: CT_OnOff | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+        "w:tblHeader", successors=_tag_seq[9:]
+    )
     trHeight: CT_Height | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
         "w:trHeight", successors=_tag_seq[8:]
     )
@@ -937,6 +955,21 @@ class CT_TrPr(BaseOxmlElement):
         """The number of unpopulated layout-grid cells at the start of this row."""
         gridBefore = self.gridBefore
         return 0 if gridBefore is None else gridBefore.val
+
+    @property
+    def tblHeader_val(self) -> bool | None:
+        """Whether this row is marked as a repeating table header, or |None| if unset."""
+        tblHeader = self.tblHeader
+        if tblHeader is None:
+            return None
+        return tblHeader.val
+
+    @tblHeader_val.setter
+    def tblHeader_val(self, value: bool | None):
+        if value is None:
+            self._remove_tblHeader()
+            return
+        self.get_or_add_tblHeader().val = value
 
     @property
     def trHeight_hRule(self) -> WD_ROW_HEIGHT_RULE | None:

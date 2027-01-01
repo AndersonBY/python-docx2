@@ -524,6 +524,19 @@ class _Row(Parented):
         return self._parent.table
 
     @property
+    def repeat_as_header(self) -> bool | None:
+        """Whether this row repeats as a header on subsequent pages.
+
+        ``True`` enables repeating, ``False`` explicitly disables it, and ``None``
+        removes the direct setting.
+        """
+        return self._tr.tblHeader_val
+
+    @repeat_as_header.setter
+    def repeat_as_header(self, value: bool | None):
+        self._tr.tblHeader_val = value
+
+    @property
     def index(self) -> int:
         """Index of this row in its table, starting from zero."""
         return self._tr.tr_idx
