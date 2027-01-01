@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, List
+from typing import TYPE_CHECKING, Callable, List
 
 from docx.oxml.ns import qn
 from docx.oxml.simpletypes import ST_OnOff, ST_String, XsdString
@@ -23,6 +23,7 @@ class CT_Hyperlink(BaseOxmlElement):
     """`<w:hyperlink>` element, containing the text and address for a hyperlink."""
 
     r_lst: List[CT_R]
+    add_r: Callable[[], CT_R]
 
     rId: str | None = OptionalAttribute("r:id", XsdString)  # pyright: ignore[reportAssignmentType]
     anchor: str | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]

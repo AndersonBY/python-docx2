@@ -3,6 +3,12 @@
 Release History
 ---------------
 
+1.2.20 (2027-01-01)
++++++++++++++++++++
+
+- Complete the type declaration for hyperlink run creation.
+
+
 1.2.19 (2027-01-01)
 +++++++++++++++++++
 

@@ -91,7 +91,7 @@ class Hyperlink(Parented):
 
     def add_run(self, text: str = "", style: str | CharacterStyle | None = None) -> Run:
         """Append a run to this hyperlink and return it."""
-        run = Run(self._hyperlink.add_r(), self)
+        run = Run(self._hyperlink.add_r(), self._parent)
         if text:
             run.text = text
         if style is not None:
