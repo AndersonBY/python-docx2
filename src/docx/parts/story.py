@@ -81,7 +81,13 @@ class StoryPart(XmlPart):
         the existing id sequence are not filled. The id attribute value is unique in the
         document, without regard to the element type it appears on.
         """
-        id_str_lst = self._element.xpath("//@id")
+        story_elements = [self._element]
+        package = self.package
+        if package is not None:
+            story_elements = [
+                part._element for part in package.iter_parts() if isinstance(part, StoryPart)
+            ]
+        id_str_lst = [id_str for element in story_elements for id_str in element.xpath("//@id")]
         used_ids = [int(id_str) for id_str in id_str_lst if id_str.isdigit()]
         if not used_ids:
             return 1

@@ -77,6 +77,15 @@ class DescribeStoryPart:
 
         assert next_id == expected_value
 
+    def it_uses_ids_from_all_story_parts_in_the_package(self, package_):
+        document_element = element("w:document/w:p{id=2}")
+        header_element = element("w:hdr/w:p{id=7}")
+        document_part = StoryPart(None, None, document_element, package_)
+        header_part = StoryPart(None, None, header_element, package_)
+        package_.iter_parts.return_value = [document_part, header_part]
+
+        assert document_part.next_id == 8
+
     def it_knows_the_main_document_part_to_help(self, package_, document_part_):
         package_.main_document_part = document_part_
         story_part = StoryPart(None, None, None, package_)
