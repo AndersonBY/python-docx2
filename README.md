@@ -1,14 +1,16 @@
-# python-docx
+# python-docx2
 
-*python-docx* is a Python library for reading, creating, and updating Microsoft Word 2007+ (.docx) files.
+*python-docx2* is a maintained fork of python-docx for reading, creating, and updating Microsoft Word 2007+ (.docx) files.
 
 ## Installation
 
 Python 3.12 or newer is required.
 
 ```
-pip install python-docx
+pip install python-docx2
 ```
+
+The import namespace remains `docx` for compatibility with python-docx.
 
 ## Example
 

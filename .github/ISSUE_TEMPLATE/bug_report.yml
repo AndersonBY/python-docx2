@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible problem in python-docx.
+description: Report a reproducible problem in python-docx2.
 title: ""
 labels: [bug]
 body:
@@ -10,7 +10,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: python-docx version
+      label: python-docx2 version
       description: Which released version or commit shows the problem?
       placeholder: 1.2.0
     validations:

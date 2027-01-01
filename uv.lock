@@ -874,7 +874,7 @@ wheels = [
 ]
 
 [[package]]
-name = "python-docx"
+name = "python-docx2"
 source = { editable = "." }
 dependencies = [
     { name = "lxml" },

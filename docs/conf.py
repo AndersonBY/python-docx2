@@ -51,7 +51,7 @@ source_suffix = ".rst"
 master_doc = "index"
 
 # General information about the project.
-project = "python-docx"
+project = "python-docx2"
 copyright = "2013, Steve Canny"
 
 # The version info for the project you're documenting, acts as replacement for
@@ -306,7 +306,7 @@ html_sidebars = {"**": ["localtoc.html", "relations.html", "sidebarlinks.html", 
 # html_file_suffix = None
 
 # Output file base name for HTML help builder.
-htmlhelp_basename = "python-docxdoc"
+htmlhelp_basename = "python-docx2doc"
 
 
 # -- Options for LaTeX output -----------------------------------------------
@@ -327,7 +327,7 @@ latex_elements = {
 #  author,
 #  documentclass [howto/manual]).
 latex_documents = [
-    ("index", "python-docx.tex", "python-docx Documentation", "Steve Canny", "manual"),
+    ("index", "python-docx2.tex", "python-docx2 Documentation", "Steve Canny", "manual"),
 ]
 
 # The name of an image file (relative to this directory) to place at the top of
@@ -355,7 +355,7 @@ latex_documents = [
 
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
-man_pages = [("index", "python-docx", "python-docx Documentation", ["Steve Canny"], 1)]
+man_pages = [("index", "python-docx2", "python-docx2 Documentation", ["Steve Canny"], 1)]
 
 # If true, show URL addresses after external links.
 # man_show_urls = False
