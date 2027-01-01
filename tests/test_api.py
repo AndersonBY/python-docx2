@@ -5,6 +5,7 @@ import pytest
 from docx.api import Document as DocumentFactoryFn
 from docx.document import Document as DocumentCls
 from docx.opc.constants import CONTENT_TYPE as CT
+from docx.oxml.ns import qn
 
 from .unitutil.mock import FixtureRequest, Mock, class_mock, function_mock, instance_mock
 
@@ -34,6 +35,15 @@ class DescribeDocument:
 
         Package_.open.assert_called_once_with("default-document.docx")
         assert document is document_
+
+    def it_uses_the_current_word_compatibility_mode_for_new_documents(self):
+        document = DocumentFactoryFn()
+
+        compat_settings = document.settings._element.xpath(
+            "./w:compat/w:compatSetting[@w:name='compatibilityMode']"
+        )
+
+        assert compat_settings[0].get(qn("w:val")) == "15"
 
     def it_raises_on_not_a_Word_file(self, Package_: Mock):
         Package_.open.return_value.main_document_part.content_type = "BOGUS"

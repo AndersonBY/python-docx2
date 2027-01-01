@@ -79,6 +79,12 @@ class DescribeImage:
         assert image.horz_dpi == horz_dpi
         assert image.vert_dpi == vert_dpi
 
+    def it_defaults_to_72_dpi_when_the_header_has_zero_dpi(self):
+        image = Image(None, None, BaseImageHeader(100, 200, 0, 0))
+
+        assert image.horz_dpi == 72
+        assert image.vert_dpi == 72
+
     def it_knows_the_image_native_size(self, size_fixture):
         image, width, height = size_fixture
         assert (image.width, image.height) == (width, height)

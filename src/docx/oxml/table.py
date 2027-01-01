@@ -28,6 +28,8 @@ from docx.oxml.xmlchemy import (
 )
 from docx.shared import Emu, Length, Twips
 
+_W_TC_PR = qn("w:tcPr")
+
 if TYPE_CHECKING:
     from docx.enum.table import WD_TABLE_ALIGNMENT
     from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -495,9 +497,8 @@ class CT_Tc(BaseOxmlElement):
     def iter_block_items(self):
         """Generate a reference to each of the block-level content elements in this
         cell, in the order they appear."""
-        block_item_tags = (qn("w:p"), qn("w:tbl"), qn("w:sdt"))
         for child in self:
-            if child.tag in block_item_tags:
+            if child.tag != _W_TC_PR:
                 yield child
 
     @property
@@ -606,12 +607,12 @@ class CT_Tc(BaseOxmlElement):
     def _is_empty(self) -> bool:
         """True if this cell contains only a single empty `w:p` element."""
         block_items = list(self.iter_block_items())
+        if not block_items:
+            return True
         if len(block_items) > 1:
             return False
-        # -- cell must include at least one block item but can be a `w:tbl`, `w:sdt`,
-        # -- `w:customXml` or a `w:p`
         only_item = block_items[0]
-        return isinstance(only_item, CT_P) and len(only_item.r_lst) == 0
+        return isinstance(only_item, CT_P) and all(child.tag == qn("w:pPr") for child in only_item)
 
     def _move_content_to(self, other_tc: CT_Tc):
         """Append the content of this cell to `other_tc`.
@@ -650,11 +651,13 @@ class CT_Tc(BaseOxmlElement):
     def _remove_trailing_empty_p(self):
         """Remove last content element from this cell if it's an empty `w:p` element."""
         block_items = list(self.iter_block_items())
+        if not block_items:
+            return
         last_content_elm = block_items[-1]
         if not isinstance(last_content_elm, CT_P):
             return
         p = last_content_elm
-        if len(p.r_lst) > 0:
+        if any(child.tag != qn("w:pPr") for child in p):
             return
         self.remove(p)
 

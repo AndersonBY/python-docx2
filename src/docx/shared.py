@@ -150,6 +150,7 @@ class RGBColor(Tuple[int, int, int]):
 
 
 T = TypeVar("T")
+_NOT_COMPUTED = object()
 
 
 class lazyproperty(Generic[T]):
@@ -232,8 +233,8 @@ class lazyproperty(Generic[T]):
 
         # --- when accessed on instance, start by checking instance __dict__ for
         # --- item with key matching the wrapped function's name
-        value = obj.__dict__.get(self._name)
-        if value is None:
+        value = obj.__dict__.get(self._name, _NOT_COMPUTED)
+        if value is _NOT_COMPUTED:
             # --- on first access, the __dict__ item will be absent. Evaluate fget()
             # --- and store that value in the (otherwise unused) host-object
             # --- __dict__ value of same name ('fget' nominally)

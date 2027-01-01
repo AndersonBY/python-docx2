@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from docx.opc.part import XmlPart
-from docx.shared import Cm, ElementProxy, Emu, Inches, Length, Mm, Pt, RGBColor, Twips
+from docx.shared import Cm, ElementProxy, Emu, Inches, Length, Mm, Pt, RGBColor, Twips, lazyproperty
 
 from .unitutil.cxml import element
 from .unitutil.mock import FixtureRequest, Mock, instance_mock
@@ -33,6 +33,21 @@ class DescribeElementProxy:
         p = element("w:p")
         proxy = ElementProxy(p)
         assert proxy.element is p
+
+    def it_caches_a_none_value_from_a_lazyproperty(self):
+        class Widget:
+            calls = 0
+
+            @lazyproperty
+            def missing(self):
+                self.calls += 1
+                return None
+
+        widget = Widget()
+
+        assert widget.missing is None
+        assert widget.missing is None
+        assert widget.calls == 1
 
     def it_knows_its_part(self, other_proxy_: Mock, part_: Mock):
         other_proxy_.part = part_

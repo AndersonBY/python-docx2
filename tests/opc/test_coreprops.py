@@ -79,6 +79,21 @@ class DescribeCoreProperties:
         actual_datetime = getattr(core_properties, prop_name)
         assert actual_datetime == expected_datetime
 
+    @pytest.mark.parametrize("prop_name", ["created", "last_printed", "modified"])
+    def it_returns_none_for_an_empty_date_element(self, prop_name: str):
+        xml = b"""
+            <cp:coreProperties
+                xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"
+                xmlns:dcterms="http://purl.org/dc/terms/">
+                <dcterms:created/>
+                <cp:lastPrinted/>
+                <dcterms:modified/>
+            </cp:coreProperties>
+        """
+        core_properties = CoreProperties(cast("CT_CoreProperties", parse_xml(xml)))
+
+        assert getattr(core_properties, prop_name) is None
+
     @pytest.mark.parametrize(
         ("prop_name", "tagname", "value", "str_val", "attrs"),
         [

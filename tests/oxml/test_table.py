@@ -337,6 +337,32 @@ class DescribeCT_Tc:
         assert tc.xml == xml(expected_tc_cxml)
         assert tc_2.xml == xml(expected_tc_2_cxml)
 
+    def it_moves_hyperlink_and_custom_xml_content_when_merging(self):
+        tc = cast(
+            CT_Tc,
+            parse_xml(
+                '<w:tc xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                "<w:p/>"
+                "</w:tc>"
+            ),
+        )
+        other_tc = cast(
+            CT_Tc,
+            parse_xml(
+                '<w:tc xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                "<w:p>"
+                "<w:hyperlink><w:r><w:t>LINKTEXT</w:t></w:r></w:hyperlink>"
+                "</w:p>"
+                "<w:customXml><w:p><w:r><w:t>CUSTOMTEXT</w:t></w:r></w:p></w:customXml>"
+                "</w:tc>"
+            ),
+        )
+
+        other_tc._move_content_to(tc)
+
+        assert "LINKTEXT" in tc.xml
+        assert "CUSTOMTEXT" in tc.xml
+
     @pytest.mark.parametrize(("snippet_idx", "row_idx", "col_idx"), [(0, 0, 0), (4, 0, 0)])
     def it_raises_on_tr_above(self, snippet_idx: int, row_idx: int, col_idx: int):
         tbl = cast(CT_Tbl, parse_xml(snippet_seq("tbl-cells")[snippet_idx]))

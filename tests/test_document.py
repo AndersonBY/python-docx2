@@ -9,6 +9,7 @@ from typing import cast
 
 import pytest
 
+from docx import Document as DocumentFactoryFn
 from docx.comments import Comment, Comments
 from docx.document import Document, _Body
 from docx.enum.section import WD_SECTION
@@ -71,6 +72,14 @@ class DescribeDocument:
 
         add_paragraph_.assert_called_once_with(document, "Spam vs. Bacon", style)
         assert paragraph is paragraph_
+
+    def it_does_not_leave_a_table_when_its_style_is_missing(self):
+        document = DocumentFactoryFn()
+
+        with pytest.raises(KeyError):
+            document.add_table(rows=1, cols=1, style="Missing Table Style")
+
+        assert document.tables == []
 
     def it_raises_on_heading_level_out_of_range(self, document: Document):
         with pytest.raises(ValueError, match="level must be in range 0-9, got -1"):

@@ -9,6 +9,7 @@ from typing import IO, TYPE_CHECKING, Iterator, List, Sequence
 
 from docx.blkcntnr import BlockItemContainer
 from docx.enum.section import WD_SECTION
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.text import WD_BREAK
 from docx.section import Section, Sections
 from docx.shared import ElementProxy, Emu, Inches, Length
@@ -153,6 +154,8 @@ class Document(ElementProxy):
         `style` may be a table style object or a table style name. If `style` is |None|,
         the table inherits the default table style of the document.
         """
+        if style is not None:
+            self._part.get_style_id(style, WD_STYLE_TYPE.TABLE)
         table = self._body.add_table(rows, cols, self._block_width)
         table.style = style
         return table
@@ -233,9 +236,9 @@ class Document(ElementProxy):
     def _block_width(self) -> Length:
         """A |Length| object specifying the space between margins in last section."""
         section = self.sections[-1]
-        page_width = section.page_width or Inches(8.5)
-        left_margin = section.left_margin or Inches(1)
-        right_margin = section.right_margin or Inches(1)
+        page_width = section.page_width if section.page_width is not None else Inches(8.5)
+        left_margin = section.left_margin if section.left_margin is not None else Inches(1)
+        right_margin = section.right_margin if section.right_margin is not None else Inches(1)
         return Emu(page_width - left_margin - right_margin)
 
     @property

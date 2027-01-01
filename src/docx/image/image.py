@@ -91,7 +91,8 @@ class Image:
 
         Defaults to 72 when not present in the file, as is often the case.
         """
-        return self._image_header.horz_dpi
+        dpi = self._image_header.horz_dpi
+        return dpi if dpi and dpi > 0 else 72
 
     @property
     def vert_dpi(self) -> int:
@@ -99,7 +100,8 @@ class Image:
 
         Defaults to 72 when not present in the file, as is often the case.
         """
-        return self._image_header.vert_dpi
+        dpi = self._image_header.vert_dpi
+        return dpi if dpi and dpi > 0 else 72
 
     @property
     def width(self) -> Inches:
