@@ -747,7 +747,10 @@ class CT_Tc(BaseOxmlElement):
         tr_below = self._tr_below
         if tr_below is None:
             return None
-        return tr_below.tc_at_grid_offset(self.grid_offset)
+        try:
+            return tr_below.tc_at_grid_offset(self.grid_offset)
+        except ValueError:
+            return None
 
     @property
     def _tr(self) -> CT_Row:

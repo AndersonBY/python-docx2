@@ -60,6 +60,30 @@ class DescribeCT_Tc:
 
         assert tc.grid_offset == expected_value
 
+    def it_ends_a_vertical_span_when_the_next_row_has_no_matching_cell(self):
+        tbl = cast(
+            CT_Tbl,
+            parse_xml(
+                """
+                <w:tbl xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+                  <w:tblGrid><w:gridCol/><w:gridCol/><w:gridCol/><w:gridCol/></w:tblGrid>
+                  <w:tr>
+                    <w:tc><w:tcPr><w:vMerge w:val="restart"/></w:tcPr></w:tc>
+                    <w:tc><w:tcPr><w:gridSpan w:val="2"/></w:tcPr></w:tc>
+                    <w:tc><w:tcPr><w:vMerge w:val="restart"/></w:tcPr></w:tc>
+                  </w:tr>
+                  <w:tr>
+                    <w:tc><w:tcPr><w:vMerge w:val="continue"/></w:tcPr></w:tc>
+                    <w:tc><w:tcPr><w:vMerge w:val="continue"/></w:tcPr></w:tc>
+                  </w:tr>
+                </w:tbl>
+                """
+            ),
+        )
+        tc = tbl.tr_lst[0].tc_lst[2]
+
+        assert tc.bottom == 1
+
     def it_can_merge_to_another_tc(
         self, tr_: Mock, _span_dimensions_: Mock, _tbl_: Mock, _grow_to_: Mock, top_tc_: Mock
     ):
