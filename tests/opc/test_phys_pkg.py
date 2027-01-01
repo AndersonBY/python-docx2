@@ -65,9 +65,18 @@ class DescribeDirPkgReader:
 
 
 class DescribePhysPkgReader:
-    def it_raises_when_pkg_path_is_not_a_package(self):
-        with pytest.raises(PackageNotFoundError):
-            PhysPkgReader("foobar")
+    def it_raises_file_not_found_when_pkg_path_does_not_exist(self, tmp_path):
+        pkg_path = tmp_path / "missing.docx"
+
+        with pytest.raises(FileNotFoundError, match="No such file or directory"):
+            PhysPkgReader(pkg_path)
+
+    def it_raises_package_not_found_when_pkg_path_is_not_a_zip(self, tmp_path):
+        pkg_path = tmp_path / "not-a-docx.docx"
+        pkg_path.write_text("not a zip archive")
+
+        with pytest.raises(PackageNotFoundError, match="not a ZIP archive"):
+            PhysPkgReader(pkg_path)
 
 
 class DescribeZipPkgReader:

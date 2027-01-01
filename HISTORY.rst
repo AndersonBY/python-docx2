@@ -3,6 +3,12 @@
 Release History
 ---------------
 
+1.2.17 (2027-01-01)
++++++++++++++++++++
+
+- Distinguish missing package paths from existing files that are not ZIP archives.
+
+
 1.2.16 (2027-01-01)
 +++++++++++++++++++
 

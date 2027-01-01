@@ -1,5 +1,6 @@
 """Provides a general interface to a `physical` OPC package, such as a zip file."""
 
+import errno
 import os
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, is_zipfile
 
@@ -13,14 +14,16 @@ class PhysPkgReader:
     """Factory for physical package reader objects."""
 
     def __new__(cls, pkg_file):
-        # if `pkg_file` is a string, treat it as a path
-        if isinstance(pkg_file, str):
+        if isinstance(pkg_file, (str, bytes, os.PathLike)):
+            pkg_file = os.fspath(pkg_file)
             if os.path.isdir(pkg_file):
                 reader_cls = _DirPkgReader
+            elif not os.path.exists(pkg_file):
+                raise FileNotFoundError(errno.ENOENT, os.strerror(errno.ENOENT), pkg_file)
             elif is_zipfile(pkg_file):
                 reader_cls = _ZipPkgReader
             else:
-                raise PackageNotFoundError("Package not found at '%s'" % pkg_file)
+                raise PackageNotFoundError("File is not a ZIP archive: '%s'" % pkg_file)
         else:  # assume it's a stream and pass it to Zip reader to sort out
             reader_cls = _ZipPkgReader
 
