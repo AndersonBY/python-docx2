@@ -1,6 +1,7 @@
 """Low-level, read-only API to a serialized Open Packaging Convention (OPC) package."""
 
 from docx.opc.constants import RELATIONSHIP_TARGET_MODE as RTM
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.opc.oxml import parse_xml
 from docx.opc.packuri import PACKAGE_URI, PackURI
 from docx.opc.phys_pkg import PhysPkgReader
@@ -178,11 +179,14 @@ class _SerializedRelationship:
         self._reltype = rel_elm.reltype
         self._target_mode = rel_elm.target_mode
         self._target_ref = rel_elm.target_ref
+        self._is_internal_bookmark = self._reltype == RT.HYPERLINK and self._target_ref.startswith(
+            "#"
+        )
 
     @property
     def is_external(self):
         """True if target_mode is ``RTM.EXTERNAL``"""
-        return self._target_mode == RTM.EXTERNAL
+        return self._target_mode == RTM.EXTERNAL or self._is_internal_bookmark
 
     @property
     def reltype(self):

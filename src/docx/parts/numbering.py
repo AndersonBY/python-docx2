@@ -1,7 +1,20 @@
 """|NumberingPart| and closely related objects."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
+from typing_extensions import Self
+
+from ..opc.constants import CONTENT_TYPE as CT
+from ..opc.packuri import PackURI
 from ..opc.part import XmlPart
+from ..oxml.numbering import CT_Numbering
+from ..oxml.parser import OxmlElement
 from ..shared import lazyproperty
+
+if TYPE_CHECKING:
+    from ..package import Package
 
 
 class NumberingPart(XmlPart):
@@ -9,9 +22,12 @@ class NumberingPart(XmlPart):
     or glossary."""
 
     @classmethod
-    def new(cls) -> "NumberingPart":
+    def new(cls, package: Package) -> Self:
         """Newly created numbering part, containing only the root ``<w:numbering>`` element."""
-        raise NotImplementedError
+        partname = PackURI("/word/numbering.xml")
+        content_type = CT.WML_NUMBERING
+        element = cast(CT_Numbering, OxmlElement("w:numbering"))
+        return cls(partname, content_type, element, package)
 
     @lazyproperty
     def numbering_definitions(self):

@@ -88,6 +88,8 @@ class ImageParts:
         """Return the image part in this collection having a SHA1 hash matching `sha1`,
         or |None| if not found."""
         for image_part in self._image_parts:
+            if not isinstance(image_part, ImagePart):
+                continue
             if image_part.sha1 == sha1:
                 return image_part
         return None

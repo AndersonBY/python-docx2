@@ -401,18 +401,31 @@ class Describe_SerializedRelationship:
         assert srel.target_mode == RTM.INTERNAL
 
     def it_knows_when_it_is_external(self):
-        cases = (RTM.INTERNAL, RTM.EXTERNAL, "FOOBAR")
+        cases = ((RTM.INTERNAL, "other"), (RTM.EXTERNAL, "other"), ("FOOBAR", "other"))
         expected_values = (False, True, False)
-        for target_mode, expected_value in zip(cases, expected_values):
+        for (target_mode, target_ref), expected_value in zip(cases, expected_values):
             rel_elm = Mock(
                 name="rel_elm",
                 rId=None,
                 reltype=None,
-                target_ref=None,
+                target_ref=target_ref,
                 target_mode=target_mode,
             )
             srel = _SerializedRelationship(None, rel_elm)
             assert srel.is_external is expected_value
+
+    def it_treats_a_hyperlink_to_a_bookmark_as_external(self):
+        rel_elm = Mock(
+            name="rel_elm",
+            rId="rId9",
+            reltype="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+            target_ref="#MyBookmark",
+            target_mode=RTM.INTERNAL,
+        )
+
+        srel = _SerializedRelationship("/word", rel_elm)
+
+        assert srel.is_external is True
 
     def it_can_calculate_its_target_partname(self):
         # test data --------------------

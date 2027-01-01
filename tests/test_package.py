@@ -8,6 +8,7 @@ import pytest
 
 from docx.image.image import Image
 from docx.opc.packuri import PackURI
+from docx.opc.part import Part
 from docx.package import ImageParts, Package
 from docx.parts.image import ImagePart
 
@@ -101,6 +102,14 @@ class DescribeImageParts:
         _get_by_sha1_.assert_called_once_with(image_parts, "fa1afe1")
         _add_image_part_.assert_called_once_with(image_parts, image_)
         assert image_part is image_part_
+
+    def it_skips_non_image_parts_when_finding_a_match(self, request):
+        image_parts = ImageParts()
+        image_parts.append(instance_mock(request, Part))
+        image_part = instance_mock(request, ImagePart, sha1="f005ba11")
+        image_parts.append(image_part)
+
+        assert image_parts._get_by_sha1("f005ba11") is image_part
 
     @pytest.mark.parametrize(
         ("existing_partname_numbers", "expected_partname_number"),

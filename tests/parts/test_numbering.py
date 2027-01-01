@@ -2,6 +2,8 @@
 
 import pytest
 
+from docx.opc.constants import CONTENT_TYPE as CT
+from docx.opc.packuri import PackURI
 from docx.oxml.numbering import CT_Numbering
 from docx.parts.numbering import NumberingPart, _NumberingDefinitions
 
@@ -10,6 +12,14 @@ from ..unitutil.mock import class_mock, instance_mock
 
 
 class DescribeNumberingPart:
+    def it_can_create_a_new_numbering_part(self, package_):
+        numbering_part = NumberingPart.new(package_)
+
+        assert numbering_part.partname == PackURI("/word/numbering.xml")
+        assert numbering_part.content_type == CT.WML_NUMBERING
+        assert isinstance(numbering_part.element, CT_Numbering)
+        assert numbering_part.package is package_
+
     def it_provides_access_to_the_numbering_definitions(self, num_defs_fixture):
         (
             numbering_part,
@@ -50,6 +60,10 @@ class DescribeNumberingPart:
     @pytest.fixture
     def numbering_elm_(self, request):
         return instance_mock(request, CT_Numbering)
+
+    @pytest.fixture
+    def package_(self, request):
+        return instance_mock(request, object)
 
 
 class Describe_NumberingDefinitions:
