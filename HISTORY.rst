@@ -3,6 +3,12 @@
 Release History
 ---------------
 
+1.2.21 (2027-01-02)
+++++++++++++++++++++
+
+- Reduce text conversion overhead when reading run content.
+
+
 1.2.20 (2027-01-01)
 +++++++++++++++++++
 
