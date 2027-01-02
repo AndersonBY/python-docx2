@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """Unit test suite for the docx.parts.document module."""
 
 import pytest

@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from docx.dml.color import ColorFormat
 from docx.enum.text import WD_UNDERLINE
 from docx.shared import ElementProxy, Emu
 
 if TYPE_CHECKING:
+    import docx.types as t
+    from docx.dml.color import RPrParent
     from docx.enum.text import WD_COLOR_INDEX
-    from docx.oxml.text.run import CT_R
     from docx.shared import Length
 
 
@@ -18,9 +19,10 @@ class Font(ElementProxy):
     """Proxy object for parent of a `<w:rPr>` element and providing access to
     character properties such as font name, font size, bold, and subscript."""
 
-    def __init__(self, r: CT_R, parent: Any | None = None):
+    _element: RPrParent
+
+    def __init__(self, r: RPrParent, parent: t.ProvidesXmlPart | None = None):
         super().__init__(r, parent)
-        self._element = r
         self._r = r
 
     @property
@@ -420,9 +422,9 @@ class Font(ElementProxy):
         rPr = self._element.rPr
         if rPr is None:
             return None
-        return rPr._get_bool_val(name)  # pyright: ignore[reportPrivateUsage]
+        return rPr._get_bool_val(name)
 
     def _set_bool_prop(self, name: str, value: bool | None):
         """Assign `value` to the boolean child `name` of `w:rPr`."""
         rPr = self._element.get_or_add_rPr()
-        rPr._set_bool_val(name, value)  # pyright: ignore[reportPrivateUsage]
+        rPr._set_bool_val(name, value)

@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """Unit test suite for the docx.section module."""
 
 from __future__ import annotations

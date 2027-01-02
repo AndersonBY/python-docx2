@@ -22,11 +22,11 @@ class DescribeGif:
         assert isinstance(gif, Gif)
 
     def it_knows_its_content_type(self):
-        gif = Gif(None, None, None, None)
+        gif = Gif(100, 200, 72, 72)
         assert gif.content_type == MIME_TYPE.GIF
 
     def it_knows_its_default_ext(self):
-        gif = Gif(None, None, None, None)
+        gif = Gif(100, 200, 72, 72)
         assert gif.default_ext == "gif"
 
     # fixture components ---------------------------------------------

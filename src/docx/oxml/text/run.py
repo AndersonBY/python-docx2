@@ -37,11 +37,14 @@ class CT_R(BaseOxmlElement):
 
     add_br: Callable[[], CT_Br]
     add_tab: Callable[[], CT_TabStop]
+    br_lst: List[CT_Br]
+    tab_lst: List[CT_TabStop]
+    t_lst: List[CT_Text]
     get_or_add_rPr: Callable[[], CT_RPr]
     _add_drawing: Callable[[], CT_Drawing]
     _add_t: Callable[..., CT_Text]
 
-    rPr: CT_RPr | None = ZeroOrOne("w:rPr")  # pyright: ignore[reportAssignmentType]
+    rPr: CT_RPr | None = ZeroOrOne("w:rPr")
     br = ZeroOrMore("w:br")
     cr = ZeroOrMore("w:cr")
     drawing = ZeroOrMore("w:drawing")
@@ -153,7 +156,7 @@ class CT_R(BaseOxmlElement):
         return run_text(self)
 
     @text.setter
-    def text(self, text: str):  # pyright: ignore[reportIncompatibleMethodOverride]
+    def text(self, text: str):  # ty: ignore[incompatible-property-override]
         self.clear_content()
         _RunContentAppender.append_to_run_from_text(self, text)
 
@@ -186,10 +189,12 @@ class CT_R(BaseOxmlElement):
 class CT_Br(BaseOxmlElement):
     """`<w:br>` element, indicating a line, page, or column break in a run."""
 
-    type: str | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    type: str | None = OptionalAttribute(
         "w:type", ST_BrType, default="textWrapping"
     )
-    clear: str | None = OptionalAttribute("w:clear", ST_BrClear)  # pyright: ignore
+    clear: str | None = OptionalAttribute(  # ty: ignore[incompatible-attribute-override]
+        "w:clear", ST_BrClear
+    )
 
     def __str__(self) -> str:
         """Text equivalent of this element. Actual value depends on break type.
@@ -255,7 +260,7 @@ class CT_PTab(BaseOxmlElement):
 class CT_Sym(BaseOxmlElement):
     """`<w:sym>` element, representing a symbol character in a run."""
 
-    char: str = RequiredAttribute("w:char", XsdString)  # pyright: ignore[reportAssignmentType]
+    char: str = RequiredAttribute("w:char", XsdString)
 
     def __str__(self) -> str:
         """Return the Unicode character represented by the hexadecimal code point."""

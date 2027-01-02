@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """Unit-test suite for the docx.text.pagebreak module."""
 
 from typing import cast

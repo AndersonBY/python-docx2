@@ -158,7 +158,9 @@ class DescribeCT_Styles:
         assert styles.get_by_name("First") is first
 
         first.set(qn("w:styleId"), "renamed-id")
-        first.find(qn("w:name")).set(qn("w:val"), "Renamed")
+        name = first.find(qn("w:name"))
+        assert name is not None
+        name.set(qn("w:val"), "Renamed")
         assert styles.get_by_id("first") is None
         assert styles.get_by_id("renamed-id") is first
         assert styles.get_by_name("First") is None

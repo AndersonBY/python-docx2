@@ -97,12 +97,12 @@ class CT_Comment(BaseOxmlElement):
     """
 
     # -- attributes on `w:comment` --
-    id: int = RequiredAttribute("w:id", ST_DecimalNumber)  # pyright: ignore[reportAssignmentType]
-    author: str = RequiredAttribute("w:author", ST_String)  # pyright: ignore[reportAssignmentType]
-    initials: str | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    id: int = RequiredAttribute("w:id", ST_DecimalNumber)
+    author: str = RequiredAttribute("w:author", ST_String)
+    initials: str | None = OptionalAttribute(
         "w:initials", ST_String
     )
-    date: dt.datetime | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    date: dt.datetime | None = OptionalAttribute(
         "w:date", ST_DateTime
     )
 

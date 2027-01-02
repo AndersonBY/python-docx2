@@ -10,11 +10,14 @@ from docx.oxml.parser import parse_xml
 from docx.parts.story import StoryPart
 
 if TYPE_CHECKING:
+    from docx.oxml.section import CT_HdrFtr
     from docx.package import Package
 
 
 class FooterPart(StoryPart):
     """Definition of a section footer."""
+
+    _element: CT_HdrFtr
 
     @classmethod
     def new(cls, package: Package):
@@ -35,6 +38,8 @@ class FooterPart(StoryPart):
 
 class HeaderPart(StoryPart):
     """Definition of a section header."""
+
+    _element: CT_HdrFtr
 
     @classmethod
     def new(cls, package: Package):

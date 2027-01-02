@@ -4,6 +4,7 @@ import pytest
 
 from docx.opc.constants import CONTENT_TYPE as CT
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from docx.opc.packuri import PackURI
 from docx.opc.part import PartFactory
 from docx.package import Package
 from docx.parts.hdrftr import FooterPart, HeaderPart
@@ -16,10 +17,10 @@ class DescribeFooterPart:
     def it_is_used_by_loader_to_construct_footer_part(
         self, package_, FooterPart_load_, footer_part_
     ):
-        partname = "footer1.xml"
+        partname = PackURI("/word/footer1.xml")
         content_type = CT.WML_FOOTER
         reltype = RT.FOOTER
-        blob = "<w:ftr/>"
+        blob = b"<w:ftr/>"
         FooterPart_load_.return_value = footer_part_
 
         part = PartFactory(partname, content_type, reltype, blob, package_)
@@ -82,10 +83,10 @@ class DescribeHeaderPart:
     def it_is_used_by_loader_to_construct_header_part(
         self, package_, HeaderPart_load_, header_part_
     ):
-        partname = "header1.xml"
+        partname = PackURI("/word/header1.xml")
         content_type = CT.WML_HEADER
         reltype = RT.HEADER
-        blob = "<w:hdr/>"
+        blob = b"<w:hdr/>"
         HeaderPart_load_.return_value = header_part_
 
         part = PartFactory(partname, content_type, reltype, blob, package_)

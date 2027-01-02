@@ -1,8 +1,13 @@
 """Test suite for the docx.styles.style module."""
 
+import io
+
 import pytest
 
+from docx import Document
 from docx.enum.style import WD_STYLE_TYPE
+from docx.oxml.ns import qn
+from docx.oxml.styles import CT_Style, CT_Styles
 from docx.styles.style import (
     BaseStyle,
     CharacterStyle,
@@ -14,11 +19,35 @@ from docx.styles.style import (
 from docx.text.font import Font
 from docx.text.parfmt import ParagraphFormat
 
-from ..unitutil.cxml import element, xml
+from ..unitutil.cxml import element_as, xml
 from ..unitutil.mock import call, class_mock, function_mock, instance_mock
 
 
 class DescribeStyleFactory:
+    def it_preserves_implicit_paragraph_styles_across_save_and_reopen(self):
+        document = Document()
+        style = document.styles.add_style("Implicit", WD_STYLE_TYPE.PARAGRAPH)
+        del style.element.attrib[qn("w:type")]
+
+        paragraph = document.add_paragraph("Text", style="Implicit")
+        assert paragraph.style is not None
+        assert paragraph.style.name == "Implicit"
+
+        stream = io.BytesIO()
+        document.save(stream)
+        stream.seek(0)
+        reopened = Document(stream)
+        reopened_style = reopened.paragraphs[-1].style
+        assert reopened_style is not None
+        assert reopened_style.name == "Implicit"
+        assert qn("w:type") not in reopened.styles["Implicit"].element.attrib
+
+    def it_defaults_to_paragraph_style_when_type_is_absent(self):
+        style = StyleFactory(element_as(CT_Style, "w:style"))
+
+        assert isinstance(style, ParagraphStyle)
+        assert style.type == WD_STYLE_TYPE.PARAGRAPH
+
     def it_constructs_the_right_type_of_style(self, factory_fixture):
         style_elm, StyleCls_, style_ = factory_fixture
         style = StyleFactory(style_elm)
@@ -48,7 +77,7 @@ class DescribeStyleFactory:
             "numbering": (_NumberingStyle_, numbering_style_),
         }[request.param]
         style_cxml = "w:style{w:type=%s}" % type_attr_val
-        style_elm = element(style_cxml)
+        style_elm = element_as(CT_Style, style_cxml)
         return style_elm, StyleCls_, style_mock
 
     # fixture components -----------------------------------
@@ -181,13 +210,13 @@ class DescribeBaseStyle:
     )
     def builtin_get_fixture(self, request):
         style_cxml, expected_value = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         return style, expected_value
 
     @pytest.fixture
     def delete_fixture(self):
-        styles = element("w:styles/w:style")
-        style = BaseStyle(styles[0])
+        styles = element_as(CT_Styles, "w:styles/w:style")
+        style = BaseStyle(styles.style_lst[0])
         expected_xml = xml("w:styles")
         return style, styles, expected_xml
 
@@ -201,7 +230,7 @@ class DescribeBaseStyle:
     )
     def hidden_get_fixture(self, request):
         style_cxml, expected_value = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         return style, expected_value
 
     @pytest.fixture(
@@ -216,7 +245,7 @@ class DescribeBaseStyle:
     )
     def hidden_set_fixture(self, request):
         style_cxml, value, expected_cxml = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         expected_xml = xml(expected_cxml)
         return style, value, expected_xml
 
@@ -228,7 +257,7 @@ class DescribeBaseStyle:
     )
     def id_get_fixture(self, request):
         style_cxml, expected_value = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         return style, expected_value
 
     @pytest.fixture(
@@ -241,7 +270,7 @@ class DescribeBaseStyle:
     )
     def id_set_fixture(self, request):
         style_cxml, new_value, expected_style_cxml = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         expected_xml = xml(expected_style_cxml)
         return style, new_value, expected_xml
 
@@ -255,7 +284,7 @@ class DescribeBaseStyle:
     )
     def locked_get_fixture(self, request):
         style_cxml, expected_value = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         return style, expected_value
 
     @pytest.fixture(
@@ -270,7 +299,7 @@ class DescribeBaseStyle:
     )
     def locked_set_fixture(self, request):
         style_cxml, value, expected_cxml = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         expected_xml = xml(expected_cxml)
         return style, value, expected_xml
 
@@ -283,7 +312,7 @@ class DescribeBaseStyle:
     )
     def name_get_fixture(self, request):
         style_cxml, expected_value = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         return style, expected_value
 
     @pytest.fixture(
@@ -295,7 +324,7 @@ class DescribeBaseStyle:
     )
     def name_set_fixture(self, request):
         style_cxml, new_value, expected_style_cxml = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         expected_xml = xml(expected_style_cxml)
         return style, new_value, expected_xml
 
@@ -307,7 +336,7 @@ class DescribeBaseStyle:
     )
     def priority_get_fixture(self, request):
         style_cxml, expected_value = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         return style, expected_value
 
     @pytest.fixture(
@@ -319,7 +348,7 @@ class DescribeBaseStyle:
     )
     def priority_set_fixture(self, request):
         style_cxml, value, expected_cxml = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         expected_xml = xml(expected_cxml)
         return style, value, expected_xml
 
@@ -333,7 +362,7 @@ class DescribeBaseStyle:
     )
     def quick_get_fixture(self, request):
         style_cxml, expected_value = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         return style, expected_value
 
     @pytest.fixture(
@@ -347,7 +376,7 @@ class DescribeBaseStyle:
     )
     def quick_set_fixture(self, request):
         style_cxml, new_value, expected_style_cxml = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         expected_xml = xml(expected_style_cxml)
         return style, new_value, expected_xml
 
@@ -361,7 +390,7 @@ class DescribeBaseStyle:
     )
     def type_get_fixture(self, request):
         style_cxml, expected_value = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         return style, expected_value
 
     @pytest.fixture(
@@ -374,7 +403,7 @@ class DescribeBaseStyle:
     )
     def unhide_get_fixture(self, request):
         style_cxml, expected_value = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         return style, expected_value
 
     @pytest.fixture(
@@ -389,7 +418,7 @@ class DescribeBaseStyle:
     )
     def unhide_set_fixture(self, request):
         style_cxml, value, expected_cxml = request.param
-        style = BaseStyle(element(style_cxml))
+        style = BaseStyle(element_as(CT_Style, style_cxml))
         expected_xml = xml(expected_cxml)
         return style, value, expected_xml
 
@@ -424,10 +453,10 @@ class DescribeCharacterStyle:
     )
     def base_get_fixture(self, request, StyleFactory_):
         styles_cxml, style_idx, base_style_idx = request.param
-        styles = element(styles_cxml)
-        style = CharacterStyle(styles[style_idx])
+        styles = element_as(CT_Styles, styles_cxml)
+        style = CharacterStyle(styles.style_lst[style_idx])
         if base_style_idx >= 0:
-            base_style = styles[base_style_idx]
+            base_style = styles.style_lst[base_style_idx]
             StyleFactory_calls = [call(base_style)]
             expected_value = StyleFactory_.return_value
         else:
@@ -444,7 +473,7 @@ class DescribeCharacterStyle:
     )
     def base_set_fixture(self, request, style_):
         style_cxml, base_style_id, expected_style_cxml = request.param
-        style = CharacterStyle(element(style_cxml))
+        style = CharacterStyle(element_as(CT_Style, style_cxml))
         style_.style_id = base_style_id
         base_style = style_ if base_style_id is not None else None
         expected_xml = xml(expected_style_cxml)
@@ -452,7 +481,7 @@ class DescribeCharacterStyle:
 
     @pytest.fixture
     def font_fixture(self, Font_, font_):
-        style = CharacterStyle(element("w:style"))
+        style = CharacterStyle(element_as(CT_Style, "w:style"))
         return style, Font_, font_
 
     # fixture components ---------------------------------------------
@@ -502,17 +531,18 @@ class DescribeParagraphStyle:
     )
     def next_get_fixture(self, request):
         style_name, next_style_name = request.param
-        styles = element(
+        styles = element_as(
+            CT_Styles,
             "w:styles/("
             "w:style{w:type=paragraph,w:styleId=H1}/w:next{w:val=Body},"
             "w:style{w:type=paragraph,w:styleId=H2}/w:next{w:val=Char},"
-            "w:style{w:type=paragraph,w:styleId=Body},"
+            "w:style{w:styleId=Body},"
             "w:style{w:type=paragraph,w:styleId=Foo}/w:next{w:val=Bar},"
             "w:style{w:type=character,w:styleId=Char})"
         )
         style_names = ["H1", "H2", "Body", "Foo", "Char"]
-        style_elm = styles[style_names.index(style_name)]
-        next_style_elm = styles[style_names.index(next_style_name)]
+        style_elm = styles.style_lst[style_names.index(style_name)]
+        next_style_elm = styles.style_lst[style_names.index(next_style_name)]
         style = ParagraphStyle(style_elm)
         next_style = ParagraphStyle(next_style_elm) if style_name == "H1" else style
         return style, next_style
@@ -526,10 +556,11 @@ class DescribeParagraphStyle:
     )
     def next_set_fixture(self, request):
         style_name, next_style_name, style_cxml = request.param
-        styles = element(
+        styles = element_as(
+            CT_Styles,
             "w:styles/(w:style{w:type=paragraph,w:styleId=H},w:style{w:type=paragraph,w:styleId=B})"
         )
-        style_elms = {"H": styles[0], "B": styles[1]}
+        style_elms = {"H": styles.style_lst[0], "B": styles.style_lst[1]}
         style = ParagraphStyle(style_elms[style_name])
         next_style = ParagraphStyle(style_elms[next_style_name]) if next_style_name else None
         expected_xml = xml(style_cxml)
@@ -537,7 +568,7 @@ class DescribeParagraphStyle:
 
     @pytest.fixture
     def parfmt_fixture(self, ParagraphFormat_, paragraph_format_):
-        style = ParagraphStyle(element("w:style"))
+        style = ParagraphStyle(element_as(CT_Style, "w:style"))
         return style, ParagraphFormat_, paragraph_format_
 
     # fixture components ---------------------------------------------

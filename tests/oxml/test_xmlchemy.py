@@ -329,6 +329,10 @@ class DescribeOneAndOnlyOne:
         parent, oooChild = getter_fixture
         assert parent.oooChild is oooChild
 
+    def it_rejects_extra_constructor_arguments(self):
+        with pytest.raises(TypeError):
+            OneAndOnlyOne("w:oooChild", ("w:after",))  # ty: ignore[no-matching-overload]
+
     # fixtures -------------------------------------------------------
 
     @pytest.fixture
@@ -428,7 +432,9 @@ class DescribeOptionalAttribute:
         assert parent.xml == expected_xml
 
     def it_adds_a_docstring_for_the_property(self):
-        assert CT_Parent.optAttr.__doc__.startswith("ST_IntegerType type-converted value of ")
+        doc = CT_Parent.optAttr.__doc__
+        assert doc is not None
+        assert doc.startswith("ST_IntegerType type-converted value of ")
 
     # fixtures -------------------------------------------------------
 
@@ -459,7 +465,9 @@ class DescribeRequiredAttribute:
         assert parent.xml == expected_xml
 
     def it_adds_a_docstring_for_the_property(self):
-        assert CT_Parent.reqAttr.__doc__.startswith("ST_IntegerType type-converted value of ")
+        doc = CT_Parent.reqAttr.__doc__
+        assert doc is not None
+        assert doc.startswith("ST_IntegerType type-converted value of ")
 
     def it_raises_on_get_when_attribute_not_present(self):
         parent = a_parent().with_nsdecls().element

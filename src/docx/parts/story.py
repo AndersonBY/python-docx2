@@ -8,7 +8,8 @@ from typing import IO, TYPE_CHECKING, Tuple, cast
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.opc.part import XmlPart
 from docx.oxml.shape import CT_Inline
-from docx.shared import Length, lazyproperty
+from docx.package import Package
+from docx.shared import Length
 
 if TYPE_CHECKING:
     from docx.enum.style import WD_STYLE_TYPE
@@ -35,9 +36,7 @@ class StoryPart(XmlPart):
         `image` is an |Image| instance providing access to the properties of the image,
         such as dimensions and image type.
         """
-        package = self._package
-        assert package is not None
-        image_part = package.get_or_add_image_part(image_descriptor)
+        image_part = self._word_package.get_or_add_image_part(image_descriptor)
         rId = self.relate_to(image_part, RT.IMAGE)
         return rId, image_part.image
 
@@ -96,9 +95,22 @@ class StoryPart(XmlPart):
             return 1
         return max(used_ids) + 1
 
-    @lazyproperty
+    _cached_document_part: Tuple[Package, DocumentPart] | None = None
+
+    @property
     def _document_part(self) -> DocumentPart:
         """|DocumentPart| object for this package."""
-        package = self.package
-        assert package is not None
-        return cast("DocumentPart", package.main_document_part)
+        package = self._word_package
+        cached = self._cached_document_part
+        if cached is not None and cached[0] is package:
+            return cached[1]
+        document_part = cast("DocumentPart", package.main_document_part)
+        self._cached_document_part = (package, document_part)
+        return document_part
+
+    @property
+    def _word_package(self) -> Package:
+        package = self._package
+        if not isinstance(package, Package):
+            raise TypeError("story part requires a docx.package.Package")
+        return package

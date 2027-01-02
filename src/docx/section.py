@@ -15,7 +15,7 @@ from docx.text.paragraph import Paragraph
 if TYPE_CHECKING:
     from docx.enum.section import WD_ORIENTATION, WD_SECTION_START
     from docx.oxml.document import CT_Document
-    from docx.oxml.section import CT_SectPr
+    from docx.oxml.section import CT_HdrFtr, CT_SectPr
     from docx.parts.document import DocumentPart
     from docx.parts.story import StoryPart
     from docx.shared import Length
@@ -376,7 +376,7 @@ class _BaseHeaderFooter(BlockItemContainer):
         raise NotImplementedError("must be implemented by each subclass")
 
     @property
-    def _element(self):
+    def _element(self) -> CT_HdrFtr:
         """`w:hdr` or `w:ftr` element, root of header/footer part."""
         return self._get_or_add_definition().element
 

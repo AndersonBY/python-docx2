@@ -4,6 +4,7 @@ import pytest
 
 from docx.opc.constants import CONTENT_TYPE as CT
 from docx.opc.package import OpcPackage
+from docx.opc.packuri import PackURI
 from docx.oxml.styles import CT_Styles
 from docx.parts.styles import StylesPart
 from docx.styles.styles import Styles
@@ -31,7 +32,9 @@ class DescribeStylesPart:
 
     @pytest.fixture
     def styles_fixture(self, Styles_, styles_elm_, styles_):
-        styles_part = StylesPart(None, None, styles_elm_, None)
+        styles_part = StylesPart(
+            PackURI("/word/styles.xml"), CT.WML_STYLES, styles_elm_, OpcPackage()
+        )
         return styles_part, Styles_, styles_
 
     # fixture components ---------------------------------------------

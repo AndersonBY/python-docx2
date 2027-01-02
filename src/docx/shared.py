@@ -13,6 +13,7 @@ from typing import (
     Tuple,
     TypeVar,
     cast,
+    overload,
 )
 
 if TYPE_CHECKING:
@@ -127,7 +128,7 @@ class RGBColor(Tuple[int, int, int]):
     def __new__(cls, r: int, g: int, b: int):
         msg = "RGBColor() takes three integer values 0-255"
         for val in (r, g, b):
-            if not isinstance(val, int):  # pyright: ignore[reportUnnecessaryIsInstance]
+            if not isinstance(val, int):
                 raise TypeError(msg)
             if val < 0 or val > 255:
                 raise ValueError(msg)
@@ -205,6 +206,8 @@ class lazyproperty(Generic[T]):
     Not suitable for wrapping a function (as opposed to a method) because it is not
     callable."""
 
+    __name__: str
+
     def __init__(self, fget: Callable[..., T]) -> None:
         """*fget* is the decorated method (a "getter" function).
 
@@ -215,12 +218,17 @@ class lazyproperty(Generic[T]):
         """
         # --- maintain a reference to the wrapped getter method
         self._fget = fget
-        # --- and store the name of that decorated method
-        self._name = fget.__name__
         # --- adopt fget's __name__, __doc__, and other attributes
-        functools.update_wrapper(self, fget)  # pyright: ignore
+        functools.update_wrapper(self, fget)  # ty: ignore[invalid-argument-type]
+        self._name = self.__name__
 
-    def __get__(self, obj: Any, type: Any = None) -> T:
+    @overload
+    def __get__(self, obj: None, type: type) -> lazyproperty[T]: ...
+
+    @overload
+    def __get__(self, obj: object, type: type | None = None) -> T: ...
+
+    def __get__(self, obj: object | None, type: type | None = None) -> T | lazyproperty[T]:
         """Called on each access of 'fget' attribute on class or instance.
 
         *self* is this instance of a lazyproperty descriptor "wrapping" the property
@@ -236,7 +244,7 @@ class lazyproperty(Generic[T]):
         # --- when accessed on class, e.g. Obj.fget, just return this descriptor
         # --- instance (patched above to look like fget).
         if obj is None:
-            return self  # type: ignore
+            return self
 
         # --- when accessed on instance, start by checking instance __dict__ for
         # --- item with key matching the wrapped function's name
@@ -293,6 +301,9 @@ class ElementProxy:
     def __init__(self, element: BaseOxmlElement, parent: t.ProvidesXmlPart | None = None):
         self._element = element
         self._parent = parent
+
+    def _detach(self) -> None:
+        self._element = None
 
     def __eq__(self, other: object):
         """Return |True| if this proxy object refers to the same oxml element as does

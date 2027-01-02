@@ -3,14 +3,21 @@
 import pytest
 
 from docx.enum.text import WD_TAB_ALIGNMENT, WD_TAB_LEADER
+from docx.oxml.text.parfmt import CT_PPr, CT_TabStop, CT_TabStops
 from docx.shared import Twips
 from docx.text.tabstops import TabStop, TabStops
 
-from ..unitutil.cxml import element, xml
+from ..unitutil.cxml import element_as, xml
 from ..unitutil.mock import call, class_mock, instance_mock
 
 
 class DescribeTabStop:
+    def it_raises_attribute_error_when_repositioning_a_detached_tab(self, position_set_fixture):
+        tab_stop, value, tabs, _, _ = position_set_fixture
+        tabs.remove(tab_stop.element)
+        with pytest.raises(AttributeError):
+            tab_stop.position = value
+
     def it_knows_its_position(self, position_get_fixture):
         tab_stop, expected_value = position_get_fixture
         assert tab_stop.position == expected_value
@@ -19,6 +26,7 @@ class DescribeTabStop:
         tab_stop, value, tabs, new_idx, expected_xml = position_set_fixture
         tab_stop.position = value
         assert tab_stop._tab is tabs[new_idx]
+        assert tab_stop.element is tabs[new_idx]
         assert tabs.xml == expected_xml
 
     def it_knows_its_alignment(self, alignment_get_fixture):
@@ -49,7 +57,7 @@ class DescribeTabStop:
     )
     def alignment_get_fixture(self, request):
         tab_stop_cxml, member = request.param
-        tab_stop = TabStop(element(tab_stop_cxml))
+        tab_stop = TabStop(element_as(CT_TabStop, tab_stop_cxml))
         expected_value = getattr(WD_TAB_ALIGNMENT, member)
         return tab_stop, expected_value
 
@@ -61,7 +69,7 @@ class DescribeTabStop:
     )
     def alignment_set_fixture(self, request):
         tab_stop_cxml, member, expected_cxml = request.param
-        tab_stop = TabStop(element(tab_stop_cxml))
+        tab_stop = TabStop(element_as(CT_TabStop, tab_stop_cxml))
         expected_xml = xml(expected_cxml)
         value = getattr(WD_TAB_ALIGNMENT, member)
         return tab_stop, value, expected_xml
@@ -75,7 +83,7 @@ class DescribeTabStop:
     )
     def leader_get_fixture(self, request):
         tab_stop_cxml, member = request.param
-        tab_stop = TabStop(element(tab_stop_cxml))
+        tab_stop = TabStop(element_as(CT_TabStop, tab_stop_cxml))
         expected_value = getattr(WD_TAB_LEADER, member)
         return tab_stop, expected_value
 
@@ -91,14 +99,14 @@ class DescribeTabStop:
     )
     def leader_set_fixture(self, request):
         tab_stop_cxml, new_value, expected_cxml = request.param
-        tab_stop = TabStop(element(tab_stop_cxml))
+        tab_stop = TabStop(element_as(CT_TabStop, tab_stop_cxml))
         value = None if new_value is None else getattr(WD_TAB_LEADER, new_value)
         expected_xml = xml(expected_cxml)
         return tab_stop, value, expected_xml
 
     @pytest.fixture
     def position_get_fixture(self, request):
-        tab_stop = TabStop(element("w:tab{w:pos=720}"))
+        tab_stop = TabStop(element_as(CT_TabStop, "w:tab{w:pos=720}"))
         return tab_stop, Twips(720)
 
     @pytest.fixture(
@@ -137,7 +145,7 @@ class DescribeTabStop:
     )
     def position_set_fixture(self, request):
         tabs_cxml, value, new_idx, expected_cxml = request.param
-        tabs = element(tabs_cxml)
+        tabs = element_as(CT_TabStops, tabs_cxml)
         tab = tabs.tab_lst[0]
         tab_stop = TabStop(tab)
         expected_xml = xml(expected_cxml)
@@ -165,7 +173,7 @@ class DescribeTabStops:
         assert tab_stop is tab_stop_
 
     def it_raises_on_indexed_access_when_empty(self):
-        tab_stops = TabStops(element("w:pPr"))
+        tab_stops = TabStops(element_as(CT_PPr, "w:pPr"))
         with pytest.raises(IndexError):
             tab_stops[0]
 
@@ -201,7 +209,7 @@ class DescribeTabStops:
     )
     def clear_all_fixture(self, request):
         pPr_cxml = request.param
-        tab_stops = TabStops(element(pPr_cxml))
+        tab_stops = TabStops(element_as(CT_PPr, pPr_cxml))
         expected_xml = xml("w:pPr")
         return tab_stops, expected_xml
 
@@ -222,7 +230,7 @@ class DescribeTabStops:
     )
     def del_fixture(self, request):
         pPr_cxml, idx, expected_cxml = request.param
-        tab_stops = TabStops(element(pPr_cxml))
+        tab_stops = TabStops(element_as(CT_PPr, pPr_cxml))
         expected_xml = xml(expected_cxml)
         return tab_stops, idx, expected_xml
 
@@ -234,7 +242,7 @@ class DescribeTabStops:
     )
     def del_raises_fixture(self, request):
         tab_stops_cxml, idx = request.param
-        tab_stops = TabStops(element(tab_stops_cxml))
+        tab_stops = TabStops(element_as(CT_PPr, tab_stops_cxml))
         return tab_stops, idx
 
     @pytest.fixture(
@@ -274,7 +282,7 @@ class DescribeTabStops:
     )
     def add_tab_fixture(self, request):
         pPr_cxml, position, kwargs, expected_cxml = request.param
-        tab_stops = TabStops(element(pPr_cxml))
+        tab_stops = TabStops(element_as(CT_PPr, pPr_cxml))
         expected_xml = xml(expected_cxml)
         return tab_stops, position, kwargs, expected_xml
 
@@ -287,7 +295,7 @@ class DescribeTabStops:
     )
     def index_fixture(self, request, TabStop_, tab_stop_):
         pPr_cxml, idx = request.param
-        pPr = element(pPr_cxml)
+        pPr = element_as(CT_PPr, pPr_cxml)
         tab = pPr.xpath("./w:tabs/w:tab")[idx]
         tab_stops = TabStops(pPr)
         return tab_stops, idx, TabStop_, tab, tab_stop_
@@ -301,7 +309,7 @@ class DescribeTabStops:
     )
     def iter_fixture(self, request, TabStop_, tab_stop_):
         pPr_cxml, expected_count = request.param
-        pPr = element(pPr_cxml)
+        pPr = element_as(CT_PPr, pPr_cxml)
         tab_elms = pPr.xpath("//w:tab")
         tab_stops = TabStops(pPr)
         expected_calls = [call(tab) for tab in tab_elms]
@@ -315,7 +323,7 @@ class DescribeTabStops:
     )
     def len_fixture(self, request):
         tab_stops_cxml, expected_value = request.param
-        tab_stops = TabStops(element(tab_stops_cxml))
+        tab_stops = TabStops(element_as(CT_PPr, tab_stops_cxml))
         return tab_stops, expected_value
 
     # fixture components ---------------------------------------------

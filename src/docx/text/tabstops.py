@@ -1,7 +1,15 @@
 """Tabstop-related proxy types."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from docx.enum.text import WD_TAB_ALIGNMENT, WD_TAB_LEADER
+from docx.oxml.text.parfmt import CT_TabStops
 from docx.shared import ElementProxy
+
+if TYPE_CHECKING:
+    from docx.oxml.text.parfmt import CT_PPr, CT_TabStop
 
 
 class TabStops(ElementProxy):
@@ -13,17 +21,22 @@ class TabStops(ElementProxy):
     to be constructed directly.
     """
 
-    def __init__(self, element):
+    _element: CT_PPr
+
+    def __init__(self, element: CT_PPr):
         super(TabStops, self).__init__(element, None)
         self._pPr = element
 
     def __delitem__(self, idx):
         """Remove the tab at offset `idx` in this sequence."""
         tabs = self._pPr.tabs
-        try:
-            tabs.remove(tabs[idx])
-        except (AttributeError, IndexError):
+        if tabs is None:
             raise IndexError("tab index out of range")
+        try:
+            tab = tabs[idx]
+        except IndexError:
+            raise IndexError("tab index out of range")
+        tabs.remove(tab)
 
         if len(tabs) == 0:
             self._pPr.remove(tabs)
@@ -75,7 +88,9 @@ class TabStop(ElementProxy):
     Accessed using list semantics on its containing |TabStops| object.
     """
 
-    def __init__(self, element):
+    _element: CT_TabStop
+
+    def __init__(self, element: CT_TabStop):
         super(TabStop, self).__init__(element, None)
         self._tab = element
 
@@ -119,5 +134,7 @@ class TabStop(ElementProxy):
     def position(self, value):
         tab = self._tab
         tabs = tab.getparent()
-        self._tab = tabs.insert_tab_in_order(value, tab.val, tab.leader)
+        if not isinstance(tabs, CT_TabStops):
+            raise AttributeError("tab stop must belong to a tab stop collection")
+        self._element = self._tab = tabs.insert_tab_in_order(value, tab.val, tab.leader)
         tabs.remove(tab)

@@ -1,22 +1,76 @@
-# pyright: reportImportCycles=false
-
 """Enabling declarative definition of lxml custom element classes."""
 
 from __future__ import annotations
 
 import re
-from typing import TYPE_CHECKING, Any, Callable, Sequence, Type, TypeVar
+from typing import TYPE_CHECKING, Any, Callable, Sequence, Type, cast
 
 from lxml import etree
-from lxml.etree import ElementBase, _Element  # pyright: ignore[reportPrivateUsage]
+from lxml.etree import ElementBase, _Element
 
 from docx.oxml.exceptions import InvalidXmlError
 from docx.oxml.ns import NamespacePrefixedTag, nsmap, qn
 from docx.shared import lazyproperty
 
 if TYPE_CHECKING:
+    from typing import Literal, Protocol, overload
+
+    from typing_extensions import TypeVar
+
     from docx.enum.base import BaseXmlEnum
+    from docx.oxml.document import CT_Body
+    from docx.oxml.numbering import CT_NumPr
+    from docx.oxml.section import CT_Cols, CT_PageMar, CT_PageSz, CT_SectPr, CT_SectType
+    from docx.oxml.shape import (
+        CT_Blip,
+        CT_BlipFillProperties,
+        CT_GraphicalObject,
+        CT_GraphicalObjectData,
+        CT_NonVisualDrawingProps,
+        CT_Picture,
+        CT_PictureNonVisual,
+        CT_Point2D,
+        CT_PositiveSize2D,
+        CT_ShapeProperties,
+        CT_Transform2D,
+    )
+    from docx.oxml.shared import CT_DecimalNumber, CT_OnOff, CT_String
     from docx.oxml.simpletypes import BaseSimpleType
+    from docx.oxml.styles import CT_LatentStyles
+    from docx.oxml.table import (
+        CT_Height,
+        CT_TblGrid,
+        CT_TblLayoutType,
+        CT_TblPr,
+        CT_TblPrEx,
+        CT_TblWidth,
+        CT_TcPr,
+        CT_TrPr,
+        CT_VerticalJc,
+        CT_VMerge,
+    )
+    from docx.oxml.text.font import (
+        CT_Color,
+        CT_Fonts,
+        CT_Highlight,
+        CT_HpsMeasure,
+        CT_RPr,
+        CT_Underline,
+        CT_VerticalAlignRun,
+    )
+    from docx.oxml.text.parfmt import CT_Ind, CT_Jc, CT_PPr, CT_Spacing, CT_TabStops
+
+    T_co = TypeVar("T_co", covariant=True)
+    T = TypeVar("T")
+    E = TypeVar("E", bound=BaseXmlEnum)
+    D = TypeVar("D")
+
+    class _SimpleType(Protocol[T_co]):
+        @classmethod
+        def from_xml(cls, str_value: str, /) -> T_co: ...
+
+        @classmethod
+        def to_xml(cls, value: Any, /) -> str | None: ...
 
 
 def serialize_for_reading(element: ElementBase):
@@ -87,9 +141,6 @@ class XmlString(str):
         return front, attrs, close, text
 
 
-_T = TypeVar("_T")
-
-
 class MetaOxmlElement(type):
     """Metaclass for BaseOxmlElement."""
 
@@ -143,12 +194,14 @@ class BaseAttribute:
         return self._attr_name
 
     @property
-    def _getter(self) -> Callable[[BaseOxmlElement], Any | None]: ...
+    def _getter(self) -> Callable[[BaseOxmlElement], Any | None]:
+        raise NotImplementedError
 
     @property
     def _setter(
         self,
-    ) -> Callable[[BaseOxmlElement, Any | None], None]: ...
+    ) -> Callable[[BaseOxmlElement, Any | None], None]:
+        raise NotImplementedError
 
 
 class OptionalAttribute(BaseAttribute):
@@ -158,6 +211,25 @@ class OptionalAttribute(BaseAttribute):
     assigned |None|, the attribute is removed, but still returns the default value when
     one is specified.
     """
+
+    if TYPE_CHECKING:
+        @overload
+        def __new__(
+            cls, attr_name: str, simple_type: type[E], default: None = None
+        ) -> E | None: ...
+
+        @overload
+        def __new__(cls, attr_name: str, simple_type: type[E], default: D) -> E | D: ...
+
+        @overload
+        def __new__(
+            cls, attr_name: str, simple_type: type[_SimpleType[T]], default: None = None
+        ) -> T | None: ...
+
+        @overload
+        def __new__(
+            cls, attr_name: str, simple_type: type[_SimpleType[T]], default: D
+        ) -> T | D: ...
 
     def __init__(
         self,
@@ -223,6 +295,13 @@ class RequiredAttribute(BaseAttribute):
     assigned. Assigning |None| raises |TypeError| or |ValueError|, depending on the
     simple type of the attribute.
     """
+
+    if TYPE_CHECKING:
+        @overload
+        def __new__(cls, attr_name: str, simple_type: type[E]) -> E: ...
+
+        @overload
+        def __new__(cls, attr_name: str, simple_type: type[_SimpleType[T]]) -> T: ...
 
     @property
     def _docstring(self):
@@ -429,7 +508,7 @@ class Choice(_BaseChildElement):
     def nsptagname(self):
         return self._nsptagname
 
-    def populate_class_members(  # pyright: ignore[reportIncompatibleMethodOverride]
+    def populate_choice_members(
         self,
         element_cls: MetaOxmlElement,
         group_prop_name: str,
@@ -482,6 +561,42 @@ class Choice(_BaseChildElement):
 
 class OneAndOnlyOne(_BaseChildElement):
     """Defines a required child element for MetaOxmlElement."""
+
+    if TYPE_CHECKING:
+        @overload
+        def __new__(cls, nsptagname: Literal["w:abstractNumId"]) -> CT_DecimalNumber: ...
+
+        @overload
+        def __new__(cls, nsptagname: Literal["w:tblGrid"]) -> CT_TblGrid: ...
+
+        @overload
+        def __new__(cls, nsptagname: Literal["w:tblPr"]) -> CT_TblPr: ...
+
+        @overload
+        def __new__(cls, nsptagname: Literal["a:graphicData"]) -> CT_GraphicalObjectData: ...
+
+        @overload
+        def __new__(cls, nsptagname: Literal["wp:extent"]) -> CT_PositiveSize2D: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["wp:docPr", "pic:cNvPr"]
+        ) -> CT_NonVisualDrawingProps: ...
+
+        @overload
+        def __new__(cls, nsptagname: Literal["a:graphic"]) -> CT_GraphicalObject: ...
+
+        @overload
+        def __new__(cls, nsptagname: Literal["pic:nvPicPr"]) -> CT_PictureNonVisual: ...
+
+        @overload
+        def __new__(cls, nsptagname: Literal["pic:blipFill"]) -> CT_BlipFillProperties: ...
+
+        @overload
+        def __new__(cls, nsptagname: Literal["pic:spPr"]) -> CT_ShapeProperties: ...
+
+        @overload
+        def __new__(cls, nsptagname: str) -> BaseOxmlElement: ...
 
     def __init__(self, nsptagname: str):
         super(OneAndOnlyOne, self).__init__(nsptagname, ())
@@ -540,6 +655,247 @@ class ZeroOrMore(_BaseChildElement):
 class ZeroOrOne(_BaseChildElement):
     """Defines an optional child element for MetaOxmlElement."""
 
+    if TYPE_CHECKING:
+        @overload
+        def __new__(
+            cls,
+            nsptagname: Literal[
+                "w:b",
+                "w:bCs",
+                "w:bidiVisual",
+                "w:caps",
+                "w:cs",
+                "w:dstrike",
+                "w:emboss",
+                "w:evenAndOddHeaders",
+                "w:i",
+                "w:iCs",
+                "w:imprint",
+                "w:keepLines",
+                "w:keepNext",
+                "w:locked",
+                "w:noProof",
+                "w:oMath",
+                "w:outline",
+                "w:pageBreakBefore",
+                "w:qFormat",
+                "w:rtl",
+                "w:semiHidden",
+                "w:shadow",
+                "w:smallCaps",
+                "w:snapToGrid",
+                "w:specVanish",
+                "w:strike",
+                "w:tblHeader",
+                "w:titlePg",
+                "w:unhideWhenUsed",
+                "w:vanish",
+                "w:webHidden",
+                "w:widowControl",
+            ],
+            successors: tuple[str, ...] = (),
+        ) -> CT_OnOff | None: ...
+
+        @overload
+        def __new__(
+            cls,
+            nsptagname: Literal[
+                "w:gridAfter",
+                "w:gridBefore",
+                "w:gridSpan",
+                "w:ilvl",
+                "w:numId",
+                "w:outlineLvl",
+                "w:startOverride",
+                "w:uiPriority",
+            ],
+            successors: tuple[str, ...] = (),
+        ) -> CT_DecimalNumber | None: ...
+
+        @overload
+        def __new__(
+            cls,
+            nsptagname: Literal[
+                "w:basedOn",
+                "w:name",
+                "w:next",
+                "w:pStyle",
+                "w:rStyle",
+                "w:tblStyle",
+            ],
+            successors: tuple[str, ...] = (),
+        ) -> CT_String | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["a:blip"], successors: tuple[str, ...] = ()
+        ) -> CT_Blip | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["a:ext"], successors: tuple[str, ...] = ()
+        ) -> CT_PositiveSize2D | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["a:off"], successors: tuple[str, ...] = ()
+        ) -> CT_Point2D | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["a:xfrm"], successors: tuple[str, ...] = ()
+        ) -> CT_Transform2D | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["pic:pic"], successors: tuple[str, ...] = ()
+        ) -> CT_Picture | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:body"], successors: tuple[str, ...] = ()
+        ) -> CT_Body | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:color"], successors: tuple[str, ...] = ()
+        ) -> CT_Color | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:cols"], successors: tuple[str, ...] = ()
+        ) -> CT_Cols | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:highlight"], successors: tuple[str, ...] = ()
+        ) -> CT_Highlight | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:ind"], successors: tuple[str, ...] = ()
+        ) -> CT_Ind | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:jc"], successors: tuple[str, ...] = ()
+        ) -> CT_Jc | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:latentStyles"], successors: tuple[str, ...] = ()
+        ) -> CT_LatentStyles | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:numPr"], successors: tuple[str, ...] = ()
+        ) -> CT_NumPr | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:pPr"], successors: tuple[str, ...] = ()
+        ) -> CT_PPr | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:pgMar"], successors: tuple[str, ...] = ()
+        ) -> CT_PageMar | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:pgSz"], successors: tuple[str, ...] = ()
+        ) -> CT_PageSz | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:rFonts"], successors: tuple[str, ...] = ()
+        ) -> CT_Fonts | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:rPr"], successors: tuple[str, ...] = ()
+        ) -> CT_RPr | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:sectPr"], successors: tuple[str, ...] = ()
+        ) -> CT_SectPr | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:spacing"], successors: tuple[str, ...] = ()
+        ) -> CT_Spacing | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:sz"], successors: tuple[str, ...] = ()
+        ) -> CT_HpsMeasure | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:tabs"], successors: tuple[str, ...] = ()
+        ) -> CT_TabStops | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:tblLayout"], successors: tuple[str, ...] = ()
+        ) -> CT_TblLayoutType | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:tblPrEx"], successors: tuple[str, ...] = ()
+        ) -> CT_TblPrEx | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:tcPr"], successors: tuple[str, ...] = ()
+        ) -> CT_TcPr | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:tcW"], successors: tuple[str, ...] = ()
+        ) -> CT_TblWidth | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:trHeight"], successors: tuple[str, ...] = ()
+        ) -> CT_Height | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:trPr"], successors: tuple[str, ...] = ()
+        ) -> CT_TrPr | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:type"], successors: tuple[str, ...] = ()
+        ) -> CT_SectType | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:u"], successors: tuple[str, ...] = ()
+        ) -> CT_Underline | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:vAlign"], successors: tuple[str, ...] = ()
+        ) -> CT_VerticalJc | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:vMerge"], successors: tuple[str, ...] = ()
+        ) -> CT_VMerge | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: Literal["w:vertAlign"], successors: tuple[str, ...] = ()
+        ) -> CT_VerticalAlignRun | None: ...
+
+        @overload
+        def __new__(
+            cls, nsptagname: str, successors: tuple[str, ...] = ()
+        ) -> _Element | None: ...
+
     def populate_class_members(self, element_cls: MetaOxmlElement, prop_name: str) -> None:
         """Add the appropriate methods to `element_cls`."""
         super(ZeroOrOne, self).populate_class_members(element_cls, prop_name)
@@ -593,7 +949,7 @@ class ZeroOrOneChoice(_BaseChildElement):
         super(ZeroOrOneChoice, self).populate_class_members(element_cls, prop_name)
         self._add_choice_getter()
         for choice in self._choices:
-            choice.populate_class_members(element_cls, self._prop_name, self._successors)
+            choice.populate_choice_members(element_cls, self._prop_name, self._successors)
         self._add_group_remover()
 
     def _add_choice_getter(self):
@@ -684,7 +1040,7 @@ class BaseOxmlElement(etree.ElementBase, metaclass=MetaOxmlElement):
         """
         return serialize_for_reading(self)
 
-    def xpath(self, xpath_str: str) -> Any:  # pyright: ignore[reportIncompatibleMethodOverride]
+    def xpath(self, xpath_str: str) -> Any:  # ty: ignore[incompatible-method-override]
         """Override of `lxml` _Element.xpath() method.
 
         Provides standard Open XML namespace mapping (`nsmap`) in centralized location.
@@ -693,4 +1049,4 @@ class BaseOxmlElement(etree.ElementBase, metaclass=MetaOxmlElement):
 
     @property
     def _nsptag(self) -> str:
-        return NamespacePrefixedTag.from_clark_name(self.tag)
+        return NamespacePrefixedTag.from_clark_name(cast(str, self.tag))

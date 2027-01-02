@@ -164,7 +164,7 @@ class CT_LastRenderedPageBreak(BaseOxmlElement):
             p.remove(e)
 
         # -- remove the whole hyperlink, it belongs to the preceding-fragment-p --
-        hyperlink.getparent().remove(hyperlink)
+        p.remove(hyperlink)
 
         # -- that's it, return the remaining fragment of `w:p` clone --
         return p
@@ -228,7 +228,10 @@ class CT_LastRenderedPageBreak(BaseOxmlElement):
             p.remove(e)
 
         # -- remove this page-break from inside the hyperlink --
-        lrpb.getparent().remove(lrpb)
+        parent = lrpb.getparent()
+        if parent is None:
+            raise ValueError("page break has no parent")
+        parent.remove(lrpb)
 
         # -- that's it, the entire hyperlink goes into the preceding fragment so
         # -- the hyperlink is not "split".

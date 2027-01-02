@@ -116,7 +116,7 @@ class DescribeCT_R:
         r.clear_content()
 
         assert [child.tag for child in r] == [
-            r.rPr.tag,
+            qn("w:rPr"),
             etree.Comment,
             etree.ProcessingInstruction,
         ]

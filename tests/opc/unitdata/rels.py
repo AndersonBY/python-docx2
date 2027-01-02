@@ -1,15 +1,19 @@
 """Test data for relationship-related unit tests."""
 
+from abc import ABC, abstractmethod
+
 from docx.opc.constants import NAMESPACE as NS
-from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.opc.oxml import parse_xml
-from docx.opc.rel import Relationships
 
 
-class BaseBuilder:
+class BaseBuilder(ABC):
     """
     Provides common behavior for all data builders.
     """
+
+    @property
+    @abstractmethod
+    def xml(self) -> str: ...
 
     @property
     def element(self):
@@ -20,44 +24,6 @@ class BaseBuilder:
         """Add integer `indent` spaces at beginning of element XML"""
         self._indent = indent
         return self
-
-
-class RelationshipsBuilder:
-    """Builder class for test Relationships"""
-
-    partname_tmpls = {
-        RT.SLIDE_MASTER: "/ppt/slideMasters/slideMaster%d.xml",
-        RT.SLIDE: "/ppt/slides/slide%d.xml",
-    }
-
-    def __init__(self):
-        self.relationships = []
-        self.next_rel_num = 1
-        self.next_partnums = {}
-
-    def _next_partnum(self, reltype):
-        if reltype not in self.next_partnums:
-            self.next_partnums[reltype] = 1
-        partnum = self.next_partnums[reltype]
-        self.next_partnums[reltype] = partnum + 1
-        return partnum
-
-    @property
-    def next_rId(self):
-        rId = "rId%d" % self.next_rel_num
-        self.next_rel_num += 1
-        return rId
-
-    def _next_tuple_partname(self, reltype):
-        partname_tmpl = self.partname_tmpls[reltype]
-        partnum = self._next_partnum(reltype)
-        return partname_tmpl % partnum
-
-    def build(self):
-        rels = Relationships()
-        for rel in self.relationships:
-            rels.add_rel(rel)
-        return rels
 
 
 class CT_DefaultBuilder(BaseBuilder):

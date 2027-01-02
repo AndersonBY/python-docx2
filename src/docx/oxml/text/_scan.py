@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """Low-level XML text scanning helpers."""
 
 from __future__ import annotations

@@ -5,6 +5,7 @@ import pytest
 from docx.opc.constants import CONTENT_TYPE as CT
 from docx.opc.packuri import PackURI
 from docx.oxml.numbering import CT_Numbering
+from docx.package import Package
 from docx.parts.numbering import NumberingPart, _NumberingDefinitions
 
 from ..oxml.unitdata.numbering import a_num, a_numbering
@@ -35,7 +36,9 @@ class DescribeNumberingPart:
 
     @pytest.fixture
     def num_defs_fixture(self, _NumberingDefinitions_, numbering_elm_, numbering_definitions_):
-        numbering_part = NumberingPart(None, None, numbering_elm_, None)
+        numbering_part = NumberingPart(
+            PackURI("/word/numbering.xml"), CT.WML_NUMBERING, numbering_elm_, Package()
+        )
         return (
             numbering_part,
             _NumberingDefinitions_,
@@ -62,8 +65,8 @@ class DescribeNumberingPart:
         return instance_mock(request, CT_Numbering)
 
     @pytest.fixture
-    def package_(self, request):
-        return instance_mock(request, object)
+    def package_(self):
+        return Package()
 
 
 class Describe_NumberingDefinitions:

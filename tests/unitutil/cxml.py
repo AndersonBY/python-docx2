@@ -22,16 +22,24 @@ from pyparsing import (
 
 from docx.oxml.ns import nsmap
 from docx.oxml.parser import parse_xml
+from docx.oxml.xmlchemy import BaseOxmlElement
 
 # ====================================================================
 # api functions
 # ====================================================================
 
 
-def element(cxel_str: str):
+def element(cxel_str: str) -> BaseOxmlElement:
     """Return an oxml element parsed from the XML generated from `cxel_str`."""
     _xml = xml(cxel_str)
     return parse_xml(_xml)
+
+
+def element_as[T: BaseOxmlElement](element_type: type[T], cxel_str: str) -> T:
+    """Parse a fixture and check that its root has the expected registered class."""
+    root = element(cxel_str)
+    assert isinstance(root, element_type)
+    return root
 
 
 def xml(cxel_str: str) -> str:

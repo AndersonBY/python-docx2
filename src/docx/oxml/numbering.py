@@ -1,5 +1,9 @@
 """Custom element classes related to the numbering part."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, cast
+
 from docx.oxml.parser import OxmlElement
 from docx.oxml.shared import CT_DecimalNumber
 from docx.oxml.simpletypes import ST_DecimalNumber
@@ -17,20 +21,25 @@ class CT_Num(BaseOxmlElement):
     a required child <w:abstractNumId> that references an abstract numbering definition
     that defines most of the formatting details."""
 
-    abstractNumId = OneAndOnlyOne("w:abstractNumId")
+    abstractNumId: CT_DecimalNumber = OneAndOnlyOne("w:abstractNumId")
     lvlOverride = ZeroOrMore("w:lvlOverride")
-    numId = RequiredAttribute("w:numId", ST_DecimalNumber)
+    numId: int = RequiredAttribute("w:numId", ST_DecimalNumber)
 
-    def add_lvlOverride(self, ilvl):
+    if TYPE_CHECKING:
+        @property
+        def lvlOverride_lst(self) -> list[CT_NumLvl]: ...
+        def _add_lvlOverride(self, *, ilvl: int) -> CT_NumLvl: ...
+
+    def add_lvlOverride(self, ilvl: int) -> CT_NumLvl:
         """Return a newly added CT_NumLvl (<w:lvlOverride>) element having its ``ilvl``
         attribute set to `ilvl`."""
         return self._add_lvlOverride(ilvl=ilvl)
 
     @classmethod
-    def new(cls, num_id, abstractNum_id):
+    def new(cls, num_id: int, abstractNum_id: int) -> CT_Num:
         """Return a new ``<w:num>`` element having numId of `num_id` and having a
         ``<w:abstractNumId>`` child with val attribute set to `abstractNum_id`."""
-        num = OxmlElement("w:num")
+        num = cast(CT_Num, OxmlElement("w:num"))
         num.numId = num_id
         abstractNumId = CT_DecimalNumber.new("w:abstractNumId", abstractNum_id)
         num.append(abstractNumId)
@@ -41,10 +50,13 @@ class CT_NumLvl(BaseOxmlElement):
     """``<w:lvlOverride>`` element, which identifies a level in a list definition to
     override with settings it contains."""
 
-    startOverride = ZeroOrOne("w:startOverride", successors=("w:lvl",))
-    ilvl = RequiredAttribute("w:ilvl", ST_DecimalNumber)
+    startOverride: CT_DecimalNumber | None = ZeroOrOne("w:startOverride", successors=("w:lvl",))
+    ilvl: int = RequiredAttribute("w:ilvl", ST_DecimalNumber)
 
-    def add_startOverride(self, val):
+    if TYPE_CHECKING:
+        def _add_startOverride(self, *, val: int) -> CT_DecimalNumber: ...
+
+    def add_startOverride(self, val: int) -> CT_DecimalNumber:
         """Return a newly added CT_DecimalNumber element having tagname
         ``w:startOverride`` and ``val`` attribute set to `val`."""
         return self._add_startOverride(val=val)
@@ -54,8 +66,10 @@ class CT_NumPr(BaseOxmlElement):
     """A ``<w:numPr>`` element, a container for numbering properties applied to a
     paragraph."""
 
-    ilvl = ZeroOrOne("w:ilvl", successors=("w:numId", "w:numberingChange", "w:ins"))
-    numId = ZeroOrOne("w:numId", successors=("w:numberingChange", "w:ins"))
+    ilvl: CT_DecimalNumber | None = ZeroOrOne(
+        "w:ilvl", successors=("w:numId", "w:numberingChange", "w:ins")
+    )
+    numId: CT_DecimalNumber | None = ZeroOrOne("w:numId", successors=("w:numberingChange", "w:ins"))
 
     # @ilvl.setter
     # def _set_ilvl(self, val):
@@ -81,7 +95,12 @@ class CT_Numbering(BaseOxmlElement):
 
     num = ZeroOrMore("w:num", successors=("w:numIdMacAtCleanup",))
 
-    def add_num(self, abstractNum_id):
+    if TYPE_CHECKING:
+        @property
+        def num_lst(self) -> list[CT_Num]: ...
+        def _insert_num(self, child: CT_Num) -> CT_Num: ...
+
+    def add_num(self, abstractNum_id: int) -> CT_Num:
         """Return a newly added CT_Num (<w:num>) element referencing the abstract
         numbering definition identified by `abstractNum_id`."""
         next_num_id = self._next_numId

@@ -17,14 +17,14 @@ def absjoin(*paths: str) -> str:
     return os.path.abspath(os.path.join(*paths))
 
 
-def docx_path(name: str):
+def docx_path(name: str) -> str:
     """
     Return the absolute path to test .docx file with root name `name`.
     """
     return absjoin(test_file_dir, "%s.docx" % name)
 
 
-def snippet_seq(name: str, offset: int = 0, count: int = 1024):
+def snippet_seq(name: str, offset: int = 0, count: int = 1024) -> tuple[str, ...]:
     """
     Return a tuple containing the unicode text snippets read from the snippet
     file having `name`. Snippets are delimited by a blank line. If specified,
@@ -38,7 +38,7 @@ def snippet_seq(name: str, offset: int = 0, count: int = 1024):
     return tuple(snippets[start:end])
 
 
-def snippet_text(snippet_file_name: str):
+def snippet_text(snippet_file_name: str) -> str:
     """
     Return the unicode text read from the test snippet file having
     `snippet_file_name`.
@@ -49,7 +49,7 @@ def snippet_text(snippet_file_name: str):
     return snippet_bytes.decode("utf-8")
 
 
-def test_file(name: str):
+def test_file(name: str) -> str:
     """
     Return the absolute path to test file having `name`.
     """

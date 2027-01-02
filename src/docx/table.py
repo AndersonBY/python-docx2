@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """The |Table| object and related proxy classes."""
 
 from __future__ import annotations
@@ -41,6 +39,9 @@ _W_TBL_GRID = qn("w:tblGrid")
 
 class Table(StoryChild):
     """Proxy class for a WordprocessingML ``<w:tbl>`` element."""
+
+    _element: CT_Tbl
+    _parent: t.ProvidesStoryPart
 
     def __init__(self, tbl: CT_Tbl, parent: t.ProvidesStoryPart):
         self._parent = parent
@@ -348,6 +349,9 @@ class Table(StoryChild):
 class _Cell(BlockItemContainer):
     """Table cell."""
 
+    _element: CT_Tc
+    _parent: TableParent
+
     def __init__(self, tc: CT_Tc, parent: TableParent):
         self._parent = parent
         self._tc = self._element = tc
@@ -365,7 +369,7 @@ class _Cell(BlockItemContainer):
         """
         return super(_Cell, self).add_paragraph(text, style)
 
-    def add_table(  # pyright: ignore[reportIncompatibleMethodOverride]
+    def add_table(  # ty: ignore[incompatible-method-override]
         self, rows: int, cols: int, style: str | _TableStyle | None = None
     ) -> Table:
         """Return a table newly added to this cell after any existing cell content.
@@ -500,6 +504,8 @@ def _row_cache_token_for_tbl(tbl: CT_Tbl) -> RowCacheToken:
 class _Column(Parented):
     """Table column."""
 
+    _parent: TableParent
+
     def __init__(
         self,
         gridCol: CT_TblGridCol,
@@ -556,6 +562,8 @@ class _Columns(Parented):
     Supports ``len()``, iteration and indexed access.
     """
 
+    _parent: TableParent
+
     def __init__(self, tbl: CT_Tbl, parent: TableParent):
         self._parent = parent
         self._tbl = tbl
@@ -594,6 +602,9 @@ class _Columns(Parented):
 
 class _Row(Parented):
     """Table row."""
+
+    _element: CT_Row
+    _parent: TableParent
 
     def __init__(
         self,
@@ -772,6 +783,8 @@ class _Rows(Parented):
 
     Supports ``len()``, iteration, indexed access, and slicing.
     """
+
+    _parent: TableParent
 
     def __init__(self, tbl: CT_Tbl, parent: TableParent):
         self._parent = parent

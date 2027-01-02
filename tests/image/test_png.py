@@ -44,11 +44,11 @@ class DescribePng:
         assert isinstance(png, Png)
 
     def it_knows_its_content_type(self):
-        png = Png(None, None, None, None)
+        png = Png(100, 200, 72, 72)
         assert png.content_type == MIME_TYPE.PNG
 
     def it_knows_its_default_ext(self):
-        png = Png(None, None, None, None)
+        png = Png(100, 200, 72, 72)
         assert png.default_ext == "png"
 
     # fixtures -------------------------------------------------------

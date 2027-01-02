@@ -45,7 +45,7 @@ def then_rendered_page_break_preceding_paragraph_fragment_includes_the_hyperlink
     assert actual_value == expected_value, f"expected: '{expected_value}', got: '{actual_value}'"
 
     actual_value = para_frag.alignment
-    expected_value = WD_PARAGRAPH_ALIGNMENT.RIGHT  # pyright: ignore
+    expected_value = WD_PARAGRAPH_ALIGNMENT.RIGHT
     assert actual_value == expected_value, f"expected: '{expected_value}', got: '{actual_value}'"
 
     actual_value = para_frag.hyperlinks[0].runs[0].style.name
@@ -72,7 +72,7 @@ def then_rendered_page_break_preceding_paragraph_fragment_is_the_content_before_
     assert actual_value == expected_value, f"expected: '{expected_value}', got: '{actual_value}'"
 
     actual_value = para_frag.alignment
-    expected_value = WD_PARAGRAPH_ALIGNMENT.CENTER  # pyright: ignore
+    expected_value = WD_PARAGRAPH_ALIGNMENT.CENTER
     assert actual_value == expected_value, f"expected: '{expected_value}', got: '{actual_value}'"
 
     actual_value = para_frag.runs[0].style.name
@@ -98,7 +98,7 @@ def then_rendered_page_break_following_paragraph_fragment_excludes_the_hyperlink
 
     # -- paragraph properties are preserved --
     actual_value = para_frag.alignment
-    expected_value = WD_PARAGRAPH_ALIGNMENT.RIGHT  # pyright: ignore
+    expected_value = WD_PARAGRAPH_ALIGNMENT.RIGHT
     assert actual_value == expected_value, f"expected: '{expected_value}', got: '{actual_value}'"
 
     # -- paragraph has no hyperlinks --
@@ -127,7 +127,7 @@ def then_rendered_page_break_following_paragraph_fragment_is_the_content_after_b
     assert actual_value == expected_value, f"expected: '{expected_value}', got: '{actual_value}'"
 
     actual_value = para_frag.alignment
-    expected_value = WD_PARAGRAPH_ALIGNMENT.CENTER  # pyright: ignore
+    expected_value = WD_PARAGRAPH_ALIGNMENT.CENTER
     assert actual_value == expected_value, f"expected: '{expected_value}', got: '{actual_value}'"
 
     actual_value = para_frag.runs[0].style.name

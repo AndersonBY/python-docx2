@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """Step implementations for table-related features."""
 
 from behave import given, then, when

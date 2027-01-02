@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """Custom element classes related to paragraphs (CT_P)."""
 
 from __future__ import annotations
@@ -31,7 +29,7 @@ class CT_P(BaseOxmlElement):
     hyperlink_lst: List[CT_Hyperlink]
     r_lst: List[CT_R]
 
-    pPr: CT_PPr | None = ZeroOrOne("w:pPr")  # pyright: ignore[reportAssignmentType]
+    pPr: CT_PPr | None = ZeroOrOne("w:pPr")
     hyperlink = ZeroOrMore("w:hyperlink")
     r = ZeroOrMore("w:r")
 
@@ -107,7 +105,7 @@ class CT_P(BaseOxmlElement):
         pPr.style = style
 
     @property
-    def text(self) -> str:  # pyright: ignore[reportIncompatibleMethodOverride]
+    def text(self) -> str:  # ty: ignore[incompatible-property-override]
         """The textual content of this paragraph.
 
         Inner-content child elements like `w:r` and `w:hyperlink` are translated to

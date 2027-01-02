@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """Test suite for opc.pkgwriter module."""
 
 from __future__ import annotations

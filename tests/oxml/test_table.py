@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """Test suite for the docx.oxml.text module."""
 
 from __future__ import annotations
@@ -11,7 +9,7 @@ from lxml import etree
 
 from docx.exceptions import InvalidSpanError
 from docx.oxml.exceptions import InvalidXmlError
-from docx.oxml.ns import nsdecls
+from docx.oxml.ns import nsdecls, qn
 from docx.oxml.parser import parse_xml
 from docx.oxml.table import CT_Row, CT_Tbl, CT_Tc
 from docx.oxml.text.paragraph import CT_P
@@ -141,6 +139,8 @@ class DescribeCT_Tc:
 
         vmerge, span = tc._tc_pr_vmerge_and_span()
 
+        assert tc.tcPr is not None
+        assert tc.tcPr.vMerge is not None
         assert (vmerge, span) == (tc.tcPr.vMerge.val, 1)
 
     @pytest.mark.parametrize("grid_span_cxml", ["w:gridSpan", "w:gridSpan{w:val=abc}"])
@@ -387,7 +387,7 @@ class DescribeCT_Tc:
         tc.clear_content()
 
         assert [child.tag for child in tc] == [
-            tc.tcPr.tag,
+            qn("w:tcPr"),
             etree.Comment,
             etree.ProcessingInstruction,
         ]

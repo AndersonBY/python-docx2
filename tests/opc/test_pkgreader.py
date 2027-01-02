@@ -317,7 +317,7 @@ class Describe_ContentTypeMap:
 
     def it_should_raise_on_key_not_instance_of_PackURI(self):
         ct_map = _ContentTypeMap()
-        ct_map._overrides = {PackURI("/part/name1.xml"): "app/vnd.type1"}
+        ct_map._add_override(PackURI("/part/name1.xml"), "app/vnd.type1")
         with pytest.raises(KeyError):
             ct_map["/part/name1.xml"]
 
@@ -520,12 +520,7 @@ class Describe_SerializedRelationships:
 
     def it_should_be_iterable(self):
         srels = _SerializedRelationships()
-        try:
-            for x in srels:
-                pass
-        except TypeError:
-            msg = "_SerializedRelationships object is not iterable"
-            pytest.fail(msg)
+        assert list(srels) == []
 
     # fixtures ---------------------------------------------
 

@@ -33,11 +33,11 @@ from ..unitutil.mock import (
 
 class DescribeJpeg:
     def it_knows_its_content_type(self):
-        jpeg = Jpeg(None, None, None, None)
+        jpeg = Jpeg(100, 200, 72, 72)
         assert jpeg.content_type == MIME_TYPE.JPEG
 
     def it_knows_its_default_ext(self):
-        jpeg = Jpeg(None, None, None, None)
+        jpeg = Jpeg(100, 200, 72, 72)
         assert jpeg.default_ext == "jpg"
 
     class DescribeExif:

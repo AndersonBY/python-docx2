@@ -1,6 +1,3 @@
-# pyright: reportImportCycles=false
-# pyright: reportPrivateUsage=false
-
 """|Document| and closely related objects."""
 
 from __future__ import annotations
@@ -33,6 +30,8 @@ class Document(ElementProxy):
     Not intended to be constructed directly. Use :func:`docx.Document` to open or create
     a document.
     """
+
+    _element: CT_Document
 
     def __init__(self, element: CT_Document, part: DocumentPart):
         super(Document, self).__init__(element)
@@ -82,7 +81,9 @@ class Document(ElementProxy):
         last_run = runs[-1]
 
         # -- Note that comments can only appear in the document part --
-        comment = self.comments.add_comment(text=text, author=author, initials=initials)
+        comment = self.comments.add_comment(
+            text="" if text is None else text, author=author, initials=initials
+        )
 
         # -- let the first run orchestrate placement of the comment range start and end --
         first_run.mark_comment_range(last_run, comment.comment_id)
@@ -145,7 +146,7 @@ class Document(ElementProxy):
         The optional `start_type` argument must be a member of the :ref:`WdSectionStart`
         enumeration, and defaults to ``WD_SECTION.NEW_PAGE`` if not provided.
         """
-        new_sectPr = self._element.body.add_section_break()
+        new_sectPr = self._element.required_body.add_section_break()
         new_sectPr.start_type = start_type
         return Section(new_sectPr, self._part)
 
@@ -246,7 +247,7 @@ class Document(ElementProxy):
     def _body(self) -> _Body:
         """The |_Body| instance containing the content for this document."""
         if self.__body is None:
-            self.__body = _Body(self._element.body, self)
+            self.__body = _Body(self._element.required_body, self)
         return self.__body
 
 
@@ -255,6 +256,8 @@ class _Body(BlockItemContainer):
 
     It's primary role is a container for document content.
     """
+
+    _element: CT_Body
 
     def __init__(self, body_elm: CT_Body, parent: t.ProvidesStoryPart):
         super(_Body, self).__init__(body_elm, parent)

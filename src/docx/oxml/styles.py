@@ -5,10 +5,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Callable, Iterable, NamedTuple, cast
 from weakref import ReferenceType, WeakKeyDictionary, WeakSet, ref
 
-from lxml.etree import QName, _Element  # pyright: ignore[reportPrivateUsage]
+from lxml.etree import QName, _Element
 
 if TYPE_CHECKING:
-    from lxml.etree import _Attrib  # pyright: ignore[reportPrivateUsage]
+    from lxml.etree import _Attrib
+
+    from docx.oxml.text.font import CT_RPr
+    from docx.oxml.text.parfmt import CT_PPr
 
 from docx.enum.style import WD_STYLE_TYPE
 from docx.oxml.ns import qn
@@ -27,7 +30,6 @@ _W_NAME = qn("w:name")
 _W_STYLES = qn("w:styles")
 _W_STYLE = qn("w:style")
 _W_STYLE_ID = qn("w:styleId")
-_W_TYPE = qn("w:type")
 _W_VAL = qn("w:val")
 
 _styles_mutation_epoch = 0
@@ -90,12 +92,12 @@ class CT_LatentStyles(BaseOxmlElement):
     lsdException_lst: list[CT_LsdException]
     lsdException = ZeroOrMore("w:lsdException", successors=())
 
-    count: int | None = OptionalAttribute("w:count", ST_DecimalNumber)  # pyright: ignore[reportAssignmentType]
-    defLockedState: bool | None = OptionalAttribute("w:defLockedState", ST_OnOff)  # pyright: ignore[reportAssignmentType]
-    defQFormat: bool | None = OptionalAttribute("w:defQFormat", ST_OnOff)  # pyright: ignore[reportAssignmentType]
-    defSemiHidden: bool | None = OptionalAttribute("w:defSemiHidden", ST_OnOff)  # pyright: ignore[reportAssignmentType]
-    defUIPriority: int | None = OptionalAttribute("w:defUIPriority", ST_DecimalNumber)  # pyright: ignore[reportAssignmentType]
-    defUnhideWhenUsed: bool | None = OptionalAttribute("w:defUnhideWhenUsed", ST_OnOff)  # pyright: ignore[reportAssignmentType]
+    count: int | None = OptionalAttribute("w:count", ST_DecimalNumber)
+    defLockedState: bool | None = OptionalAttribute("w:defLockedState", ST_OnOff)
+    defQFormat: bool | None = OptionalAttribute("w:defQFormat", ST_OnOff)
+    defSemiHidden: bool | None = OptionalAttribute("w:defSemiHidden", ST_OnOff)
+    defUIPriority: int | None = OptionalAttribute("w:defUIPriority", ST_DecimalNumber)
+    defUnhideWhenUsed: bool | None = OptionalAttribute("w:defUnhideWhenUsed", ST_OnOff)
 
     def bool_prop(self, attr_name: str) -> bool:
         """Return the boolean value of the attribute having `attr_name`, or |False| if
@@ -144,12 +146,12 @@ class CT_LsdException(BaseOxmlElement):
     """``<w:lsdException>`` element, defining override visibility behaviors for a named
     latent style."""
 
-    locked: bool | None = OptionalAttribute("w:locked", ST_OnOff)  # pyright: ignore[reportAssignmentType]
-    name: str = RequiredAttribute("w:name", ST_String)  # pyright: ignore[reportAssignmentType]
-    qFormat: bool | None = OptionalAttribute("w:qFormat", ST_OnOff)  # pyright: ignore[reportAssignmentType]
-    semiHidden: bool | None = OptionalAttribute("w:semiHidden", ST_OnOff)  # pyright: ignore[reportAssignmentType]
-    uiPriority: int | None = OptionalAttribute("w:uiPriority", ST_DecimalNumber)  # pyright: ignore[reportAssignmentType]
-    unhideWhenUsed: bool | None = OptionalAttribute("w:unhideWhenUsed", ST_OnOff)  # pyright: ignore[reportAssignmentType]
+    locked: bool | None = OptionalAttribute("w:locked", ST_OnOff)
+    name: str = RequiredAttribute("w:name", ST_String)
+    qFormat: bool | None = OptionalAttribute("w:qFormat", ST_OnOff)
+    semiHidden: bool | None = OptionalAttribute("w:semiHidden", ST_OnOff)
+    uiPriority: int | None = OptionalAttribute("w:uiPriority", ST_DecimalNumber)
+    unhideWhenUsed: bool | None = OptionalAttribute("w:unhideWhenUsed", ST_OnOff)
 
     def delete(self):
         """Remove this `w:lsdException` element from the XML document."""
@@ -212,45 +214,55 @@ class CT_Style(BaseOxmlElement):
         "w:tcPr",
         "w:tblStylePr",
     )
-    name: CT_String | None = ZeroOrOne("w:name", successors=_tag_seq[1:])  # pyright: ignore[reportAssignmentType]
+    name: CT_String | None = ZeroOrOne("w:name", successors=_tag_seq[1:])
     get_or_add_name: Callable[[], CT_String]
     _add_name: Callable[[], CT_String]
     _remove_name: Callable[[], None]
-    basedOn: CT_String | None = ZeroOrOne("w:basedOn", successors=_tag_seq[3:])  # pyright: ignore[reportAssignmentType]
+    basedOn: CT_String | None = ZeroOrOne("w:basedOn", successors=_tag_seq[3:])
     get_or_add_basedOn: Callable[[], CT_String]
     _add_basedOn: Callable[[], CT_String]
     _remove_basedOn: Callable[[], None]
-    next: CT_String | None = ZeroOrOne("w:next", successors=_tag_seq[4:])  # pyright: ignore[reportAssignmentType]
+    next: CT_String | None = ZeroOrOne("w:next", successors=_tag_seq[4:])
     get_or_add_next: Callable[[], CT_String]
     _add_next: Callable[[], CT_String]
     _remove_next: Callable[[], None]
-    uiPriority: CT_DecimalNumber | None = ZeroOrOne("w:uiPriority", successors=_tag_seq[8:])  # pyright: ignore[reportAssignmentType]
+    uiPriority: CT_DecimalNumber | None = ZeroOrOne("w:uiPriority", successors=_tag_seq[8:])
     _add_uiPriority: Callable[[], CT_DecimalNumber]
     _remove_uiPriority: Callable[[], None]
-    semiHidden: CT_OnOff | None = ZeroOrOne("w:semiHidden", successors=_tag_seq[9:])  # pyright: ignore[reportAssignmentType]
+    semiHidden: CT_OnOff | None = ZeroOrOne("w:semiHidden", successors=_tag_seq[9:])
     _add_semiHidden: Callable[[], CT_OnOff]
     _remove_semiHidden: Callable[[], None]
-    unhideWhenUsed: CT_OnOff | None = ZeroOrOne("w:unhideWhenUsed", successors=_tag_seq[10:])  # pyright: ignore[reportAssignmentType]
+    unhideWhenUsed: CT_OnOff | None = ZeroOrOne("w:unhideWhenUsed", successors=_tag_seq[10:])
     _add_unhideWhenUsed: Callable[[], CT_OnOff]
     _remove_unhideWhenUsed: Callable[[], None]
-    qFormat: CT_OnOff | None = ZeroOrOne("w:qFormat", successors=_tag_seq[11:])  # pyright: ignore[reportAssignmentType]
+    qFormat: CT_OnOff | None = ZeroOrOne("w:qFormat", successors=_tag_seq[11:])
     _add_qFormat: Callable[[], CT_OnOff]
     _remove_qFormat: Callable[[], None]
-    locked: CT_OnOff | None = ZeroOrOne("w:locked", successors=_tag_seq[12:])  # pyright: ignore[reportAssignmentType]
+    locked: CT_OnOff | None = ZeroOrOne("w:locked", successors=_tag_seq[12:])
     _add_locked: Callable[[], CT_OnOff]
     _remove_locked: Callable[[], None]
-    pPr: BaseOxmlElement | None = ZeroOrOne("w:pPr", successors=_tag_seq[17:])  # pyright: ignore[reportAssignmentType]
-    rPr: BaseOxmlElement | None = ZeroOrOne("w:rPr", successors=_tag_seq[18:])  # pyright: ignore[reportAssignmentType]
+    pPr: CT_PPr | None = ZeroOrOne("w:pPr", successors=_tag_seq[17:])
+    rPr: CT_RPr | None = ZeroOrOne("w:rPr", successors=_tag_seq[18:])
     del _tag_seq
 
-    type: WD_STYLE_TYPE | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    if TYPE_CHECKING:
+        def get_or_add_pPr(self) -> CT_PPr: ...
+        def get_or_add_rPr(self) -> CT_RPr: ...
+
+    type: WD_STYLE_TYPE | None = OptionalAttribute(
         "w:type", WD_STYLE_TYPE
     )
-    styleId: str | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    styleId: str | None = OptionalAttribute(
         "w:styleId", ST_String
     )
     default = OptionalAttribute("w:default", ST_OnOff)
-    customStyle: bool | None = OptionalAttribute("w:customStyle", ST_OnOff)  # pyright: ignore[reportAssignmentType]
+    customStyle: bool | None = OptionalAttribute("w:customStyle", ST_OnOff)
+
+    @property
+    def effective_type(self) -> WD_STYLE_TYPE:
+        """A style without w:type is a paragraph style (ECMA-376 §17.7.4.17)."""
+        style_type = self.type
+        return WD_STYLE_TYPE.PARAGRAPH if style_type is None else style_type
 
     @property
     def basedOn_val(self) -> str | None:
@@ -418,7 +430,7 @@ class CT_Styles(BaseOxmlElement):
     """``<w:styles>`` element, the root element of a styles part, i.e. styles.xml."""
 
     _tag_seq = ("w:docDefaults", "w:latentStyles", "w:style")
-    latentStyles: CT_LatentStyles | None = ZeroOrOne("w:latentStyles", successors=_tag_seq[2:])  # pyright: ignore[reportAssignmentType]
+    latentStyles: CT_LatentStyles | None = ZeroOrOne("w:latentStyles", successors=_tag_seq[2:])
     get_or_add_latentStyles: Callable[[], CT_LatentStyles]
     _add_latentStyles: Callable[[], CT_LatentStyles]
     _remove_latentStyles: Callable[[], None]
@@ -445,7 +457,7 @@ class CT_Styles(BaseOxmlElement):
         _bump_styles_mutation_epoch()
         super().append(element)
 
-    def extend(  # pyright: ignore[reportIncompatibleMethodOverride]
+    def extend(  # ty: ignore[incompatible-method-override]
         self, elements: Iterable[_Element]
     ) -> None:
         _bump_styles_mutation_epoch()
@@ -482,13 +494,13 @@ class CT_Styles(BaseOxmlElement):
         return style
 
     def default_for(self, style_type: WD_STYLE_TYPE) -> CT_Style | None:
-        """Return `w:style[@w:type="*{style_type}*][-1]` or |None| if not found."""
+        """Return the last default style of this effective type, or |None| if absent."""
         index, _ = _get_styles_index(self)
         if style_type not in index.defaults:
             matches = [
                 style
                 for style in self._iter_styles()
-                if style.type == style_type and style.default
+                if style.effective_type == style_type and style.default
             ]
             index.defaults[style_type] = matches[-1] if matches else None
         return index.defaults[style_type]

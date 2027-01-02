@@ -44,29 +44,28 @@ class DescribeImagePart:
 
     def it_knows_the_sha1_of_its_image(self):
         blob = b"fO0Bar"
-        image_part = ImagePart(None, None, blob)
+        image_part = ImagePart(PackURI("/word/media/image1.png"), CT.PNG, blob)
         assert image_part.sha1 == "4921e7002ddfba690a937d54bda226a7b8bdeb68"
 
     # fixtures -------------------------------------------------------
 
     @pytest.fixture
     def blob_(self, request):
-        return instance_mock(request, str)
+        return instance_mock(request, bytes)
 
     @pytest.fixture(params=["loaded", "new"])
     def dimensions_fixture(self, request):
         image_file_path = test_file("monty-truth.png")
         image = Image.from_file(image_file_path)
         expected_cx, expected_cy = 1905000, 2717800
+        partname = PackURI("/word/media/image1.png")
 
         # case 1: image part is loaded by PartFactory w/no Image inst
         if request.param == "loaded":
-            partname = PackURI("/word/media/image1.png")
-            content_type = CT.PNG
-            image_part = ImagePart.load(partname, content_type, image.blob, None)
+            image_part = ImagePart.load(partname, CT.PNG, image.blob, Package())
         # case 2: image part is newly created from image file
         elif request.param == "new":
-            image_part = ImagePart.from_image(image, None)
+            image_part = ImagePart.from_image(image, partname)
 
         return image_part, expected_cx, expected_cy
 
@@ -74,11 +73,11 @@ class DescribeImagePart:
     def filename_fixture(self, request, image_):
         partname = PackURI("/word/media/image666.png")
         if request.param == "loaded":
-            image_part = ImagePart(partname, None, None, None)
+            image_part = ImagePart(partname, CT.PNG, b"")
             expected_filename = "image.png"
         elif request.param == "new":
             image_.filename = "foobar.PXG"
-            image_part = ImagePart(partname, None, None, image_)
+            image_part = ImagePart(partname, CT.PNG, b"", image_)
             expected_filename = image_.filename
         return image_part, expected_filename
 

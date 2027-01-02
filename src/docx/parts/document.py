@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from docx.comments import Comments
     from docx.enum.style import WD_STYLE_TYPE
     from docx.opc.coreprops import CoreProperties
+    from docx.oxml.document import CT_Document
     from docx.settings import Settings
     from docx.styles.style import BaseStyle
 
@@ -31,6 +32,8 @@ class DocumentPart(StoryPart):
     involving a remote ancestor. The `Parented.part` property inherited by many content
     objects provides access to this part object for that purpose.
     """
+
+    _element: CT_Document
 
     def add_footer_part(self):
         """Return (footer_part, rId) pair for newly-created footer part."""
@@ -93,7 +96,7 @@ class DocumentPart(StoryPart):
     @lazyproperty
     def inline_shapes(self):
         """The |InlineShapes| instance containing the inline shapes in the document."""
-        return InlineShapes(self._element.body, self)
+        return InlineShapes(self._element.required_body, self)
 
     @lazyproperty
     def numbering_part(self) -> NumberingPart:

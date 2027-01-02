@@ -118,7 +118,7 @@ class DescribeRGBColor:
 
     def it_raises_with_helpful_error_message_on_wrong_types(self):
         with pytest.raises(TypeError, match=r"RGBColor\(\) takes three integer valu"):
-            RGBColor("12", "34", "56")  # pyright: ignore
+            RGBColor("12", "34", "56")  # ty: ignore[invalid-argument-type]
         with pytest.raises(ValueError, match=r"\(\) takes three integer values 0-255"):
             RGBColor(-1, 34, 56)
         with pytest.raises(ValueError, match=r"RGBColor\(\) takes three integer valu"):

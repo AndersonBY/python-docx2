@@ -2,9 +2,10 @@
 
 import pytest
 
+from docx.oxml.styles import CT_LatentStyles
 from docx.styles.latent import LatentStyles, _LatentStyle
 
-from ..unitutil.cxml import element, xml
+from ..unitutil.cxml import element, element_as, xml
 
 
 class DescribeLatentStyle:
@@ -41,8 +42,8 @@ class DescribeLatentStyle:
 
     @pytest.fixture
     def delete_fixture(self):
-        latent_styles = element("w:latentStyles/w:lsdException{w:name=Foo}")
-        latent_style = _LatentStyle(latent_styles[0])
+        latent_styles = element_as(CT_LatentStyles, "w:latentStyles/w:lsdException{w:name=Foo}")
+        latent_style = _LatentStyle(latent_styles.lsdException_lst[0])
         expected_xml = xml("w:latentStyles")
         return latent_style, latent_styles, expected_xml
 

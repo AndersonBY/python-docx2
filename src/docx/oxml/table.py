@@ -1,12 +1,10 @@
-# pyright: reportUnusedFunction=false
-
 """Custom element classes for tables."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Callable, cast
 
-from lxml.etree import _Element  # pyright: ignore[reportPrivateUsage]
+from lxml.etree import _Element
 
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_ROW_HEIGHT_RULE, WD_TABLE_DIRECTION
 from docx.exceptions import InvalidSpanError
@@ -85,10 +83,10 @@ if TYPE_CHECKING:
 class CT_Height(BaseOxmlElement):
     """Used for `w:trHeight` to specify a row height and row height rule."""
 
-    val: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    val: Length | None = OptionalAttribute(
         "w:val", ST_TwipsMeasure
     )
-    hRule: WD_ROW_HEIGHT_RULE | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    hRule: WD_ROW_HEIGHT_RULE | None = OptionalAttribute(
         "w:hRule", WD_ROW_HEIGHT_RULE
     )
 
@@ -102,9 +100,9 @@ class CT_Row(BaseOxmlElement):
 
     tc_lst: list[CT_Tc]
     # -- custom inserter below --
-    tblPrEx: CT_TblPrEx | None = ZeroOrOne("w:tblPrEx")  # pyright: ignore[reportAssignmentType]
+    tblPrEx: CT_TblPrEx | None = ZeroOrOne("w:tblPrEx")
     # -- custom inserter below --
-    trPr: CT_TrPr | None = ZeroOrOne("w:trPr")  # pyright: ignore[reportAssignmentType]
+    trPr: CT_TrPr | None = ZeroOrOne("w:trPr")
     tc = ZeroOrMore("w:tc")
 
     def _insert_tc(self, tc: CT_Tc) -> CT_Tc:
@@ -113,7 +111,7 @@ class CT_Row(BaseOxmlElement):
         return tc
 
     def _add_tc_with_width_twips(self, width_twips: int | None) -> CT_Tc:
-        tc = CT_Tc._new_with_width_twips(width_twips)  # pyright: ignore[reportPrivateUsage]
+        tc = CT_Tc._new_with_width_twips(width_twips)
         self.append(tc)
         _bump_table_mutation_epoch()
         return tc
@@ -242,8 +240,8 @@ class CT_Tbl(BaseOxmlElement):
     add_tr: Callable[[], CT_Row]
     tr_lst: list[CT_Row]
 
-    tblPr: CT_TblPr = OneAndOnlyOne("w:tblPr")  # pyright: ignore[reportAssignmentType]
-    tblGrid: CT_TblGrid = OneAndOnlyOne("w:tblGrid")  # pyright: ignore[reportAssignmentType]
+    tblPr: CT_TblPr = OneAndOnlyOne("w:tblPr")
+    tblGrid: CT_TblGrid = OneAndOnlyOne("w:tblGrid")
     tr = ZeroOrMore("w:tr")
 
     def _insert_tr(self, tr: CT_Row) -> CT_Row:
@@ -270,7 +268,7 @@ class CT_Tbl(BaseOxmlElement):
     def bidiVisual_val(self, value: WD_TABLE_DIRECTION | None):
         tblPr = self.tblPr
         if value is None:
-            tblPr._remove_bidiVisual()  # pyright: ignore[reportPrivateUsage]
+            tblPr._remove_bidiVisual()
         else:
             tblPr.get_or_add_bidiVisual().val = bool(value)
 
@@ -313,10 +311,10 @@ class CT_Tbl(BaseOxmlElement):
         If `styleId` is None, remove the `w:tblStyle` element.
         """
         tblPr = self.tblPr
-        tblPr._remove_tblStyle()  # pyright: ignore[reportPrivateUsage]
+        tblPr._remove_tblStyle()
         if styleId is None:
             return
-        tblPr._add_tblStyle().val = styleId  # pyright: ignore[reportPrivateUsage]
+        tblPr._add_tblStyle().val = styleId
 
     @classmethod
     def _tbl_xml(cls, rows: int, cols: int, width: Length) -> str:
@@ -378,7 +376,7 @@ class CT_TblGrid(BaseOxmlElement):
 class CT_TblGridCol(BaseOxmlElement):
     """`w:gridCol` element, child of `w:tblGrid`, defines a table column."""
 
-    w: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    w: Length | None = OptionalAttribute(
         "w:w", ST_TwipsMeasure
     )
 
@@ -396,7 +394,7 @@ class CT_TblLayoutType(BaseOxmlElement):
     content.
     """
 
-    type: str | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    type: str | None = OptionalAttribute(
         "w:type", ST_TblLayoutType
     )
 
@@ -433,16 +431,16 @@ class CT_TblPr(BaseOxmlElement):
         "w:tblDescription",
         "w:tblPrChange",
     )
-    tblStyle: CT_String | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    tblStyle: CT_String | None = ZeroOrOne(
         "w:tblStyle", successors=_tag_seq[1:]
     )
-    bidiVisual: CT_OnOff | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    bidiVisual: CT_OnOff | None = ZeroOrOne(
         "w:bidiVisual", successors=_tag_seq[4:]
     )
-    jc: CT_Jc | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    jc: CT_Jc | None = ZeroOrOne(
         "w:jc", successors=_tag_seq[8:]
     )
-    tblLayout: CT_TblLayoutType | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    tblLayout: CT_TblLayoutType | None = ZeroOrOne(
         "w:tblLayout", successors=_tag_seq[13:]
     )
     del _tag_seq
@@ -509,7 +507,7 @@ class CT_TblWidth(BaseOxmlElement):
     # the type for `w` attr is actually ST_MeasurementOrPercent, but using
     # XsdInt for now because only dxa (twips) values are being used. It's not
     # entirely clear what the semantics are for other values like -01.4mm
-    w: int = RequiredAttribute("w:w", XsdInt)  # pyright: ignore[reportAssignmentType]
+    w: int = RequiredAttribute("w:w", XsdInt)
     type = RequiredAttribute("w:type", ST_TblWidth)
 
     @property
@@ -536,7 +534,7 @@ class CT_Tc(BaseOxmlElement):
     _new_p: Callable[[], CT_P]
 
     # -- tcPr has many successors, `._insert_tcPr()` is overridden below --
-    tcPr: CT_TcPr | None = ZeroOrOne("w:tcPr")  # pyright: ignore[reportAssignmentType]
+    tcPr: CT_TcPr | None = ZeroOrOne("w:tcPr")
     p = OneOrMore("w:p")
     tbl = OneOrMore("w:tbl")
 
@@ -670,7 +668,7 @@ class CT_Tc(BaseOxmlElement):
         return self.grid_offset + self.grid_span
 
     @property
-    def text(self) -> str:  # pyright: ignore[reportIncompatibleMethodOverride]
+    def text(self) -> str:  # ty: ignore[incompatible-property-override]
         """The semantic text of direct paragraph children of this cell."""
         return tc_text(self)
 
@@ -1027,16 +1025,16 @@ class CT_TcPr(BaseOxmlElement):
         "w:cellMerge",
         "w:tcPrChange",
     )
-    tcW: CT_TblWidth | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    tcW: CT_TblWidth | None = ZeroOrOne(
         "w:tcW", successors=_tag_seq[2:]
     )
-    gridSpan: CT_DecimalNumber | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    gridSpan: CT_DecimalNumber | None = ZeroOrOne(
         "w:gridSpan", successors=_tag_seq[3:]
     )
-    vMerge: CT_VMerge | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    vMerge: CT_VMerge | None = ZeroOrOne(
         "w:vMerge", successors=_tag_seq[5:]
     )
-    vAlign: CT_VerticalJc | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    vAlign: CT_VerticalJc | None = ZeroOrOne(
         "w:vAlign", successors=_tag_seq[12:]
     )
     del _tag_seq
@@ -1107,6 +1105,8 @@ class CT_TcPr(BaseOxmlElement):
 class CT_TrPr(BaseOxmlElement):
     """``<w:trPr>`` element, defining table row properties."""
 
+    get_or_add_gridAfter: Callable[[], CT_DecimalNumber]
+    get_or_add_gridBefore: Callable[[], CT_DecimalNumber]
     get_or_add_trHeight: Callable[[], CT_Height]
     get_or_add_tblHeader: Callable[[], CT_OnOff]
     _remove_tblHeader: Callable[[], None]
@@ -1128,16 +1128,16 @@ class CT_TrPr(BaseOxmlElement):
         "w:del",
         "w:trPrChange",
     )
-    gridAfter: CT_DecimalNumber | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    gridAfter: CT_DecimalNumber | None = ZeroOrOne(
         "w:gridAfter", successors=_tag_seq[4:]
     )
-    gridBefore: CT_DecimalNumber | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    gridBefore: CT_DecimalNumber | None = ZeroOrOne(
         "w:gridBefore", successors=_tag_seq[3:]
     )
-    tblHeader: CT_OnOff | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    tblHeader: CT_OnOff | None = ZeroOrOne(
         "w:tblHeader", successors=_tag_seq[9:]
     )
-    trHeight: CT_Height | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    trHeight: CT_Height | None = ZeroOrOne(
         "w:trHeight", successors=_tag_seq[8:]
     )
     del _tag_seq
@@ -1199,7 +1199,7 @@ class CT_TrPr(BaseOxmlElement):
 class CT_VerticalJc(BaseOxmlElement):
     """`w:vAlign` element, specifying vertical alignment of cell."""
 
-    val: WD_CELL_VERTICAL_ALIGNMENT = RequiredAttribute(  # pyright: ignore[reportAssignmentType]
+    val: WD_CELL_VERTICAL_ALIGNMENT = RequiredAttribute(
         "w:val", WD_CELL_VERTICAL_ALIGNMENT
     )
 
@@ -1207,6 +1207,6 @@ class CT_VerticalJc(BaseOxmlElement):
 class CT_VMerge(BaseOxmlElement):
     """``<w:vMerge>`` element, specifying vertical merging behavior of a cell."""
 
-    val: str | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    val: str | None = OptionalAttribute(
         "w:val", ST_Merge, default=ST_Merge.CONTINUE
     )

@@ -19,7 +19,17 @@ _W_SECT_PR = qn("w:sectPr")
 class CT_Document(BaseOxmlElement):
     """``<w:document>`` element, the root element of a document.xml file."""
 
-    body: CT_Body = ZeroOrOne("w:body")  # pyright: ignore[reportAssignmentType]
+    get_or_add_body: Callable[[], CT_Body]
+    _remove_body: Callable[[], None]
+    body: CT_Body | None = ZeroOrOne("w:body")
+
+    @property
+    def required_body(self) -> CT_Body:
+        """Return the body for operations that require a main document story."""
+        body = self.body
+        if body is None:
+            raise AttributeError("document has no w:body")
+        return body
 
     @property
     def sectPr_lst(self) -> List[CT_SectPr]:
@@ -40,13 +50,14 @@ class CT_Body(BaseOxmlElement):
     """`w:body`, the container element for the main document story in `document.xml`."""
 
     add_p: Callable[[], CT_P]
+    add_tbl: Callable[[], CT_Tbl]
     get_or_add_sectPr: Callable[[], CT_SectPr]
     p_lst: List[CT_P]
     tbl_lst: List[CT_Tbl]
 
     p = ZeroOrMore("w:p", successors=("w:sectPr",))
     tbl = ZeroOrMore("w:tbl", successors=("w:sectPr",))
-    sectPr: CT_SectPr | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    sectPr: CT_SectPr | None = ZeroOrOne(
         "w:sectPr", successors=()
     )
 

@@ -57,34 +57,34 @@ class CT_HdrFtr(BaseOxmlElement):
 class CT_HdrFtrRef(BaseOxmlElement):
     """`w:headerReference` and `w:footerReference` elements."""
 
-    type_: WD_HEADER_FOOTER = RequiredAttribute(  # pyright: ignore[reportAssignmentType]
+    type_: WD_HEADER_FOOTER = RequiredAttribute(
         "w:type", WD_HEADER_FOOTER
     )
-    rId: str = RequiredAttribute("r:id", XsdString)  # pyright: ignore[reportAssignmentType]
+    rId: str = RequiredAttribute("r:id", XsdString)
 
 
 class CT_PageMar(BaseOxmlElement):
     """``<w:pgMar>`` element, defining page margins."""
 
-    top: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    top: Length | None = OptionalAttribute(
         "w:top", ST_SignedTwipsMeasure
     )
-    right: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    right: Length | None = OptionalAttribute(
         "w:right", ST_TwipsMeasure
     )
-    bottom: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    bottom: Length | None = OptionalAttribute(
         "w:bottom", ST_SignedTwipsMeasure
     )
-    left: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    left: Length | None = OptionalAttribute(
         "w:left", ST_TwipsMeasure
     )
-    header: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    header: Length | None = OptionalAttribute(
         "w:header", ST_TwipsMeasure
     )
-    footer: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    footer: Length | None = OptionalAttribute(
         "w:footer", ST_TwipsMeasure
     )
-    gutter: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    gutter: Length | None = OptionalAttribute(
         "w:gutter", ST_TwipsMeasure
     )
 
@@ -92,13 +92,13 @@ class CT_PageMar(BaseOxmlElement):
 class CT_PageSz(BaseOxmlElement):
     """``<w:pgSz>`` element, defining page dimensions and orientation."""
 
-    w: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    w: Length | None = OptionalAttribute(
         "w:w", ST_TwipsMeasure
     )
-    h: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    h: Length | None = OptionalAttribute(
         "w:h", ST_TwipsMeasure
     )
-    orient: WD_ORIENTATION = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    orient: WD_ORIENTATION = OptionalAttribute(
         "w:orient", WD_ORIENTATION, default=WD_ORIENTATION.PORTRAIT
     )
 
@@ -106,13 +106,13 @@ class CT_PageSz(BaseOxmlElement):
 class CT_Cols(BaseOxmlElement):
     """``<w:cols>`` element, defining the text columns in a section."""
 
-    num: int | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    num: int | None = OptionalAttribute(
         "w:num", ST_DecimalNumber
     )
-    space: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    space: Length | None = OptionalAttribute(
         "w:space", ST_TwipsMeasure
     )
-    sep: bool | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    sep: bool | None = OptionalAttribute(
         "w:sep", ST_OnOff
     )
 
@@ -154,19 +154,19 @@ class CT_SectPr(BaseOxmlElement):
     )
     headerReference = ZeroOrMore("w:headerReference", successors=_tag_seq)
     footerReference = ZeroOrMore("w:footerReference", successors=_tag_seq)
-    type: CT_SectType | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    type: CT_SectType | None = ZeroOrOne(
         "w:type", successors=_tag_seq[3:]
     )
-    pgSz: CT_PageSz | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    pgSz: CT_PageSz | None = ZeroOrOne(
         "w:pgSz", successors=_tag_seq[4:]
     )
-    pgMar: CT_PageMar | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    pgMar: CT_PageMar | None = ZeroOrOne(
         "w:pgMar", successors=_tag_seq[5:]
     )
-    cols: CT_Cols | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    cols: CT_Cols | None = ZeroOrOne(
         "w:cols", successors=_tag_seq[10:]
     )
-    titlePg: CT_OnOff | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    titlePg: CT_OnOff | None = ZeroOrOne(
         "w:titlePg", successors=_tag_seq[14:]
     )
     del _tag_seq
@@ -482,7 +482,7 @@ class CT_SectPr(BaseOxmlElement):
 class CT_SectType(BaseOxmlElement):
     """``<w:sectType>`` element, defining the section start type."""
 
-    val: WD_SECTION_START | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    val: WD_SECTION_START | None = OptionalAttribute(
         "w:val", WD_SECTION_START
     )
 

@@ -6,12 +6,26 @@ from typing import cast
 
 from lxml import etree
 
-from docx.oxml.document import CT_Body
+from docx.oxml.document import CT_Body, CT_Document
+from docx.oxml.ns import qn
 from docx.oxml.parser import parse_xml
 from docx.oxml.table import CT_Tbl
 from docx.oxml.text.paragraph import CT_P
 
-from ..unitutil.cxml import element
+from ..unitutil.cxml import element, element_as
+
+
+class DescribeCT_Document:
+    def it_preserves_the_optional_body_and_its_generated_methods(self):
+        document = element_as(CT_Document, "w:document")
+        assert document.body is None
+
+        body = document.get_or_add_body()
+        assert isinstance(body, CT_Body)
+        assert document.required_body is body
+
+        document._remove_body()
+        assert document.body is None
 
 
 class DescribeCT_Body:
@@ -30,7 +44,7 @@ class DescribeCT_Body:
         assert [child.tag for child in body] == [
             body.p_lst[0].tag,
             body.tbl_lst[0].tag,
-            body.sectPr.tag,
+            qn("w:sectPr"),
         ]
 
     def it_inserts_before_an_existing_section_properties_element_when_content_follows_it(self):
@@ -40,7 +54,7 @@ class DescribeCT_Body:
 
         assert [child.tag for child in body] == [
             body.p_lst[0].tag,
-            body.sectPr.tag,
+            qn("w:sectPr"),
             body.p_lst[1].tag,
         ]
 
@@ -50,7 +64,7 @@ class DescribeCT_Body:
         body.clear_content()
 
         assert len(body) == 1
-        assert body[0].tag == body.sectPr.tag
+        assert body[0].tag == qn("w:sectPr")
 
     def it_preserves_comments_and_processing_instructions_when_clearing_content(self):
         body = cast(
@@ -66,5 +80,5 @@ class DescribeCT_Body:
         assert [child.tag for child in body] == [
             etree.Comment,
             etree.ProcessingInstruction,
-            body.sectPr.tag,
+            qn("w:sectPr"),
         ]

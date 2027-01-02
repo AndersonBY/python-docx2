@@ -65,6 +65,14 @@ class DescribeDirPkgReader:
 
 
 class DescribePhysPkgReader:
+    @pytest.mark.parametrize("path", [dir_pkg_path, zip_pkg_path])
+    def it_reads_a_package_from_a_bytes_path(self, path):
+        reader = PhysPkgReader(os.fsencode(path))
+        try:
+            assert b"<Types" in reader.content_types_xml
+        finally:
+            reader.close()
+
     def it_raises_file_not_found_when_pkg_path_does_not_exist(self, tmp_path):
         pkg_path = tmp_path / "missing.docx"
 
@@ -96,7 +104,7 @@ class DescribeZipPkgReader:
     def it_can_be_closed(self, ZipFile_):
         # mockery ----------------------
         zipf = ZipFile_.return_value
-        zip_pkg_reader = _ZipPkgReader(None)
+        zip_pkg_reader = _ZipPkgReader(io.BytesIO())
         # exercise ---------------------
         zip_pkg_reader.close()
         # verify -----------------------
@@ -136,6 +144,15 @@ class DescribeZipPkgReader:
 
 
 class DescribeZipPkgWriter:
+    def it_writes_a_package_to_a_bytes_path(self, tmp_path):
+        path = tmp_path / "package.docx"
+        writer = PhysPkgWriter(os.fsencode(path))
+        writer.write(PackURI("/word/document.xml"), b"<document/>")
+        writer.close()
+
+        with ZipFile(path) as package:
+            assert package.read("word/document.xml") == b"<document/>"
+
     def it_is_used_by_PhysPkgWriter_unconditionally(self, tmp_docx_path):
         phys_writer = PhysPkgWriter(tmp_docx_path)
         assert isinstance(phys_writer, _ZipPkgWriter)
@@ -153,7 +170,7 @@ class DescribeZipPkgWriter:
     def it_can_be_closed(self, ZipFile_):
         # mockery ----------------------
         zipf = ZipFile_.return_value
-        zip_pkg_writer = _ZipPkgWriter(None)
+        zip_pkg_writer = _ZipPkgWriter(io.BytesIO())
         # exercise ---------------------
         zip_pkg_writer.close()
         # verify -----------------------

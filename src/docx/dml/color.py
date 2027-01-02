@@ -12,19 +12,20 @@ from docx.shared import ElementProxy, RGBColor
 
 if TYPE_CHECKING:
     from docx.enum.dml import MSO_THEME_COLOR
+    from docx.oxml.styles import CT_Style
     from docx.oxml.text.font import CT_Color
     from docx.oxml.text.run import CT_R
 
-# -- other element types can be a parent of an `w:rPr` element, but for now only `w:r` is --
-RPrParent: TypeAlias = "CT_R"
+RPrParent: TypeAlias = "CT_R | CT_Style"
 
 
 class ColorFormat(ElementProxy):
     """Provides access to color settings like RGB color, theme color, and luminance adjustments."""
 
+    _element: RPrParent
+
     def __init__(self, rPr_parent: RPrParent):
         super(ColorFormat, self).__init__(rPr_parent)
-        self._element = rPr_parent
 
     @property
     def rgb(self) -> RGBColor | None:
@@ -53,7 +54,7 @@ class ColorFormat(ElementProxy):
         if value is None and self._color is None:
             return
         rPr = self._element.get_or_add_rPr()
-        rPr._remove_color()  # pyright: ignore[reportPrivateUsage]
+        rPr._remove_color()
         if value is not None:
             rPr.get_or_add_color().val = value
 
@@ -79,7 +80,7 @@ class ColorFormat(ElementProxy):
     def theme_color(self, value: MSO_THEME_COLOR | None):
         if value is None:
             if self._color is not None and self._element.rPr is not None:
-                self._element.rPr._remove_color()  # pyright: ignore[reportPrivateUsage]
+                self._element.rPr._remove_color()
             return
         self._element.get_or_add_rPr().get_or_add_color().themeColor = value
 

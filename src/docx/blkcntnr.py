@@ -1,5 +1,3 @@
-# pyright: reportImportCycles=false
-
 """Block item container, used by body, cell, header, etc.
 
 Block level items are things like paragraph and table, although there are a few other
@@ -68,7 +66,7 @@ class BlockItemContainer(StoryChild):
         from docx.table import Table
 
         tbl = CT_Tbl.new_tbl(rows, cols, width)
-        self._element._insert_tbl(tbl)  # pyright: ignore[reportPrivateUsage]
+        self._element._insert_tbl(tbl)
         return Table(tbl, self)
 
     def iter_inner_content(self) -> Iterator[Paragraph | Table]:

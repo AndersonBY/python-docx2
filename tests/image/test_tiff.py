@@ -47,11 +47,11 @@ class DescribeTiff:
         assert isinstance(tiff, Tiff)
 
     def it_knows_its_content_type(self):
-        tiff = Tiff(None, None, None, None)
+        tiff = Tiff(100, 200, 72, 72)
         assert tiff.content_type == MIME_TYPE.TIFF
 
     def it_knows_its_default_ext(self):
-        tiff = Tiff(None, None, None, None)
+        tiff = Tiff(100, 200, 72, 72)
         assert tiff.default_ext == "tiff"
 
     # fixtures -------------------------------------------------------

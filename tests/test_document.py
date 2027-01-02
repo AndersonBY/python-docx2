@@ -1,6 +1,3 @@
-# pyright: reportPrivateUsage=false
-# pyright: reportUnknownMemberType=false
-
 """Unit test suite for the docx.document module."""
 
 from __future__ import annotations
@@ -59,6 +56,17 @@ class DescribeDocument:
         comments_.add_comment.assert_called_once_with("Comment text.", "", "")
         run_mark_comment_range_.assert_called_once_with(run, run, 42)
         assert comment is comment_
+
+    def it_adds_an_empty_comment_when_text_is_none(self):
+        document = DocumentFactoryFn()
+        run = document.add_paragraph().add_run("Anchor")
+
+        comment = document.add_comment(run, text=None, author="Ada", initials="AL")
+
+        assert comment.text == ""
+        assert comment.author == "Ada"
+        assert comment.initials == "AL"
+        assert len(document.comments) == 1
 
     @pytest.mark.parametrize(
         ("level", "style"), [(0, "Title"), (1, "Heading 1"), (2, "Heading 2"), (9, "Heading 9")]

@@ -23,11 +23,11 @@ class CT_Hyperlink(BaseOxmlElement):
     r_lst: List[CT_R]
     add_r: Callable[[], CT_R]
 
-    rId: str | None = OptionalAttribute("r:id", XsdString)  # pyright: ignore[reportAssignmentType]
-    anchor: str | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    rId: str | None = OptionalAttribute("r:id", XsdString)
+    anchor: str | None = OptionalAttribute(
         "w:anchor", ST_String
     )
-    history: bool = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    history: bool = OptionalAttribute(
         "w:history", ST_OnOff, default=True
     )
 
@@ -39,7 +39,7 @@ class CT_Hyperlink(BaseOxmlElement):
         return self.xpath("./w:r/w:lastRenderedPageBreak")
 
     @property
-    def text(self) -> str:  # pyright: ignore[reportIncompatibleMethodOverride]
+    def text(self) -> str:  # ty: ignore[incompatible-property-override]
         """The textual content of this hyperlink.
 
         `CT_Hyperlink` stores the hyperlink-text as one or more `w:r` children.

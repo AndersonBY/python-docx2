@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 from typing import IO, TYPE_CHECKING, Iterator, cast
 
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
@@ -18,7 +19,7 @@ if TYPE_CHECKING:
 
     from docx.opc.coreprops import CoreProperties
     from docx.opc.part import Part
-    from docx.opc.rel import _Relationship  # pyright: ignore[reportPrivateUsage]
+    from docx.opc.rel import _Relationship
 
 
 class OpcPackage:
@@ -115,10 +116,8 @@ class OpcPackage:
         portion of the partname. Example: "/word/header%d.xml"
         """
         partnames = {part.partname for part in self.iter_parts()}
-        for n in range(1, len(partnames) + 2):
-            candidate_partname = template % n
-            if candidate_partname not in partnames:
-                return PackURI(candidate_partname)
+        candidates = (template % index for index in itertools.count(1))
+        return PackURI(next(name for name in candidates if name not in partnames))
 
     @classmethod
     def open(cls, pkg_file: str | IO[bytes]) -> Self:

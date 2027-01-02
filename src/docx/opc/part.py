@@ -1,5 +1,3 @@
-# pyright: reportImportCycles=false
-
 """Open Packaging Convention (OPC) objects related to package parts."""
 
 from __future__ import annotations
@@ -14,8 +12,8 @@ from docx.oxml.parser import parse_xml
 from docx.shared import lazyproperty
 
 if TYPE_CHECKING:
+    from docx.opc.package import OpcPackage
     from docx.oxml.xmlchemy import BaseOxmlElement
-    from docx.package import Package
 
 
 class Part:
@@ -30,7 +28,7 @@ class Part:
         partname: PackURI,
         content_type: str,
         blob: bytes | None = None,
-        package: Package | None = None,
+        package: OpcPackage | None = None,
     ):
         super(Part, self).__init__()
         self._partname = partname
@@ -82,7 +80,7 @@ class Part:
             del self.rels[rId]
 
     @classmethod
-    def load(cls, partname: PackURI, content_type: str, blob: bytes, package: Package):
+    def load(cls, partname: PackURI, content_type: str, blob: bytes, package: OpcPackage):
         return cls(partname, content_type, blob, package)
 
     def load_rel(self, reltype: str, target: Part | str, rId: str, is_external: bool = False):
@@ -185,7 +183,7 @@ class PartFactory:
         content_type: str,
         reltype: str,
         blob: bytes,
-        package: Package,
+        package: OpcPackage,
     ):
         PartClass: Type[Part] | None = None
         if cls.part_class_selector is not None:
@@ -212,7 +210,7 @@ class XmlPart(Part):
     """
 
     def __init__(
-        self, partname: PackURI, content_type: str, element: BaseOxmlElement, package: Package
+        self, partname: PackURI, content_type: str, element: BaseOxmlElement, package: OpcPackage
     ):
         super(XmlPart, self).__init__(partname, content_type, package=package)
         self._element = element
@@ -227,7 +225,7 @@ class XmlPart(Part):
         return self._element
 
     @classmethod
-    def load(cls, partname: PackURI, content_type: str, blob: bytes, package: Package):
+    def load(cls, partname: PackURI, content_type: str, blob: bytes, package: OpcPackage):
         element = parse_xml(blob)
         return cls(partname, content_type, element, package)
 

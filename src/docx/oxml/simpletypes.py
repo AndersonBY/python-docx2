@@ -1,5 +1,3 @@
-# pyright: reportImportCycles=false
-
 """Simple-type classes, corresponding to ST_* schema items.
 
 These provide validation and format translation for values stored in XML element
@@ -16,14 +14,20 @@ from docx.exceptions import InvalidXmlError
 from docx.shared import Emu, Pt, RGBColor, Twips
 
 if TYPE_CHECKING:
+    from typing import Protocol
+
     from docx.shared import Length
+
+    class _XmlConverter[T](Protocol):
+        @classmethod
+        def convert_from_xml(cls, str_value: str) -> T: ...
 
 
 class BaseSimpleType:
     """Base class for simple-types."""
 
     @classmethod
-    def from_xml(cls, xml_value: str) -> Any:
+    def from_xml[T](cls: type[_XmlConverter[T]], xml_value: str) -> T:
         return cls.convert_from_xml(xml_value)
 
     @classmethod
@@ -33,11 +37,12 @@ class BaseSimpleType:
         return str_value
 
     @classmethod
-    def convert_from_xml(cls, str_value: str) -> Any:
+    def convert_from_xml(cls, str_value: str) -> object:
         return int(str_value)
 
     @classmethod
-    def convert_to_xml(cls, value: Any) -> str: ...
+    def convert_to_xml(cls, value: Any) -> str:
+        raise NotImplementedError
 
     @classmethod
     def validate(cls, value: Any) -> None: ...
@@ -274,19 +279,15 @@ class ST_DrawingElementId(XsdUnsignedInt):
     pass
 
 
-class ST_HexColor(BaseStringType):
+class ST_HexColor(BaseSimpleType):
     @classmethod
-    def convert_from_xml(  # pyright: ignore[reportIncompatibleMethodOverride]
-        cls, str_value: str
-    ) -> RGBColor | str:
+    def convert_from_xml(cls, str_value: str) -> RGBColor | str:
         if str_value == "auto":
             return ST_HexColorAuto.AUTO
         return RGBColor.from_string(str_value)
 
     @classmethod
-    def convert_to_xml(  # pyright: ignore[reportIncompatibleMethodOverride]
-        cls, value: RGBColor
-    ) -> str:
+    def convert_to_xml(cls, value: RGBColor) -> str:
         """Keep alpha hex numerals all uppercase just for consistency."""
         # expecting 3-tuple of ints in range 0-255
         return "%02X%02X%02X" % value

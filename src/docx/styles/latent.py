@@ -1,13 +1,22 @@
 """Latent style-related objects."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from docx.shared import ElementProxy
 from docx.styles import BabelFish
+
+if TYPE_CHECKING:
+    from docx.oxml.styles import CT_LatentStyles, CT_LsdException
 
 
 class LatentStyles(ElementProxy):
     """Provides access to the default behaviors for latent styles in this document and
     to the collection of |_LatentStyle| objects that define overrides of those defaults
     for a particular named latent style."""
+
+    _element: CT_LatentStyles
 
     def __getitem__(self, key):
         """Enables dictionary-style access to a latent style by name."""
@@ -116,6 +125,8 @@ class _LatentStyle(ElementProxy):
     `w:latentStyles` element.
     """
 
+    _element: CT_LsdException
+
     def delete(self):
         """Remove this latent style definition such that the defaults defined in the
         containing |LatentStyles| object provide the effective value for each of its
@@ -125,7 +136,7 @@ class _LatentStyle(ElementProxy):
         will raise |AttributeError|.
         """
         self._element.delete()
-        self._element = None
+        self._detach()
 
     @property
     def hidden(self):

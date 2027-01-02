@@ -3,15 +3,23 @@
 import pytest
 
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
+from docx.oxml.text.paragraph import CT_P
 from docx.shared import Pt
 from docx.text.parfmt import ParagraphFormat
 from docx.text.tabstops import TabStops
 
-from ..unitutil.cxml import element, xml
+from ..unitutil.cxml import element, element_as, xml
 from ..unitutil.mock import class_mock, instance_mock
 
 
 class DescribeParagraphFormat:
+    @pytest.mark.parametrize("value", [-635.5, -0.5, 635.5])
+    def it_rejects_fractional_first_line_indents(self, value: float):
+        paragraph_format = ParagraphFormat(element("w:p/w:pPr/w:ind{w:hanging=10}"))
+        with pytest.raises(TypeError, match="value must be"):
+            paragraph_format.first_line_indent = value
+        assert paragraph_format.first_line_indent == -6350
+
     def it_knows_its_alignment_value(self, alignment_get_fixture):
         paragraph_format, expected_value = alignment_get_fixture
         assert paragraph_format.alignment == expected_value
@@ -470,7 +478,7 @@ class DescribeParagraphFormat:
 
     @pytest.fixture
     def tab_stops_fixture(self, TabStops_, tab_stops_):
-        p = element("w:p/w:pPr")
+        p = element_as(CT_P, "w:p/w:pPr")
         pPr = p.pPr
         paragraph_format = ParagraphFormat(p, None)
         return paragraph_format, TabStops_, pPr, tab_stops_

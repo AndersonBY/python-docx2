@@ -27,6 +27,8 @@ class Hyperlink(Parented):
     stored.
     """
 
+    _parent: t.ProvidesStoryPart
+
     def __init__(self, hyperlink: CT_Hyperlink, parent: t.ProvidesStoryPart):
         super().__init__(parent)
         self._parent = parent

@@ -49,7 +49,7 @@ lint = [
 ]
 
 typecheck = [
-    "pyright>=1.1.401",
+    "ty>=1.5.0",
     "types-lxml-multi-subclass>=2025.3.30",
 ]
 
@@ -77,17 +77,20 @@ Documentation = "https://python-docx.readthedocs.org/en/latest/"
 Homepage = "https://github.com/AndersonBY/python-docx2"
 Repository = "https://github.com/AndersonBY/python-docx2"
 
-[tool.pyright]
+[tool.ty.environment]
+extra-paths = ["./typings"]
+python-platform = "all"
+python-version = "3.12"
+
+[tool.ty.rules]
+redundant-cast = "error"
+unused-ignore-comment = "error"
+
+[tool.ty.src]
 include = ["src/docx", "tests"]
-pythonPlatform = "All"
-pythonVersion = "3.12"
-reportImportCycles = false
-reportUnnecessaryCast = true
-reportUnnecessaryTypeIgnoreComment = true
-stubPath = "./typings"
-typeCheckingMode = "strict"
-venvPath = "."
-venv = ".venv"
+
+[tool.ty.terminal]
+error-on-warning = true
 
 [tool.pytest.ini_options]
 filterwarnings = [

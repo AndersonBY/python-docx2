@@ -19,7 +19,7 @@ def StyleFactory(style_elm: CT_Style) -> BaseStyle:
         WD_STYLE_TYPE.CHARACTER: CharacterStyle,
         WD_STYLE_TYPE.TABLE: _TableStyle,
         WD_STYLE_TYPE.LIST: _NumberingStyle,
-    }[style_elm.type]
+    }[style_elm.effective_type]
 
     return style_cls(style_elm)
 
@@ -30,6 +30,8 @@ class BaseStyle(ElementProxy):
 
     These properties and methods are inherited by all style objects.
     """
+
+    _element: CT_Style
 
     def __init__(self, style_elm: CT_Style):
         super().__init__(style_elm)
@@ -54,7 +56,7 @@ class BaseStyle(ElementProxy):
         the default style, as is any content with a style not defined in the document.
         """
         self._element.delete()
-        self._element = None
+        self._detach()
 
     @property
     def hidden(self):
@@ -125,7 +127,7 @@ class BaseStyle(ElementProxy):
         self._element.qFormat_val = value
 
     @property
-    def style_id(self) -> str:
+    def style_id(self) -> str | None:
         """The unique key name (string) for this style.
 
         This value is subject to rewriting by Word and should generally not be changed
@@ -138,13 +140,10 @@ class BaseStyle(ElementProxy):
         self._element.styleId = value
 
     @property
-    def type(self):
+    def type(self) -> WD_STYLE_TYPE:
         """Member of :ref:`WdStyleType` corresponding to the type of this style, e.g.
         ``WD_STYLE_TYPE.PARAGRAPH``."""
-        type = self._style_elm.type
-        if type is None:
-            return WD_STYLE_TYPE.PARAGRAPH
-        return type
+        return self._style_elm.effective_type
 
     @property
     def unhide_when_used(self):
@@ -214,7 +213,7 @@ class ParagraphStyle(CharacterStyle):
         next_style_elm = self._element.next_style
         if next_style_elm is None:
             return self
-        if next_style_elm.type != WD_STYLE_TYPE.PARAGRAPH:
+        if next_style_elm.effective_type != WD_STYLE_TYPE.PARAGRAPH:
             return self
         return StyleFactory(next_style_elm)
 

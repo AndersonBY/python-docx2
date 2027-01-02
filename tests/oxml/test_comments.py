@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """Unit-test suite for `docx.oxml.comments` module."""
 
 from __future__ import annotations

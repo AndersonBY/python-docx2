@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """Unit test suite for the docx.opc.rel module."""
 
 import pytest
@@ -20,7 +18,7 @@ class Describe_Relationship:
         target = Mock(name="target_part")
         external = False
         # exercise ---------------------
-        rel = _Relationship(rId, reltype, target, None, external)
+        rel = _Relationship(rId, reltype, target, "/", external)
         # verify -----------------------
         assert rel.rId == rId
         assert rel.reltype == reltype
@@ -28,12 +26,12 @@ class Describe_Relationship:
         assert rel.is_external == external
 
     def it_should_raise_on_target_part_access_on_external_rel(self):
-        rel = _Relationship(None, None, None, None, external=True)
+        rel = _Relationship("rId1", "reltype", "target", "/", external=True)
         with pytest.raises(ValueError, match="target_part property on _Relat"):
             rel.target_part
 
     def it_should_have_target_ref_for_external_rel(self):
-        rel = _Relationship(None, None, "target", None, external=True)
+        rel = _Relationship("rId1", "reltype", "target", "/", external=True)
         assert rel.target_ref == "target"
 
     def it_should_have_relative_ref_for_internal_rel(self):
@@ -44,7 +42,7 @@ class Describe_Relationship:
         """
         part = Mock(name="part", partname=PackURI("/ppt/media/image1.png"))
         baseURI = "/ppt/slides"
-        rel = _Relationship(None, None, part, baseURI)  # external=False
+        rel = _Relationship("rId1", "reltype", part, baseURI)
         assert rel.target_ref == "../media/image1.png"
 
 
@@ -73,7 +71,7 @@ class DescribeRelationships:
 
     def it_can_find_a_relationship_by_rId(self):
         rel = Mock(name="rel", rId="foobar")
-        rels = Relationships(None)
+        rels = Relationships("/")
         rels["foobar"] = rel
         assert rels["foobar"] == rel
 
@@ -105,7 +103,7 @@ class DescribeRelationships:
         assert part is known_target_part
 
     def it_reports_exact_errors_for_missing_and_duplicate_reltypes(self):
-        rels = Relationships(None)
+        rels = Relationships("/")
         with pytest.raises(KeyError) as exc_info:
             rels._get_rel_of_type("missing")
         assert exc_info.value.args[0] == "no relationship of type 'missing' in collection"
@@ -140,13 +138,13 @@ class DescribeRelationships:
 
     @pytest.fixture
     def add_ext_rel_fixture_(self, reltype, url):
-        rels = Relationships(None)
+        rels = Relationships("/")
         return rels, reltype, url
 
     @pytest.fixture
     def add_matching_ext_rel_fixture_(self, request, reltype, url):
         rId = "rId369"
-        rels = Relationships(None)
+        rels = Relationships("/")
         rels.add_relationship(reltype, url, rId, is_external=True)
         return rels, reltype, url, rId
 
@@ -244,7 +242,7 @@ class DescribeRelationships:
 
     @pytest.fixture
     def rels_with_rId_gap(self, request):
-        rels = Relationships(None)
+        rels = Relationships("/")
         rel_with_rId1 = instance_mock(request, _Relationship, name="rel_with_rId1", rId="rId1")
         rel_with_rId3 = instance_mock(request, _Relationship, name="rel_with_rId3", rId="rId3")
         rels["rId1"] = rel_with_rId1

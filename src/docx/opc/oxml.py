@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """Temporary stand-in for main oxml module.
 
 This module came across with the PackageReader transplant. Probably much will get
@@ -33,7 +31,7 @@ nsmap = {
 # ===========================================================================
 
 
-def parse_xml(text: str) -> etree._Element:
+def parse_xml(text: str | bytes) -> etree._Element:
     """`etree.fromstring()` replacement that uses oxml parser."""
     return etree.fromstring(text, oxml_parser)
 

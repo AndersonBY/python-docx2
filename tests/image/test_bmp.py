@@ -25,11 +25,11 @@ class DescribeBmp:
         assert isinstance(bmp, Bmp)
 
     def it_knows_its_content_type(self):
-        bmp = Bmp(None, None, None, None)
+        bmp = Bmp(100, 200, 72, 72)
         assert bmp.content_type == MIME_TYPE.BMP
 
     def it_knows_its_default_ext(self):
-        bmp = Bmp(None, None, None, None)
+        bmp = Bmp(100, 200, 72, 72)
         assert bmp.default_ext == "bmp"
 
     # fixtures -------------------------------------------------------

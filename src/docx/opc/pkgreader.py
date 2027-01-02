@@ -1,8 +1,10 @@
 """Low-level, read-only API to a serialized Open Packaging Convention (OPC) package."""
 
+from typing import cast
+
 from docx.opc.constants import RELATIONSHIP_TARGET_MODE as RTM
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
-from docx.opc.oxml import parse_xml
+from docx.opc.oxml import CT_Relationships, CT_Types, parse_xml
 from docx.opc.packuri import PACKAGE_URI, PackURI
 from docx.opc.phys_pkg import PhysPkgReader
 from docx.opc.shared import CaseInsensitiveDict
@@ -122,7 +124,7 @@ class _ContentTypeMap:
     def from_xml(content_types_xml):
         """Return a new |_ContentTypeMap| instance populated with the contents of
         `content_types_xml`."""
-        types_elm = parse_xml(content_types_xml)
+        types_elm = cast(CT_Types, parse_xml(content_types_xml))
         ct_map = _ContentTypeMap()
         for o in types_elm.overrides:
             ct_map._add_override(o.partname, o.content_type)
@@ -265,7 +267,7 @@ class _SerializedRelationships:
         """
         srels = _SerializedRelationships()
         if rels_item_xml is not None:
-            rels_elm = parse_xml(rels_item_xml)
+            rels_elm = cast(CT_Relationships, parse_xml(rels_item_xml))
             for rel_elm in rels_elm.Relationship_lst:
                 srels._srels.append(_SerializedRelationship(baseURI, rel_elm))
         return srels

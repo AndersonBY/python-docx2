@@ -9,6 +9,5 @@ _scratch/
 Session.vim
 .venv/
 .ruff_cache/
-.pyright/
 .mypy_cache/
 *.egg-info/

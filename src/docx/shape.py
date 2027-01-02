@@ -67,7 +67,7 @@ class InlineShape:
     @height.setter
     def height(self, cy: Length):
         self._inline.extent.cy = cy
-        self._inline.graphic.graphicData.pic.spPr.cy = cy
+        self._inline.graphic.graphicData.required_pic.spPr.cy = cy
 
     @property
     def type(self):
@@ -79,7 +79,7 @@ class InlineShape:
         graphicData = self._inline.graphic.graphicData
         uri = graphicData.uri
         if uri == nsmap["pic"]:
-            blip = graphicData.pic.blipFill.blip
+            blip = graphicData.required_pic.blipFill.required_blip
             if blip.link is not None:
                 return WD_INLINE_SHAPE.LINKED_PICTURE
             return WD_INLINE_SHAPE.PICTURE
@@ -100,4 +100,4 @@ class InlineShape:
     @width.setter
     def width(self, cx: Length):
         self._inline.extent.cx = cx
-        self._inline.graphic.graphicData.pic.spPr.cx = cx
+        self._inline.graphic.graphicData.required_pic.spPr.cx = cx

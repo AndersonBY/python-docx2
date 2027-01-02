@@ -65,28 +65,28 @@ class DescribeImage:
 
     def it_provides_access_to_the_image_blob(self):
         blob = b"foobar"
-        image = Image(blob, None, None)
+        image = Image(blob, "image.png", Png(100, 200, 72, 72))
         assert image.blob == blob
 
     def it_knows_the_image_content_type(self, content_type_fixture):
         image_header_, content_type = content_type_fixture
-        image = Image(None, None, image_header_)
+        image = Image(b"", "image.png", image_header_)
         assert image.content_type == content_type
 
     def it_knows_the_image_px_dimensions(self, dimensions_fixture):
         image_header_, px_width, px_height = dimensions_fixture
-        image = Image(None, None, image_header_)
+        image = Image(b"", "image.png", image_header_)
         assert image.px_width == px_width
         assert image.px_height == px_height
 
     def it_knows_the_horz_and_vert_dpi_of_the_image(self, dpi_fixture):
         image_header_, horz_dpi, vert_dpi = dpi_fixture
-        image = Image(None, None, image_header_)
+        image = Image(b"", "image.png", image_header_)
         assert image.horz_dpi == horz_dpi
         assert image.vert_dpi == vert_dpi
 
     def it_defaults_to_72_dpi_when_the_header_has_zero_dpi(self):
-        image = Image(None, None, BaseImageHeader(100, 200, 0, 0))
+        image = Image(b"", "image.png", BaseImageHeader(100, 200, 0, 0))
 
         assert image.horz_dpi == 72
         assert image.vert_dpi == 72
@@ -108,16 +108,16 @@ class DescribeImage:
 
     def it_knows_the_image_filename(self):
         filename = "foobar.png"
-        image = Image(None, filename, None)
+        image = Image(b"", filename, Png(100, 200, 72, 72))
         assert image.filename == filename
 
     def it_knows_the_image_filename_extension(self):
-        image = Image(None, "foobar.png", None)
+        image = Image(b"", "foobar.png", Png(100, 200, 72, 72))
         assert image.ext == "png"
 
     def it_knows_the_sha1_of_its_image(self):
         blob = b"fO0Bar"
-        image = Image(blob, None, None)
+        image = Image(blob, "image.png", Png(100, 200, 72, 72))
         assert image.sha1 == "4921e7002ddfba690a937d54bda226a7b8bdeb68"
 
     def it_correctly_characterizes_known_images(self, known_image_fixture):
@@ -215,14 +215,14 @@ class DescribeImage:
         width, height, scaled_width, scaled_height = request.param
         width_prop_.return_value = Emu(1000)
         height_prop_.return_value = Emu(2000)
-        image = Image(None, None, None)
+        image = Image(b"", "image.png", Png(100, 200, 72, 72))
         return image, width, height, (scaled_width, scaled_height)
 
     @pytest.fixture
     def size_fixture(self, image_header_):
         image_header_.px_width, image_header_.px_height = 150, 75
         image_header_.horz_dpi, image_header_.vert_dpi = 72, 200
-        image = Image(None, None, image_header_)
+        image = Image(b"", "image.png", image_header_)
         return image, 1905000, 342900
 
     # fixture components ---------------------------------------------
@@ -310,23 +310,23 @@ class Describe_ImageHeaderFactory:
 
 class DescribeBaseImageHeader:
     def it_defines_content_type_as_an_abstract_property(self):
-        base_image_header = BaseImageHeader(None, None, None, None)
+        base_image_header = BaseImageHeader(100, 200, 72, 72)
         with pytest.raises(NotImplementedError):
             base_image_header.content_type
 
     def it_defines_default_ext_as_an_abstract_property(self):
-        base_image_header = BaseImageHeader(None, None, None, None)
+        base_image_header = BaseImageHeader(100, 200, 72, 72)
         with pytest.raises(NotImplementedError):
             base_image_header.default_ext
 
     def it_knows_the_image_dimensions(self):
         px_width, px_height = 42, 24
-        image_header = BaseImageHeader(px_width, px_height, None, None)
+        image_header = BaseImageHeader(px_width, px_height, 72, 72)
         assert image_header.px_width == px_width
         assert image_header.px_height == px_height
 
     def it_knows_the_horz_and_vert_dpi_of_the_image(self):
         horz_dpi, vert_dpi = 42, 24
-        image_header = BaseImageHeader(None, None, horz_dpi, vert_dpi)
+        image_header = BaseImageHeader(100, 200, horz_dpi, vert_dpi)
         assert image_header.horz_dpi == horz_dpi
         assert image_header.vert_dpi == vert_dpi

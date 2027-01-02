@@ -6,6 +6,7 @@ from typing import cast
 
 from lxml import etree
 
+from docx.oxml.ns import qn
 from docx.oxml.parser import parse_xml
 from docx.oxml.text.paragraph import CT_P
 
@@ -93,7 +94,7 @@ class DescribeCT_P:
         p.clear_content()
 
         assert [child.tag for child in p] == [
-            p.pPr.tag,
+            qn("w:pPr"),
             etree.Comment,
             etree.ProcessingInstruction,
         ]

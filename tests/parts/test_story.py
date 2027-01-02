@@ -4,7 +4,11 @@ import pytest
 
 from docx.enum.style import WD_STYLE_TYPE
 from docx.image.image import Image
+from docx.opc.constants import CONTENT_TYPE as CT
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from docx.opc.package import OpcPackage
+from docx.opc.packuri import PackURI
+from docx.oxml.xmlchemy import BaseOxmlElement
 from docx.package import Package
 from docx.parts.document import DocumentPart
 from docx.parts.image import ImagePart
@@ -16,12 +20,46 @@ from ..unitutil.file import snippet_text
 from ..unitutil.mock import instance_mock, method_mock, property_mock
 
 
+def story(package: OpcPackage, root: BaseOxmlElement | None = None) -> StoryPart:
+    if root is None:
+        root = element("w:document/w:body")
+    return StoryPart(PackURI("/word/document.xml"), CT.WML_DOCUMENT, root, package)
+
+
 class DescribeStoryPart:
+    @pytest.mark.parametrize("package", [None, OpcPackage()])
+    def it_rejects_image_access_without_a_word_package(self, package: OpcPackage | None):
+        story_part = story(Package())
+        story_part._package = package
+
+        with pytest.raises(TypeError, match="docx.package.Package"):
+            story_part.get_or_add_image("image.png")
+
+    @pytest.mark.parametrize("package", [None, OpcPackage()])
+    def it_rejects_document_part_access_after_package_rebind_to_non_word_package(
+        self, package: OpcPackage | None
+    ):
+        word_package = Package()
+        document_part = StoryPart(
+            PackURI("/word/document.xml"),
+            CT.WML_DOCUMENT_MAIN,
+            element("w:document/w:body"),
+            word_package,
+        )
+        word_package.relate_to(document_part, RT.OFFICE_DOCUMENT)
+        story_part = story(word_package)
+        assert story_part._document_part is document_part
+
+        story_part._package = package
+
+        with pytest.raises(TypeError, match="docx.package.Package"):
+            _ = story_part._document_part
+
     def it_can_get_or_add_an_image(self, package_, image_part_, image_, relate_to_):
         package_.get_or_add_image_part.return_value = image_part_
         relate_to_.return_value = "rId42"
         image_part_.image = image_
-        story_part = StoryPart(None, None, None, package_)
+        story_part = story(package_)
 
         rId, image = story_part.get_or_add_image("image.png")
 
@@ -35,7 +73,7 @@ class DescribeStoryPart:
         style_type = WD_STYLE_TYPE.PARAGRAPH
         _document_part_prop_.return_value = document_part_
         document_part_.get_style.return_value = style_
-        story_part = StoryPart(None, None, None, None)
+        story_part = story(Package())
 
         style = story_part.get_style(style_id, style_type)
 
@@ -48,7 +86,7 @@ class DescribeStoryPart:
         style_type = WD_STYLE_TYPE.PARAGRAPH
         _document_part_prop_.return_value = document_part_
         document_part_.get_style_id.return_value = "BodyText"
-        story_part = StoryPart(None, None, None, None)
+        story_part = story(Package())
 
         style_id = story_part.get_style_id(style_, style_type)
 
@@ -61,7 +99,7 @@ class DescribeStoryPart:
         image_.filename = "bar.png"
         next_id_prop_.return_value = 24
         expected_xml = snippet_text("inline")
-        story_part = StoryPart(None, None, None, None)
+        story_part = story(Package())
 
         inline = story_part.new_pic_inline("foo/bar.png", width=100, height=200)
 
@@ -71,7 +109,8 @@ class DescribeStoryPart:
 
     def it_knows_the_next_available_xml_id(self, next_id_fixture):
         story_element, expected_value = next_id_fixture
-        story_part = StoryPart(None, None, story_element, None)
+        story_part = story(Package(), story_element)
+        story_part._package = None
 
         next_id = story_part.next_id
 
@@ -80,15 +119,17 @@ class DescribeStoryPart:
     def it_uses_ids_from_all_story_parts_in_the_package(self, package_):
         document_element = element("w:document/w:p{id=2}")
         header_element = element("w:hdr/w:p{id=7}")
-        document_part = StoryPart(None, None, document_element, package_)
-        header_part = StoryPart(None, None, header_element, package_)
+        document_part = story(package_, document_element)
+        header_part = StoryPart(
+            PackURI("/word/header1.xml"), CT.WML_HEADER, header_element, package_
+        )
         package_.iter_parts.return_value = [document_part, header_part]
 
         assert document_part.next_id == 8
 
     def it_knows_the_main_document_part_to_help(self, package_, document_part_):
         package_.main_document_part = document_part_
-        story_part = StoryPart(None, None, None, package_)
+        story_part = story(package_)
 
         document_part = story_part._document_part
 

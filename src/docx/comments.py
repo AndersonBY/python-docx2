@@ -110,7 +110,7 @@ class Comment(BlockItemContainer):
         # -- have to assign style directly to element because `paragraph.style` raises when
         # -- a style is not present in the styles part
         if style is None:
-            paragraph._p.style = "CommentText"  # pyright: ignore[reportPrivateUsage]
+            paragraph._p.style = "CommentText"
 
         return paragraph
 

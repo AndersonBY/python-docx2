@@ -12,7 +12,9 @@ class DescribeBulkDocumentBuilder:
 
         assert paragraph.text == "left\tright\nnext"
         assert builder.document.paragraphs[-1].text == "left\tright\nnext"
-        assert builder.document.paragraphs[-1].style.name == "Heading 1"
+        style = builder.document.paragraphs[-1].style
+        assert style is not None
+        assert style.name == "Heading 1"
 
     def it_builds_a_batch_without_wrapping_each_paragraph(self):
         document = Document()
@@ -22,11 +24,9 @@ class DescribeBulkDocumentBuilder:
 
         assert count == 3
         assert [paragraph.text for paragraph in document.paragraphs] == ["one", "two", "three"]
-        assert [paragraph.style.name for paragraph in document.paragraphs] == [
-            "Heading 1",
-            "Heading 1",
-            "Heading 1",
-        ]
+        for paragraph in document.paragraphs:
+            assert paragraph.style is not None
+            assert paragraph.style.name == "Heading 1"
 
     def it_preserves_empty_paragraphs(self):
         builder = BulkDocumentBuilder.new()

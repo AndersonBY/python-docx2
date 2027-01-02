@@ -172,7 +172,7 @@ class Run(StoryChild):
                 yield item
             elif isinstance(item, CT_LastRenderedPageBreak):
                 yield RenderedPageBreak(item, self)
-            elif isinstance(item, CT_Drawing):  # pyright: ignore[reportUnnecessaryIsInstance]
+            elif isinstance(item, CT_Drawing):
                 yield Drawing(item, self)
 
     def mark_comment_range(self, last_run: Run, comment_id: int) -> None:

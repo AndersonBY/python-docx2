@@ -1,13 +1,23 @@
 """Paragraph-related proxy types."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from docx.enum.text import WD_LINE_SPACING
 from docx.shared import ElementProxy, Emu, Length, Pt, Twips, lazyproperty
 from docx.text.tabstops import TabStops
+
+if TYPE_CHECKING:
+    from docx.oxml.styles import CT_Style
+    from docx.oxml.text.paragraph import CT_P
 
 
 class ParagraphFormat(ElementProxy):
     """Provides access to paragraph formatting such as justification, indentation, line
     spacing, space before and after, and widow/orphan control."""
+
+    _element: CT_P | CT_Style
 
     @property
     def alignment(self):

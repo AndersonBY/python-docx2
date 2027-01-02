@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """Test suite for the docx.table module."""
 
 from __future__ import annotations

@@ -1,5 +1,3 @@
-# pyright: reportAssignmentType=false
-
 """Custom element classes related to run properties (font)."""
 
 from __future__ import annotations

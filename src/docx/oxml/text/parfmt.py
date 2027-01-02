@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Callable
+from typing import TYPE_CHECKING
 
 from docx.enum.text import (
     WD_ALIGN_PARAGRAPH,
@@ -10,7 +10,7 @@ from docx.enum.text import (
     WD_TAB_ALIGNMENT,
     WD_TAB_LEADER,
 )
-from docx.oxml.shared import CT_DecimalNumber
+from docx.oxml.shared import CT_DecimalNumber, CT_OnOff
 from docx.oxml.simpletypes import ST_SignedTwipsMeasure, ST_TwipsMeasure
 from docx.oxml.xmlchemy import (
     BaseOxmlElement,
@@ -22,6 +22,7 @@ from docx.oxml.xmlchemy import (
 from docx.shared import Length
 
 if TYPE_CHECKING:
+    from docx.oxml.numbering import CT_NumPr
     from docx.oxml.section import CT_SectPr
     from docx.oxml.shared import CT_String
 
@@ -29,16 +30,16 @@ if TYPE_CHECKING:
 class CT_Ind(BaseOxmlElement):
     """``<w:ind>`` element, specifying paragraph indentation."""
 
-    left: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    left: Length | None = OptionalAttribute(
         "w:left", ST_SignedTwipsMeasure
     )
-    right: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    right: Length | None = OptionalAttribute(
         "w:right", ST_SignedTwipsMeasure
     )
-    firstLine: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    firstLine: Length | None = OptionalAttribute(
         "w:firstLine", ST_TwipsMeasure
     )
-    hanging: Length | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    hanging: Length | None = OptionalAttribute(
         "w:hanging", ST_TwipsMeasure
     )
 
@@ -46,7 +47,7 @@ class CT_Ind(BaseOxmlElement):
 class CT_Jc(BaseOxmlElement):
     """``<w:jc>`` element, specifying paragraph justification."""
 
-    val: WD_ALIGN_PARAGRAPH = RequiredAttribute(  # pyright: ignore[reportAssignmentType]
+    val: WD_ALIGN_PARAGRAPH = RequiredAttribute(
         "w:val", WD_ALIGN_PARAGRAPH
     )
 
@@ -54,12 +55,26 @@ class CT_Jc(BaseOxmlElement):
 class CT_PPr(BaseOxmlElement):
     """``<w:pPr>`` element, containing the properties for a paragraph."""
 
-    get_or_add_ind: Callable[[], CT_Ind]
-    get_or_add_pStyle: Callable[[], CT_String]
-    get_or_add_sectPr: Callable[[], CT_SectPr]
-    _insert_sectPr: Callable[[CT_SectPr], None]
-    _remove_pStyle: Callable[[], None]
-    _remove_sectPr: Callable[[], None]
+    if TYPE_CHECKING:
+        def get_or_add_ind(self) -> CT_Ind: ...
+        def get_or_add_jc(self) -> CT_Jc: ...
+        def get_or_add_keepLines(self) -> CT_OnOff: ...
+        def get_or_add_keepNext(self) -> CT_OnOff: ...
+        def get_or_add_pageBreakBefore(self) -> CT_OnOff: ...
+        def get_or_add_pStyle(self) -> CT_String: ...
+        def get_or_add_sectPr(self) -> CT_SectPr: ...
+        def get_or_add_spacing(self) -> CT_Spacing: ...
+        def get_or_add_tabs(self) -> CT_TabStops: ...
+        def get_or_add_widowControl(self) -> CT_OnOff: ...
+        def _insert_sectPr(self, child: CT_SectPr) -> CT_SectPr: ...
+        def _remove_jc(self) -> None: ...
+        def _remove_keepLines(self) -> None: ...
+        def _remove_keepNext(self) -> None: ...
+        def _remove_pageBreakBefore(self) -> None: ...
+        def _remove_pStyle(self) -> None: ...
+        def _remove_sectPr(self) -> None: ...
+        def _remove_tabs(self) -> None: ...
+        def _remove_widowControl(self) -> None: ...
 
     _tag_seq = (
         "w:pStyle",
@@ -99,24 +114,24 @@ class CT_PPr(BaseOxmlElement):
         "w:sectPr",
         "w:pPrChange",
     )
-    pStyle: CT_String | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    pStyle: CT_String | None = ZeroOrOne(
         "w:pStyle", successors=_tag_seq[1:]
     )
-    keepNext = ZeroOrOne("w:keepNext", successors=_tag_seq[2:])
-    keepLines = ZeroOrOne("w:keepLines", successors=_tag_seq[3:])
-    pageBreakBefore = ZeroOrOne("w:pageBreakBefore", successors=_tag_seq[4:])
-    widowControl = ZeroOrOne("w:widowControl", successors=_tag_seq[6:])
-    numPr = ZeroOrOne("w:numPr", successors=_tag_seq[7:])
-    tabs = ZeroOrOne("w:tabs", successors=_tag_seq[11:])
-    spacing = ZeroOrOne("w:spacing", successors=_tag_seq[22:])
-    ind: CT_Ind | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    keepNext: CT_OnOff | None = ZeroOrOne("w:keepNext", successors=_tag_seq[2:])
+    keepLines: CT_OnOff | None = ZeroOrOne("w:keepLines", successors=_tag_seq[3:])
+    pageBreakBefore: CT_OnOff | None = ZeroOrOne("w:pageBreakBefore", successors=_tag_seq[4:])
+    widowControl: CT_OnOff | None = ZeroOrOne("w:widowControl", successors=_tag_seq[6:])
+    numPr: CT_NumPr | None = ZeroOrOne("w:numPr", successors=_tag_seq[7:])
+    tabs: CT_TabStops | None = ZeroOrOne("w:tabs", successors=_tag_seq[11:])
+    spacing: CT_Spacing | None = ZeroOrOne("w:spacing", successors=_tag_seq[22:])
+    ind: CT_Ind | None = ZeroOrOne(
         "w:ind", successors=_tag_seq[23:]
     )
-    jc = ZeroOrOne("w:jc", successors=_tag_seq[27:])
-    outlineLvl: CT_DecimalNumber = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    jc: CT_Jc | None = ZeroOrOne("w:jc", successors=_tag_seq[27:])
+    outlineLvl: CT_DecimalNumber | None = ZeroOrOne(
         "w:outlineLvl", successors=_tag_seq[31:]
     )
-    sectPr = ZeroOrOne("w:sectPr", successors=_tag_seq[35:])
+    sectPr: CT_SectPr | None = ZeroOrOne("w:sectPr", successors=_tag_seq[35:])
     del _tag_seq
 
     @property
@@ -139,6 +154,8 @@ class CT_PPr(BaseOxmlElement):
 
     @first_line_indent.setter
     def first_line_indent(self, value: Length | None):
+        if value is not None:
+            ST_SignedTwipsMeasure.validate_int(value)
         if self.ind is None and value is None:
             return
         ind = self.get_or_add_ind()
@@ -146,7 +163,7 @@ class CT_PPr(BaseOxmlElement):
         if value is None:
             return
         elif value < 0:
-            ind.hanging = -value
+            ind.hanging = Length(-value)
         else:
             ind.firstLine = value
 
@@ -356,13 +373,13 @@ class CT_TabStop(BaseOxmlElement):
     only needs a __str__ method.
     """
 
-    val: WD_TAB_ALIGNMENT = RequiredAttribute(  # pyright: ignore[reportAssignmentType]
+    val: WD_TAB_ALIGNMENT = RequiredAttribute(
         "w:val", WD_TAB_ALIGNMENT
     )
-    leader: WD_TAB_LEADER | None = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    leader: WD_TAB_LEADER | None = OptionalAttribute(
         "w:leader", WD_TAB_LEADER, default=WD_TAB_LEADER.SPACES
     )
-    pos: Length = RequiredAttribute(  # pyright: ignore[reportAssignmentType]
+    pos: Length = RequiredAttribute(
         "w:pos", ST_SignedTwipsMeasure
     )
 
@@ -380,7 +397,14 @@ class CT_TabStops(BaseOxmlElement):
 
     tab = OneOrMore("w:tab", successors=())
 
-    def insert_tab_in_order(self, pos, align, leader):
+    if TYPE_CHECKING:
+        @property
+        def tab_lst(self) -> list[CT_TabStop]: ...
+        def _new_tab(self) -> CT_TabStop: ...
+
+    def insert_tab_in_order(
+        self, pos: Length, align: WD_TAB_ALIGNMENT, leader: WD_TAB_LEADER | None
+    ) -> CT_TabStop:
         """Insert a newly created `w:tab` child element in `pos` order."""
         new_tab = self._new_tab()
         new_tab.pos, new_tab.val, new_tab.leader = pos, align, leader

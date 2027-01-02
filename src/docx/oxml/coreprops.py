@@ -11,7 +11,7 @@ from docx.oxml.parser import parse_xml
 from docx.oxml.xmlchemy import BaseOxmlElement, ZeroOrOne
 
 if TYPE_CHECKING:
-    from lxml.etree import _Element as etree_Element  # pyright: ignore[reportPrivateUsage]
+    from lxml.etree import _Element as etree_Element
 
 
 class CT_CoreProperties(BaseOxmlElement):
@@ -35,7 +35,7 @@ class CT_CoreProperties(BaseOxmlElement):
     lastModifiedBy = ZeroOrOne("cp:lastModifiedBy", successors=())
     lastPrinted = ZeroOrOne("cp:lastPrinted", successors=())
     modified = ZeroOrOne("dcterms:modified", successors=())
-    revision: etree_Element | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
+    revision: etree_Element | None = ZeroOrOne(
         "cp:revision", successors=()
     )
     subject = ZeroOrOne("dc:subject", successors=())
@@ -160,7 +160,7 @@ class CT_CoreProperties(BaseOxmlElement):
     @revision_number.setter
     def revision_number(self, value: int):
         """Set revision property to string value of integer `value`."""
-        if not isinstance(value, int) or value < 1:  # pyright: ignore[reportUnnecessaryIsInstance]
+        if not isinstance(value, int) or value < 1:
             tmpl = "revision property requires positive int, got '%s'"
             raise ValueError(tmpl % value)
         revision = self.get_or_add_revision()
@@ -261,7 +261,7 @@ class CT_CoreProperties(BaseOxmlElement):
 
     def _set_element_datetime(self, prop_name: str, value: dt.datetime) -> None:
         """Set date/time value of child element having `prop_name` to `value`."""
-        if not isinstance(value, dt.datetime):  # pyright: ignore[reportUnnecessaryIsInstance]
+        if not isinstance(value, dt.datetime):
             tmpl = "property requires <type 'datetime.datetime'> object, got %s"
             raise ValueError(tmpl % type(value))
         element = self._get_or_add(prop_name)

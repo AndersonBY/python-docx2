@@ -1,6 +1,6 @@
 """Unit test suite for the docx.text.paragraph module."""
 
-from typing import List, cast
+from typing import List
 
 import pytest
 
@@ -8,6 +8,7 @@ from docx import Document
 from docx import types as t
 from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml.document import CT_Body
 from docx.oxml.text.paragraph import CT_P
 from docx.oxml.text.run import CT_R
 from docx.parts.document import DocumentPart
@@ -15,7 +16,7 @@ from docx.text.paragraph import Paragraph
 from docx.text.parfmt import ParagraphFormat
 from docx.text.run import Run
 
-from ..unitutil.cxml import element, xml
+from ..unitutil.cxml import element_as, xml
 from ..unitutil.mock import call, class_mock, instance_mock, method_mock, property_mock
 
 
@@ -34,7 +35,7 @@ class DescribeParagraph:
     def it_knows_whether_it_contains_a_page_break(
         self, p_cxml: str, expected_value: bool, fake_parent: t.ProvidesStoryPart
     ):
-        p = cast(CT_P, element(p_cxml))
+        p = element_as(CT_P, p_cxml)
         paragraph = Paragraph(p, fake_parent)
 
         assert paragraph.contains_page_break == expected_value
@@ -53,7 +54,7 @@ class DescribeParagraph:
     def it_provides_access_to_the_hyperlinks_it_contains(
         self, p_cxml: str, count: int, fake_parent: t.ProvidesStoryPart
     ):
-        p = cast(CT_P, element(p_cxml))
+        p = element_as(CT_P, p_cxml)
         paragraph = Paragraph(p, fake_parent)
 
         hyperlinks = paragraph.hyperlinks
@@ -75,7 +76,7 @@ class DescribeParagraph:
     def it_can_iterate_its_inner_content_items(
         self, p_cxml: str, expected: List[str], fake_parent: t.ProvidesStoryPart
     ):
-        p = cast(CT_P, element(p_cxml))
+        p = element_as(CT_P, p_cxml)
         paragraph = Paragraph(p, fake_parent)
 
         inner_content = paragraph.iter_inner_content()
@@ -118,7 +119,7 @@ class DescribeParagraph:
     def it_provides_access_to_the_rendered_page_breaks_it_contains(
         self, p_cxml: str, count: int, fake_parent: t.ProvidesStoryPart
     ):
-        p = cast(CT_P, element(p_cxml))
+        p = element_as(CT_P, p_cxml)
         paragraph = Paragraph(p, fake_parent)
 
         rendered_page_breaks = paragraph.rendered_page_breaks
@@ -145,15 +146,17 @@ class DescribeParagraph:
             ),
         ],
     )
-    def it_knows_the_text_it_contains(self, p_cxml: str, expected_value: str):
+    def it_knows_the_text_it_contains(
+        self, p_cxml: str, expected_value: str, fake_parent: t.ProvidesStoryPart
+    ):
         """Including the text of embedded hyperlinks."""
-        paragraph = Paragraph(element(p_cxml), None)
+        paragraph = Paragraph(element_as(CT_P, p_cxml), fake_parent)
         assert paragraph.text == expected_value
 
-    def it_includes_text_inside_legacy_smart_tags(self):
+    def it_includes_text_inside_legacy_smart_tags(self, fake_parent: t.ProvidesStoryPart):
         paragraph = Paragraph(
-            element('w:p/(w:r/w:t"before",w:smartTag/w:r/w:t"inside",w:r/w:t"after")'),
-            None,
+            element_as(CT_P, 'w:p/(w:r/w:t"before",w:smartTag/w:r/w:t"inside",w:r/w:t"after")'),
+            fake_parent,
         )
 
         assert paragraph.text == "beforeinsideafter"
@@ -185,14 +188,15 @@ class DescribeParagraph:
         assert hyperlink.text == "New"
         assert hyperlink.address == "https://example.org"
 
-    def it_preserves_comment_anchors_when_replacing_text(self):
+    def it_preserves_comment_anchors_when_replacing_text(self, fake_parent: t.ProvidesStoryPart):
         paragraph = Paragraph(
-            element(
+            element_as(
+                CT_P,
                 'w:p/(w:commentRangeStart{w:id=2},w:r/w:t"old",'
                 "w:commentRangeEnd{w:id=2},"
                 "w:r/w:commentReference{w:id=2})"
             ),
-            None,
+            fake_parent,
         )
 
         paragraph.text = "new"
@@ -232,14 +236,16 @@ class DescribeParagraph:
         if style:
             style_prop_.assert_called_once_with(style)
 
-    def it_can_insert_a_paragraph_before_itself(self, insert_before_fixture):
+    def it_can_insert_a_paragraph_before_itself(
+        self, insert_before_fixture, _insert_paragraph_before_, fake_parent
+    ):
         text, style, paragraph_, add_run_calls = insert_before_fixture
-        paragraph = Paragraph(None, None)
+        paragraph = Paragraph(element_as(CT_P, "w:p"), fake_parent)
 
         new_paragraph = paragraph.insert_paragraph_before(text, style)
 
-        paragraph._insert_paragraph_before.assert_called_once_with(paragraph)
-        assert new_paragraph.add_run.call_args_list == add_run_calls
+        _insert_paragraph_before_.assert_called_once_with(paragraph)
+        assert paragraph_.add_run.call_args_list == add_run_calls
         assert new_paragraph.style == style
         assert new_paragraph is paragraph_
 
@@ -265,9 +271,9 @@ class DescribeParagraph:
             ("w:p", "foobar", "Strong", 'w:p/w:r/w:t"foobar"'),
         ]
     )
-    def add_run_fixture(self, request, run_style_prop_):
+    def add_run_fixture(self, request, run_style_prop_, fake_parent):
         before_cxml, text, style, after_cxml = request.param
-        paragraph = Paragraph(element(before_cxml), None)
+        paragraph = Paragraph(element_as(CT_P, before_cxml), fake_parent)
         expected_xml = xml(after_cxml)
         return paragraph, text, style, run_style_prop_, expected_xml
 
@@ -277,9 +283,9 @@ class DescribeParagraph:
             ("w:p", None),
         ]
     )
-    def alignment_get_fixture(self, request):
+    def alignment_get_fixture(self, request, fake_parent):
         cxml, expected_alignment_value = request.param
-        paragraph = Paragraph(element(cxml), None)
+        paragraph = Paragraph(element_as(CT_P, cxml), fake_parent)
         return paragraph, expected_alignment_value
 
     @pytest.fixture(
@@ -294,9 +300,9 @@ class DescribeParagraph:
             ("w:p", None, "w:p/w:pPr"),
         ]
     )
-    def alignment_set_fixture(self, request):
+    def alignment_set_fixture(self, request, fake_parent):
         initial_cxml, new_alignment_value, expected_cxml = request.param
-        paragraph = Paragraph(element(initial_cxml), None)
+        paragraph = Paragraph(element_as(CT_P, initial_cxml), fake_parent)
         expected_xml = xml(expected_cxml)
         return paragraph, new_alignment_value, expected_xml
 
@@ -308,9 +314,9 @@ class DescribeParagraph:
             ('w:p/(w:pPr, w:r/w:t"foobar")', "w:p/w:pPr"),
         ]
     )
-    def clear_fixture(self, request):
+    def clear_fixture(self, request, fake_parent):
         initial_cxml, expected_cxml = request.param
-        paragraph = Paragraph(element(initial_cxml), None)
+        paragraph = Paragraph(element_as(CT_P, initial_cxml), fake_parent)
         expected_xml = xml(expected_cxml)
         return paragraph, expected_xml
 
@@ -330,29 +336,29 @@ class DescribeParagraph:
         return text, style, paragraph_, add_run_calls
 
     @pytest.fixture(params=[("w:body/w:p{id=42}", "w:body/(w:p,w:p{id=42})")])
-    def _insert_before_fixture(self, request):
+    def _insert_before_fixture(self, request, fake_parent):
         body_cxml, expected_cxml = request.param
-        body = element(body_cxml)
-        paragraph = Paragraph(body[0], None)
+        body = element_as(CT_Body, body_cxml)
+        paragraph = Paragraph(body.p_lst[0], fake_parent)
         expected_xml = xml(expected_cxml)
         return paragraph, body, expected_xml
 
     @pytest.fixture
-    def parfmt_fixture(self, ParagraphFormat_, paragraph_format_):
-        paragraph = Paragraph(element("w:p"), None)
+    def parfmt_fixture(self, ParagraphFormat_, paragraph_format_, fake_parent):
+        paragraph = Paragraph(element_as(CT_P, "w:p"), fake_parent)
         return paragraph, ParagraphFormat_, paragraph_format_
 
     @pytest.fixture
-    def runs_fixture(self, p_, Run_, r_, r_2_, runs_):
-        paragraph = Paragraph(p_, None)
+    def runs_fixture(self, p_, Run_, r_, r_2_, runs_, fake_parent):
+        paragraph = Paragraph(p_, fake_parent)
         run_, run_2_ = runs_
         return paragraph, Run_, r_, r_2_, run_, run_2_
 
     @pytest.fixture
-    def style_get_fixture(self, part_prop_):
+    def style_get_fixture(self, part_prop_, fake_parent):
         style_id = "Foobar"
         p_cxml = "w:p/w:pPr/w:pStyle{w:val=%s}" % style_id
-        paragraph = Paragraph(element(p_cxml), None)
+        paragraph = Paragraph(element_as(CT_P, p_cxml), fake_parent)
         style_ = part_prop_.return_value.get_style.return_value
         return paragraph, style_id, style_
 
@@ -375,16 +381,16 @@ class DescribeParagraph:
             ("w:p", None, None, "w:p/w:pPr"),
         ]
     )
-    def style_set_fixture(self, request, part_prop_):
+    def style_set_fixture(self, request, part_prop_, fake_parent):
         p_cxml, value, style_id, expected_cxml = request.param
-        paragraph = Paragraph(element(p_cxml), None)
+        paragraph = Paragraph(element_as(CT_P, p_cxml), fake_parent)
         part_prop_.return_value.get_style_id.return_value = style_id
         expected_xml = xml(expected_cxml)
         return paragraph, value, expected_xml
 
     @pytest.fixture
-    def text_set_fixture(self):
-        paragraph = Paragraph(element("w:p"), None)
+    def text_set_fixture(self, fake_parent):
+        paragraph = Paragraph(element_as(CT_P, "w:p"), fake_parent)
         paragraph.add_run("must not appear in result")
         new_text_value = "foo\tbar\rbaz\n"
         expected_text_value = "foo\tbar\nbaz\n"

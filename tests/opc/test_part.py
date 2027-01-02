@@ -1,5 +1,3 @@
-# pyright: reportPrivateUsage=false
-
 """Unit test suite for docx.opc.part module"""
 
 from __future__ import annotations
@@ -93,7 +91,7 @@ class DescribePartRelationshipManagementInterface:
 
     def it_can_load_a_relationship(self, rels_prop_: Mock, rels_: Mock, other_part_: Mock):
         rels_prop_.return_value = rels_
-        part = Part("partname", "content_type")
+        part = Part(PackURI("/partname"), "content_type")
 
         part.load_rel("http://rel/type", other_part_, "rId42")
 
@@ -107,7 +105,7 @@ class DescribePartRelationshipManagementInterface:
         rels_prop_.return_value = rels_
         rels_.get_or_add.return_value = rel_
         rel_.rId = "rId18"
-        part = Part("partname", "content_type")
+        part = Part(PackURI("/partname"), "content_type")
 
         rId = part.relate_to(other_part_, "http://rel/type")
 
@@ -117,7 +115,7 @@ class DescribePartRelationshipManagementInterface:
     def it_can_establish_an_external_relationship(self, rels_prop_: Mock, rels_: Mock):
         rels_prop_.return_value = rels_
         rels_.get_or_add_ext_rel.return_value = "rId27"
-        part = Part("partname", "content_type")
+        part = Part(PackURI("/partname"), "content_type")
 
         rId = part.relate_to("https://hyper/link", "http://rel/type", is_external=True)
 
@@ -137,7 +135,7 @@ class DescribePartRelationshipManagementInterface:
     ):
         rels_prop_.return_value = rels_
         rels_.part_with_reltype.return_value = other_part_
-        part = Part("partname", "content_type")
+        part = Part(PackURI("/partname"), "content_type")
 
         related_part = part.part_related_by("http://rel/type")
 
@@ -147,7 +145,7 @@ class DescribePartRelationshipManagementInterface:
     def it_can_find_a_related_part_by_rId(self, rels_prop_: Mock, rels_: Mock, other_part_: Mock):
         rels_prop_.return_value = rels_
         rels_.related_parts = {"rId24": other_part_}
-        part = Part("partname", "content_type")
+        part = Part(PackURI("/partname"), "content_type")
 
         assert part.related_parts["rId24"] is other_part_
 
@@ -156,7 +154,7 @@ class DescribePartRelationshipManagementInterface:
     ):
         rels_prop_.return_value = {"rId7": rel_}
         rel_.target_ref = "https://hyper/link"
-        part = Part("partname", "content_type")
+        part = Part(PackURI("/partname"), "content_type")
 
         url = part.target_ref("rId7")
 
@@ -376,19 +374,19 @@ class DescribeXmlPart:
     # fixtures -------------------------------------------------------
 
     @pytest.fixture
-    def blob_fixture(self, request, element_, serialize_part_xml_):
-        xml_part = XmlPart(None, None, element_, None)
+    def blob_fixture(self, element_, serialize_part_xml_):
+        xml_part = XmlPart(PackURI("/part.xml"), "application/xml", element_, OpcPackage())
         return xml_part, element_, serialize_part_xml_
 
     @pytest.fixture
     def part_fixture(self):
-        return XmlPart(None, None, None, None)
+        return XmlPart(PackURI("/part.xml"), "application/xml", element("w:p"), OpcPackage())
 
     # fixture components ---------------------------------------------
 
     @pytest.fixture
     def blob_(self, request):
-        return instance_mock(request, str)
+        return instance_mock(request, bytes)
 
     @pytest.fixture
     def content_type_(self, request):

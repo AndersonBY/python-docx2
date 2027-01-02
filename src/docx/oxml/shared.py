@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, cast
 from lxml.etree import QName
 
 if TYPE_CHECKING:
-    from lxml.etree import _Attrib  # pyright: ignore[reportPrivateUsage]
+    from lxml.etree import _Attrib
 
 from docx.oxml.ns import qn
 from docx.oxml.parser import OxmlElement
@@ -22,7 +22,7 @@ class CT_DecimalNumber(BaseOxmlElement):
     containing a text representation of a decimal number (e.g. 42) in its ``val``
     attribute."""
 
-    val: int = RequiredAttribute("w:val", ST_DecimalNumber)  # pyright: ignore[reportAssignmentType]
+    val: int = RequiredAttribute("w:val", ST_DecimalNumber)
 
     @classmethod
     def new(cls, nsptagname: str, val: int):
@@ -38,7 +38,7 @@ class CT_OnOff(BaseOxmlElement):
     "off". Defaults to `True`, so `<w:b>` for example means "bold is turned on".
     """
 
-    val: bool = OptionalAttribute(  # pyright: ignore[reportAssignmentType]
+    val: bool = OptionalAttribute(
         "w:val", ST_OnOff, default=True
     )
 
@@ -49,7 +49,7 @@ class CT_String(BaseOxmlElement):
     In those cases, it containing a style name in its `val` attribute.
     """
 
-    val: str = RequiredAttribute("w:val", ST_String)  # pyright: ignore[reportAssignmentType]
+    val: str = RequiredAttribute("w:val", ST_String)
 
     def set(
         self, key: str | bytes | bytearray | QName, value: str | bytes | bytearray | QName

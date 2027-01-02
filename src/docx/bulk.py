@@ -10,6 +10,8 @@ from docx.oxml.ns import nsdecls, qn
 from docx.oxml.parser import OxmlElement, parse_xml
 
 if TYPE_CHECKING:
+    from lxml.etree import _Element
+
     from docx.document import Document
     from docx.oxml.document import CT_Body
     from docx.oxml.text.paragraph import CT_P
@@ -30,7 +32,7 @@ class BulkDocumentBuilder:
 
     def __init__(self, document: Document):
         self._document = document
-        self._body: CT_Body = document._element.body
+        self._body: CT_Body = document._element.required_body
         self._style_ids: dict[str, str] = {}
 
     @classmethod
@@ -79,7 +81,7 @@ class BulkDocumentBuilder:
         sectPr = self._body.sectPr
         if sectPr is not None:
             self._body.remove(sectPr)
-        self._body.extend(batch)
+        self._body.extend(iter(batch))
         if sectPr is not None:
             self._body.append(sectPr)
         return len(paragraphs)
@@ -94,7 +96,7 @@ class BulkDocumentBuilder:
         return style_id
 
 
-def _append_text(run, text: str) -> None:
+def _append_text(run: _Element, text: str) -> None:
     start = 0
     for index, char in enumerate(text):
         if char not in "\t\r\n":
@@ -107,7 +109,7 @@ def _append_text(run, text: str) -> None:
         run.append(_new_text_element(text[start:]))
 
 
-def _new_text_element(text: str):
+def _new_text_element(text: str) -> _Element:
     text_element = OxmlElement("w:t")
     if len(text.strip()) < len(text):
         text_element.set(_XML_SPACE, "preserve")
