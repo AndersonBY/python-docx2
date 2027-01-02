@@ -1,0 +1,312 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:3
+msgid "Tab Stops"
+msgstr "制表位"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:5
+msgid "WordprocessingML allows for custom specification of tab stops at the paragraph level.  Tab stop spacing is a subset of paragraph formatting in this system, so will be implemented within the docx.text.parfmt.ParagraphFormatting object.  Tab stops will be handled as a List-like TabStops object made up of TabStop objects."
+msgstr "WordprocessingML 支持在段落级别自定义制表位。在本系统的设计中，制表位设置属于段落格式的子集，因此将在 docx.text.parfmt.ParagraphFormatting 对象下实现；制表位集合表示为一个由 TabStop 对象组成的类列表对象 TabStops。"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:11
+msgid "A TabStop object has three properties, alignment, leader, and position. Alignment is a WD_TAB_ALIGNMENT member and position is a Length() object."
+msgstr "TabStop 对象具有三个属性：alignment（对齐方式）、leader（前导符）和 position（位置）。其中 alignment 为 WD_TAB_ALIGNMENT 枚举成员，position 为 Length() 长度对象。"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:14
+msgid "Tab stops are always sorted in position order.  Alignment defaults to WD_TAB_ALIGNMENT.LEFT, and leader defaults to WD_TAB_LEADER.SPACES."
+msgstr "制表位始终按位置升序排列。alignment 默认为 WD_TAB_ALIGNMENT.LEFT，leader 默认为 WD_TAB_LEADER.SPACES。"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:17
+msgid "Tab stops specify how tab characters in a paragraph are rendered. Insertion of tab characters is accomplished using the Run object."
+msgstr "制表位用于指定段落中的制表符如何渲染，而插入制表符本身则通过 Run 对象完成。"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:22
+msgid "Protocol"
+msgstr "调用协议"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:26
+msgid "Getting and setting tab stops::"
+msgstr "获取与设置制表位： ::"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:67
+msgid "Word Behavior"
+msgstr "Word 行为"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:69
+msgid "When the w:tabs element is empty or not present, Word uses default tab stops (typically every half inch)."
+msgstr "当 w:tabs 元素为空或不存在时，Word 使用默认制表位（通常每隔半英寸一个）。"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:72
+msgid "Word resumes using default tab stops following the last specified tab stop."
+msgstr "在最后一个显式指定的制表位之后，Word 会恢复使用默认制表位。"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:74
+msgid "TabStops must be in position order within the XML.  If they are not, the out- of-order tab stop will appear in the ruler and in the properties dialog, but will not actually be used by Word."
+msgstr "XML 中的制表位必须按位置顺序排列；否则乱序的制表位虽然仍会显示在标尺和属性对话框中，但 Word 实际排版时不会使用它。"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:80
+msgid "XML Semantics"
+msgstr "XML 语义"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:82
+msgid "Both \"num\" and \"list\" alignment are a legacy from early versions of Word before hanging indents were available. Both are deprecated."
+msgstr "“num”和“list”两种对齐方式都是早期 Word 版本（在引入悬挂缩进之前）遗留下来的产物，现均已弃用。"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:85
+msgid "\"start\" alignment is equivalent to \"left\", and \"end\" alignment are equivalent to \"right\". (Confirmed with manually edited XML.)"
+msgstr "“start”对齐等价于“left”，“end”对齐等价于“right”（已通过手动编辑 XML 验证确认）。"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:88
+msgid "A \"clear\" tab stop is not shown in Word's tab bar and default tab behavior is followed in the document.  That is, Word ignores that tab stop specification completely, acting as if it were not there at all.  This allows a tab stop inherited from a style, for example, to be ignored."
+msgstr "“clear”制表位不会显示在 Word 的制表位标尺栏中，文档在该位置会恢复默认制表位行为——也就是说 Word 会彻底忽略该制表位设置，如同它根本不存在一样。这使得段落能够清除从样式继承而来的制表位。"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:93
+msgid "The w:pos attribute uses twips rather than EMU."
+msgstr "w:pos 属性使用的单位是缇（twip），而非 EMU。"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:95
+msgid "The w:tabs element must be removed when empty. If present, it must contain at least one w:tab element."
+msgstr "w:tabs 元素在为空时必须移除；一旦存在，内部必须至少包含一个 w:tab 元素。"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:100
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:115
+msgid "Enumerations"
+msgstr "枚举"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:117
+msgid "`WdTabAlignment Enumeration on MSDN`_"
+msgstr "`WdTabAlignment Enumeration on MSDN`_"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:123
+#: ../../dev/analysis/features/text/tab-stops.rst:136
+#: ../../dev/analysis/features/text/tab-stops.rst:151
+msgid "Name"
+msgstr "名称"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:123
+#: ../../dev/analysis/features/text/tab-stops.rst:136
+#: ../../dev/analysis/features/text/tab-stops.rst:151
+msgid "XML"
+msgstr "XML 值"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:123
+#: ../../dev/analysis/features/text/tab-stops.rst:136
+#: ../../dev/analysis/features/text/tab-stops.rst:151
+msgid "Value"
+msgstr "数值"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:125
+msgid "wdAlignTabBar"
+msgstr "wdAlignTabBar"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:125
+msgid "bar"
+msgstr "bar"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:125
+#: ../../dev/analysis/features/text/tab-stops.rst:155
+msgid "4"
+msgstr "4"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:126
+msgid "wdAlignTabCenter"
+msgstr "wdAlignTabCenter"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:126
+msgid "center"
+msgstr "center"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:126
+#: ../../dev/analysis/features/text/tab-stops.rst:154
+msgid "1"
+msgstr "1"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:127
+msgid "wdAlignTabDecimal"
+msgstr "wdAlignTabDecimal"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:127
+msgid "decimal"
+msgstr "decimal"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:127
+#: ../../dev/analysis/features/text/tab-stops.rst:156
+msgid "3"
+msgstr "3"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:128
+msgid "wdAlignTabLeft"
+msgstr "wdAlignTabLeft"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:128
+msgid "left"
+msgstr "left"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:128
+#: ../../dev/analysis/features/text/tab-stops.rst:158
+msgid "0"
+msgstr "0"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:129
+msgid "wdAlignTabList"
+msgstr "wdAlignTabList"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:129
+msgid "list"
+msgstr "list"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:129
+msgid "6"
+msgstr "6"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:130
+msgid "wdAlignTabRight"
+msgstr "wdAlignTabRight"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:130
+msgid "right"
+msgstr "right"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:130
+#: ../../dev/analysis/features/text/tab-stops.rst:153
+msgid "2"
+msgstr "2"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:133
+msgid "Additional Enumeration values not appearing in WdTabAlignment"
+msgstr "未包含在 WdTabAlignment 中的附加枚举值"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:138
+msgid "wdAlignTabClear"
+msgstr "wdAlignTabClear"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:138
+msgid "clear"
+msgstr "clear"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:138
+msgid "101"
+msgstr "101"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:139
+msgid "wdAlignTabEnd"
+msgstr "wdAlignTabEnd"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:139
+msgid "end"
+msgstr "end"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:139
+msgid "102"
+msgstr "102"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:140
+msgid "wdAlignTabNum"
+msgstr "wdAlignTabNum"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:140
+msgid "num"
+msgstr "num"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:140
+msgid "103"
+msgstr "103"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:141
+msgid "wdAlignTabStart"
+msgstr "wdAlignTabStart"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:141
+msgid "start"
+msgstr "start"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:141
+msgid "104"
+msgstr "104"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:145
+msgid "`WdTabLeader Enumeration on MSDN`_"
+msgstr "`WdTabLeader Enumeration on MSDN`_"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:153
+msgid "wdTabLeaderDashes"
+msgstr "wdTabLeaderDashes"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:153
+msgid "hyphen"
+msgstr "hyphen"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:154
+msgid "wdTabLeaderDots"
+msgstr "wdTabLeaderDots"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:154
+msgid "dot"
+msgstr "dot"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:155
+msgid "wdTabLeaderHeavy"
+msgstr "wdTabLeaderHeavy"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:155
+msgid "heavy"
+msgstr "heavy"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:156
+msgid "wdTabLeaderLines"
+msgstr "wdTabLeaderLines"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:156
+msgid "underscore"
+msgstr "underscore"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:157
+msgid "wdTabLeaderMiddleDot"
+msgstr "wdTabLeaderMiddleDot"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:157
+msgid "middleDot"
+msgstr "middleDot"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:157
+msgid "5"
+msgstr "5"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:158
+msgid "wdTabLeaderSpaces"
+msgstr "wdTabLeaderSpaces"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:158
+msgid "none"
+msgstr "none"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:163
+msgid "MS API Protocol"
+msgstr "MS API 协议"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:165
+msgid "The MS API defines a `TabStops object`_ which is a collection of `TabStop objects`_."
+msgstr "MS API 定义了 `TabStops object`_ ，它是 `TabStop objects`_ 的集合。"
+
+#: ../../dev/analysis/features/text/tab-stops.rst:176
+msgid "Schema excerpt"
+msgstr "Schema 摘录"

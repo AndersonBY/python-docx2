@@ -3,36 +3,30 @@
 Installing
 ==========
 
-.. note:: python-docx versions 0.3.0 and later are not API-compatible with
-   prior versions.
+|docx| is published on PyPI as ``python-docx2`` and preserves the ``docx``
+import namespace used by ``python-docx``.
 
-|docx| is hosted on PyPI, so installation is relatively simple, and just
-depends on what installation utilities you have installed.
+.. warning::
+   Do not install ``python-docx`` and ``python-docx2`` in the same virtual
+   environment because both packages provide the top-level ``docx`` module.
 
-|docx| may be installed with ``pip`` if you have it available::
+Install with ``pip``::
 
     pip install python-docx2
 
-|docx| can also be installed using ``easy_install``, although this is
-discouraged::
+Or add it to a ``uv`` project::
 
-    easy_install python-docx2
+    uv add python-docx2
 
-If neither ``pip`` nor ``easy_install`` is available, it can be installed
-manually by downloading the distribution from PyPI, unpacking the tarball,
-and running ``setup.py``::
+Verify the installation in Python::
 
-    tar xvzf python-docx2-{version}.tar.gz
-    cd python-docx2-{version}
-    python setup.py install
-
-|docx| depends on the ``lxml`` package. Both ``pip`` and ``easy_install``
-will take care of satisfying those dependencies for you, but if you use this
-last method you will need to install those yourself.
+    >>> import docx
+    >>> docx.__version__
 
 
 Dependencies
 ------------
 
-* Python 3.12 or newer
-* lxml >= 6.2.1
+* Python 3.12 or newer (tested on Python 3.12, 3.13, and 3.14)
+* ``lxml >= 6.2.1``
+* ``typing_extensions >= 4.9.0``

@@ -1,0 +1,62 @@
+# Simplified Chinese translation for python-docx2 documentation (index).
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: 2027-01-03 00:32+0800\n"
+"Last-Translator: python-docx2 contributors\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../index.rst:70
+#: ../../index.rst:72
+msgid "User Guide"
+msgstr "用户指南"
+
+#: ../../index.rst:93
+msgid "API Reference"
+msgstr "API 参考"
+
+#: ../../index.rst:111
+#: ../../index.rst:113
+msgid "Contributor Guide"
+msgstr "贡献者指南"
+
+#: ../../index.rst:3
+msgid "python-docx2"
+msgstr "python-docx2"
+
+#: ../../index.rst:5
+msgid "Release v\\ |version| (:ref:`Installation <install>`)"
+msgstr "版本 v\\ |version|\\ （\\ :ref:`安装说明 <install>`\\ ）"
+
+#: ../../index.rst:7
+msgid "*python-docx2* is a maintained Python 3.12+ library (preserving the ``docx`` import namespace) for reading, creating, and updating Microsoft Word (.docx) files."
+msgstr "*python-docx2* 是面向 Python 3.12+ 持续维护的 Python 库（保留 ``docx`` 导入命名空间），用于读取、创建和修改 Microsoft Word（.docx）文档。"
+
+#: ../../index.rst:13
+msgid "What it can do"
+msgstr "功能示例"
+
+#: ../../index.rst:17
+msgid "Here's an example of what |docx| can do:"
+msgstr "下面是 |docx| 的一个典型用法示例："
+
+#: ../../index.rst:20
+msgid "|img|"
+msgstr "|img|"
+
+#: ../../index.rst:15
+msgid "img"
+msgstr "img"
+
+#: ../../index.rst:91
+msgid "API Documentation"
+msgstr "API 文档"

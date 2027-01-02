@@ -1,0 +1,53 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/text/run-content.rst:3
+msgid "Run-level content"
+msgstr "文本片段级内容"
+
+#: ../../dev/analysis/features/text/run-content.rst:5
+msgid "A run is the object most closely associated with inline content; text, pictures, and other items that are flowed between the block-item boundaries within a paragraph."
+msgstr "文本片段是与内联内容关联最紧密的对象，承载文本、图片以及其他在段落块级边界之间流动排版的项。"
+
+#: ../../dev/analysis/features/text/run-content.rst:9
+msgid "main content child elements:"
+msgstr "主要内容子元素："
+
+#: ../../dev/analysis/features/text/run-content.rst:11
+msgid "<w:t>"
+msgstr "<w:t>"
+
+#: ../../dev/analysis/features/text/run-content.rst:12
+msgid "<w:br>"
+msgstr "<w:br>"
+
+#: ../../dev/analysis/features/text/run-content.rst:13
+msgid "<w:drawing>"
+msgstr "<w:drawing>"
+
+#: ../../dev/analysis/features/text/run-content.rst:14
+msgid "<w:tab>"
+msgstr "<w:tab>"
+
+#: ../../dev/analysis/features/text/run-content.rst:15
+msgid "<w:cr>"
+msgstr "<w:cr>"
+
+#: ../../dev/analysis/features/text/run-content.rst:19
+msgid "Schema excerpt"
+msgstr "Schema 摘录"

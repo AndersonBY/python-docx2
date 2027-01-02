@@ -1,0 +1,865 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../user/styles-understanding.rst:4
+msgid "Understanding Styles"
+msgstr "理解样式"
+
+#: ../../user/styles-understanding.rst:6
+msgid "**Grasshopper:**"
+msgstr "**初学者：**"
+
+#: ../../user/styles-understanding.rst:7
+msgid "*\"Master, why doesn't my paragraph appear with the style I specified?\"*"
+msgstr "*“师父，为什么我的段落没有显示出我指定的样式？”*"
+
+#: ../../user/styles-understanding.rst:9
+msgid "**Master:**"
+msgstr "**师父：**"
+
+#: ../../user/styles-understanding.rst:10
+msgid "*\"You have come to the right page Grasshopper; read on ...\"*"
+msgstr "*“你来对地方了，接着往下看吧……”*"
+
+#: ../../user/styles-understanding.rst:14
+msgid "What is a style in Word?"
+msgstr "Word 中的样式是什么？"
+
+#: ../../user/styles-understanding.rst:16
+msgid "Documents communicate better when like elements are formatted consistently. To achieve that consistency, professional document designers develop a *style sheet* which defines the document element types and specifies how each should be formatted. For example, perhaps body paragraphs are to be set in 9 pt Times Roman with a line height of 11 pt, justified flush left, ragged right. When these specifications are applied to each of the elements of the document, a consistent and polished look is achieved."
+msgstr "同类元素采用一致的格式时，文档的传达效果更好。为实现这种一致性，专业的文档设计者会制定一份 *样式表*\\ ，定义文档中的各类元素并规定每类元素的排版格式。例如，正文段落采用 9 磅 Times Roman 字体、11 磅行高、左对齐（右侧不齐）。将这些规范统一应用到文档各元素上，即可呈现协调而精致的版面外观。"
+
+#: ../../user/styles-understanding.rst:24
+msgid "A style in Word is such a set of specifications that may be applied, all at once, to a document element. Word has paragraph styles, character styles, table styles, and numbering definitions. These are applied to a paragraph, a span of text, a table, and a list, respectively."
+msgstr "Word 中的样式正是这样一组可以一次性应用到某个文档元素上的格式规范。Word 包含段落样式、字符样式、表格样式以及编号定义，分别应用于段落、一段文本范围、表格和列表。"
+
+#: ../../user/styles-understanding.rst:29
+msgid "Experienced programmers will recognize styles as a level of indirection. The great thing about those is it allows you to define something once, then apply that definition many times. This saves the work of defining the same thing over an over; but more importantly it allows you to change the definition and have that change reflected in all the places you have applied it."
+msgstr "有经验的程序员不难看出，样式本质上是一层间接抽象。它的优势在于只需定义一次，便可多处复用：既省去了重复设置相同格式的繁琐工作，更重要的是，一旦修改了样式定义，所有应用了该样式的地方都会自动同步更新。"
+
+#: ../../user/styles-understanding.rst:37
+msgid "Why doesn't the style I applied show up?"
+msgstr "为什么我应用的样式没有生效？"
+
+#: ../../user/styles-understanding.rst:39
+msgid "This is likely to show up quite a bit until I can add some fancier features to work around it, so here it is up top."
+msgstr "这是一个非常常见的问题，因此放在最前面优先说明。"
+
+#: ../../user/styles-understanding.rst:42
+msgid "When you're working in Word, there are all these styles you can apply to things, pretty good looking ones that look all the better because you don't have to make them yourself. Most folks never look further than the built-in styles."
+msgstr "在 Word 中编辑文档时，界面上提供了大量现成且美观的样式，无需自己动手设计即可直接选用。大多数用户日常只会用到这些内置样式。"
+
+#: ../../user/styles-understanding.rst:47
+msgid "Although those styles show up in the UI, they're not actually in the document you're creating, at least not until you use it for the first time. That's kind of a good thing. They take up room and there's a lot of them. The file would get a little bloated if it contained all the style definitions you could use but haven't."
+msgstr "尽管这些内置样式会显示在 Word 界面中，但它们起初并没有真正写入你正在创建的文档文件——至少在首次使用某项样式之前不会写入。这样做是有道理的：内置样式数量众多且占用空间，如果把所有可能用到但实际未使用的样式定义都塞进文档里，文件体积就会无谓膨胀。"
+
+#: ../../user/styles-understanding.rst:53
+msgid "If you apply a style using |docx| that's not defined in your file (in the styles.xml part if you're curious), Word just ignores it. It doesn't complain, it just doesn't change how things are formatted. I'm sure there's a good reason for this. But it can present as a bit of a puzzle if you don't understand how Word works that way."
+msgstr "如果你通过 |docx| 应用了当前文件（具体位于 ``styles.xml`` 部件）中尚未定义的样式，Word 打开文档时会直接忽略该样式：既不会报错，也不会改变文本的格式外观。如果不了解 Word 的这一机制，往往会对此感到困惑。"
+
+#: ../../user/styles-understanding.rst:59
+msgid "When you use a style, Word adds it to the file. Once there, it stays. I imagine there's a way to get rid of it, but you have to work at it. If you apply a style, delete the content you applied it to, and then save the document; the style definition stays in the saved file."
+msgstr "当你在 Word 中使用某项样式时，Word 会把它的定义写入文件；一旦写入，该定义便会保留下来。即使你先对某段内容应用了某个样式，随后删除那段内容再保存文档，该样式定义依然会保留在保存后的文件中。"
+
+#: ../../user/styles-understanding.rst:64
+msgid "All this adds up to the following: If you want to use a style in a document you create with |docx|, the document you start with must contain the style definition. Otherwise it just won't work. It won't raise an exception, it just won't work."
+msgstr "归结起来就是：如果你想在通过 |docx| 生成的文档中使用某个样式，那么作为起点的起始文档中必须已经包含该样式的定义；否则虽然不会抛出异常，但样式不会在最终文档中按预期呈现（或者在按名查找时找不到该样式）。"
+
+#: ../../user/styles-understanding.rst:69
+msgid "If you use the \"default\" template document, it contains the styles listed below, most of the ones you're likely to want if you're not designing your own. If you're using your own starting document, you need to use each of the styles you want at least once in it. You don't have to keep the content, but you need to apply the style to something at least once before saving the document. Creating a one-word paragraph, applying five styles to it in succession and then deleting the paragraph works fine. That's how I got the ones below into the default template :)."
+msgstr "如果你使用的是“默认”模板文档，它已经包含了下方列出的所有样式——在不自行设计样式的前提下，日常所需的大多数样式都已涵盖其中。如果你使用自己的起始模板文档，则需要在 Word 中把打算用到的每个样式至少应用一次后再保存。无需保留正文内容：哪怕只新建一个只有一个词的段落，依次对它应用五个样式后再把该段落删掉并保存，这些样式定义也会全部写入文件——默认模板中的样式正是用这种方法预置进去的。"
+
+#: ../../user/styles-understanding.rst:80
+msgid "Glossary"
+msgstr "术语表"
+
+#: ../../user/styles-understanding.rst:82
+msgid "style definition"
+msgstr "样式定义（style definition）"
+
+#: ../../user/styles-understanding.rst:83
+msgid "A ``<w:style>`` element in the styles part of a document that explicitly defines the attributes of a style."
+msgstr "文档样式部件中显式定义某项样式各属性的 ``<w:style>`` 元素。"
+
+#: ../../user/styles-understanding.rst:86
+msgid "defined style"
+msgstr "已定义样式（defined style）"
+
+#: ../../user/styles-understanding.rst:87
+msgid "A style that is explicitly defined in a document. Contrast with *latent style*."
+msgstr "在文档中存在显式定义的样式。与 *潜在样式* 相对。"
+
+#: ../../user/styles-understanding.rst:90
+msgid "built-in style"
+msgstr "内置样式（built-in style）"
+
+#: ../../user/styles-understanding.rst:91
+msgid "One of the set of 276 pre-set styles built into Word, such as \"Heading 1\". A built-in style can be either defined or latent. A built-in style that is not yet defined is known as a *latent style*. Both defined and latent built-in styles may appear as options in Word's style panel and style gallery."
+msgstr "Word 内置的 276 种预设样式之一（例如 ``Heading 1``\\ ）。内置样式既可以是已定义样式，也可以是潜在样式；尚未在当前文档中写入定义的内置样式称为 *潜在样式*\\ 。已定义的内置样式和潜在内置样式都可以作为候选项出现在 Word 的样式窗格和样式库中。"
+
+#: ../../user/styles-understanding.rst:97
+msgid "custom style"
+msgstr "自定义样式（custom style）"
+
+#: ../../user/styles-understanding.rst:98
+msgid "Also known as a *user defined style*, any style defined in a Word document that is not a built-in style. Note that a custom style cannot be a latent style."
+msgstr "又称 *用户定义样式*\\ ，指 Word 文档中定义的非内置样式。注意，自定义样式不可能是潜在样式。"
+
+#: ../../user/styles-understanding.rst:102
+msgid "latent style"
+msgstr "潜在样式（latent style）"
+
+#: ../../user/styles-understanding.rst:103
+msgid "A built-in style having no definition in a particular document is known as a *latent style* in that document. A latent style can appear as an option in the Word UI depending on the settings in the |LatentStyles| object for the document."
+msgstr "在特定文档中尚无样式定义的内置样式，在该文档中称为 *潜在样式*\\ 。根据文档 |LatentStyles| 对象中的配置，潜在样式可以作为候选项显示在 Word 界面中。"
+
+#: ../../user/styles-understanding.rst:108
+msgid "recommended style list"
+msgstr "推荐样式列表（recommended style list）"
+
+#: ../../user/styles-understanding.rst:109
+msgid "A list of styles that appears in the styles toolbox or panel when \"Recommended\" is selected from the \"List:\" dropdown box."
+msgstr "在样式工具箱或样式窗格的“列表:”下拉框中选择“推荐”时所显示的样式列表。"
+
+#: ../../user/styles-understanding.rst:112
+msgid "Style Gallery"
+msgstr "样式库（Style Gallery）"
+
+#: ../../user/styles-understanding.rst:113
+msgid "The selection of example styles that appear in the ribbon of the Word UI and which may be applied by clicking on one of them."
+msgstr "显示在 Word 界面功能区（Ribbon）中的一组示例样式卡片，点击其中一项即可直接应用该样式。"
+
+#: ../../user/styles-understanding.rst:118
+msgid "Identifying a style"
+msgstr "标识样式"
+
+#: ../../user/styles-understanding.rst:120
+msgid "A style has three identifying properties, `name`, `style_id`, and `type`."
+msgstr "样式具有三个标识属性：\\ ``name``\\ 、\\ ``style_id`` 和 ``type``\\ 。"
+
+#: ../../user/styles-understanding.rst:122
+msgid "Each style's :attr:`name` property is its stable, unique identifier for access purposes."
+msgstr "每个样式的 :attr:`name` 属性是用于访问该样式的稳定、唯一标识符。"
+
+#: ../../user/styles-understanding.rst:125
+msgid "A style's :attr:`style_id` is used internally to key a content object such as a paragraph to its style. However this value is generated automatically by Word and is not guaranteed to be stable across saves. In general, the style id is formed simply by removing spaces from the `localized` style name, however there are exceptions. Users of |docx| should generally avoid using the style id unless they are confident with the internals involved."
+msgstr "样式的 :attr:`style_id` 在底层内部用于将段落等内容对象关联到对应样式。不过该值由 Word 自动生成，并不保证在多次保存之间保持不变。通常情况下，样式 ID 是通过去掉 *本地化* 样式名中的空格生成的，但也存在例外。除非十分清楚相关底层机制，否则 |docx| 用户一般应避免直接使用样式 ID。"
+
+#: ../../user/styles-understanding.rst:132
+msgid "A style's :attr:`type` is set at creation time and cannot be changed."
+msgstr "样式的 :attr:`type` 在创建时确定，之后不可更改。"
+
+#: ../../user/styles-understanding.rst:138
+msgid "Built-in styles"
+msgstr "内置样式"
+
+#: ../../user/styles-understanding.rst:140
+msgid "Word comes with almost 300 so-called *built-in* styles like `Normal`, `Heading 1`, and `List Bullet`. Style definitions are stored in the `styles.xml` part of a .docx package, but built-in style definitions are stored in the Word application itself and are not written to `styles.xml` until they are actually used. This is a sensible strategy because they take up considerable room and would be largely redundant and useless overhead in every .docx file otherwise."
+msgstr "Word 自带近 300 种 *内置* 样式，如 ``Normal``\\ 、\\ ``Heading 1`` 和 ``List Bullet``\\ 。文档的样式定义存储在 ``.docx`` 包的 ``styles.xml`` 部件中，但内置样式的完整定义保存在 Word 应用程序自身内部，只有在实际被使用时才会写入 ``styles.xml``\\ 。这一设计十分合理，否则每个 ``.docx`` 文件都会携带大量冗余且无用的样式定义开销。"
+
+#: ../../user/styles-understanding.rst:148
+msgid "The fact that built-in styles are not written to the .docx package until used gives rise to the need for *latent style* definitions, explained below."
+msgstr "正因为内置样式在实际使用前不会写入 ``.docx`` 包，才催生了下文将介绍的 *潜在样式* 定义。"
+
+#: ../../user/styles-understanding.rst:155
+msgid "Style Behavior"
+msgstr "样式行为"
+
+#: ../../user/styles-understanding.rst:157
+msgid "In addition to collecting a set of formatting properties, a style has five properties that specify its `behavior`. This behavior is relatively simple, basically amounting to when and where the style appears in the Word or LibreOffice UI."
+msgstr "除了汇总一组格式属性外，样式还带有五个用于指定其 *行为* 的属性。这些行为相对简单，主要控制样式何时以及在何处出现在 Word 或 LibreOffice 用户界面中。"
+
+#: ../../user/styles-understanding.rst:162
+msgid "The key notion to understanding style behavior is the recommended list. In the style pane in Word, the user can select which list of styles they want to see. One of these is named `Recommended` and is known as the *recommended list*. All five behavior properties affect some aspect of the style’s appearance in this list and in the style gallery."
+msgstr "理解样式行为的核心概念是推荐列表。在 Word 的样式窗格中，用户可以选择要查看哪一个样式列表，其中名为 ``Recommended``\\ （推荐）的列表即 *推荐列表*\\ 。全部五个行为属性都从不同方面影响样式在该推荐列表及样式库中的展示。"
+
+#: ../../user/styles-understanding.rst:168
+msgid "In brief, a style appears in the recommended list if its :attr:`hidden` property is |False| (the default). If a style is not hidden and its :attr:`quick_style` property is |True|, it also appears in the style gallery. If a hidden style's :attr:`unhide_when_used` property is |True|, its hidden property is set |False| the first time it is used. Styles in the style lists and style gallery are sorted in :attr:`priority` order, then alphabetically for styles of the same priority. If a style's :attr:`locked` property is |True| and formatting restrictions are turned on for the document, the style will not appear in any list or the style gallery and cannot be applied to content."
+msgstr "简言之：如果样式的 :attr:`hidden` 属性为 |False|\\ （默认值），它就会出现在推荐列表中；如果样式未隐藏且 :attr:`quick_style` 属性为 |True|\\ ，它还会同时出现在样式库中；如果某个隐藏样式的 :attr:`unhide_when_used` 属性为 |True|\\ ，则在首次使用该样式时其隐藏属性会自动变为 |False|\\ 。样式列表和样式库中的样式先按 :attr:`priority` 优先级排序，同优先级的样式再按字母顺序排列。如果样式的 :attr:`locked` 属性为 |True| 且文档开启了格式限制，则该样式不会出现在任何列表或样式库中，也无法应用到内容上。"
+
+#: ../../user/styles-understanding.rst:183
+msgid "Latent styles"
+msgstr "潜在样式"
+
+#: ../../user/styles-understanding.rst:185
+msgid "The need to specify the UI behavior of built-in styles not defined in `styles.xml` gives rise to the need for *latent style* definitions. A latent style definition is basically a stub style definition that has at most the five behavior attributes in addition to the style name. Additional space is saved by defining defaults for each of the behavior attributes, so only those that differ from the default need be defined and styles that match all defaults need no latent style definition."
+msgstr "为了给尚未写入 ``styles.xml`` 的内置样式指定界面显示行为，便需要 *潜在样式* 定义。潜在样式定义本质上是一条极简的存根定义，除样式名称外最多只包含那五个行为属性。文档还会为每个行为属性设定全局默认值以进一步节省空间：只需记录与默认值不同的属性，而所有属性均与默认值一致的内置样式甚至无需单独记录潜在样式定义。"
+
+#: ../../user/styles-understanding.rst:193
+msgid "Latent style definitions are specified using the `w:latentStyles` and `w:lsdException` elements appearing in `styles.xml`."
+msgstr "潜在样式定义通过 ``styles.xml`` 中的 ``w:latentStyles`` 和 ``w:lsdException`` 元素加以指定。"
+
+#: ../../user/styles-understanding.rst:196
+msgid "A latent style definition is only required for a built-in style because only a built-in style can appear in the UI without a style definition in `styles.xml`."
+msgstr "只有内置样式才需要潜在样式定义，因为只有内置样式才能在 ``styles.xml`` 中没有完整样式定义的情况下显示在界面上。"
+
+#: ../../user/styles-understanding.rst:202
+msgid "Style inheritance"
+msgstr "样式继承"
+
+#: ../../user/styles-understanding.rst:204
+msgid "A style can inherit properties from another style, somewhat similarly to how Cascading Style Sheets (CSS) works. Inheritance is specified using the :attr:`~.BaseStyle.base_style` attribute. By basing one style on another, an inheritance hierarchy of arbitrary depth can be formed. A style having no base style inherits properties from the document defaults."
+msgstr "一个样式可以从另一个样式继承属性，机制与层叠样式表（CSS）颇为相似。继承关系通过 :attr:`~.BaseStyle.base_style` 属性指定。让样式逐层基于其他样式，可以构成任意深度的继承层次结构；未指定基准样式的样式则直接继承文档默认格式。"
+
+#: ../../user/styles-understanding.rst:212
+msgid "Paragraph styles in default template"
+msgstr "默认模板中的段落样式"
+
+#: ../../user/styles-understanding.rst:214
+msgid "Normal"
+msgstr "Normal（正文）"
+
+#: ../../user/styles-understanding.rst:215
+msgid "Body Text"
+msgstr "Body Text（正文文本）"
+
+#: ../../user/styles-understanding.rst:216
+msgid "Body Text 2"
+msgstr "Body Text 2（正文文本 2）"
+
+#: ../../user/styles-understanding.rst:217
+msgid "Body Text 3"
+msgstr "Body Text 3（正文文本 3）"
+
+#: ../../user/styles-understanding.rst:218
+msgid "Caption"
+msgstr "Caption（题注）"
+
+#: ../../user/styles-understanding.rst:219
+msgid "Heading 1"
+msgstr "Heading 1（标题 1）"
+
+#: ../../user/styles-understanding.rst:220
+msgid "Heading 2"
+msgstr "Heading 2（标题 2）"
+
+#: ../../user/styles-understanding.rst:221
+msgid "Heading 3"
+msgstr "Heading 3（标题 3）"
+
+#: ../../user/styles-understanding.rst:222
+msgid "Heading 4"
+msgstr "Heading 4（标题 4）"
+
+#: ../../user/styles-understanding.rst:223
+msgid "Heading 5"
+msgstr "Heading 5（标题 5）"
+
+#: ../../user/styles-understanding.rst:224
+msgid "Heading 6"
+msgstr "Heading 6（标题 6）"
+
+#: ../../user/styles-understanding.rst:225
+msgid "Heading 7"
+msgstr "Heading 7（标题 7）"
+
+#: ../../user/styles-understanding.rst:226
+msgid "Heading 8"
+msgstr "Heading 8（标题 8）"
+
+#: ../../user/styles-understanding.rst:227
+msgid "Heading 9"
+msgstr "Heading 9（标题 9）"
+
+#: ../../user/styles-understanding.rst:228
+msgid "Intense Quote"
+msgstr "Intense Quote（明显引用）"
+
+#: ../../user/styles-understanding.rst:229
+msgid "List"
+msgstr "List（列表）"
+
+#: ../../user/styles-understanding.rst:230
+msgid "List 2"
+msgstr "List 2（列表 2）"
+
+#: ../../user/styles-understanding.rst:231
+msgid "List 3"
+msgstr "List 3（列表 3）"
+
+#: ../../user/styles-understanding.rst:232
+msgid "List Bullet"
+msgstr "List Bullet（列表项目符号）"
+
+#: ../../user/styles-understanding.rst:233
+msgid "List Bullet 2"
+msgstr "List Bullet 2（列表项目符号 2）"
+
+#: ../../user/styles-understanding.rst:234
+msgid "List Bullet 3"
+msgstr "List Bullet 3（列表项目符号 3）"
+
+#: ../../user/styles-understanding.rst:235
+msgid "List Continue"
+msgstr "List Continue（列表续行）"
+
+#: ../../user/styles-understanding.rst:236
+msgid "List Continue 2"
+msgstr "List Continue 2（列表续行 2）"
+
+#: ../../user/styles-understanding.rst:237
+msgid "List Continue 3"
+msgstr "List Continue 3（列表续行 3）"
+
+#: ../../user/styles-understanding.rst:238
+msgid "List Number"
+msgstr "List Number（列表编号）"
+
+#: ../../user/styles-understanding.rst:239
+msgid "List Number 2"
+msgstr "List Number 2（列表编号 2）"
+
+#: ../../user/styles-understanding.rst:240
+msgid "List Number 3"
+msgstr "List Number 3（列表编号 3）"
+
+#: ../../user/styles-understanding.rst:241
+msgid "List Paragraph"
+msgstr "List Paragraph（列表段落）"
+
+#: ../../user/styles-understanding.rst:242
+msgid "Macro Text"
+msgstr "Macro Text（宏文本）"
+
+#: ../../user/styles-understanding.rst:243
+msgid "No Spacing"
+msgstr "No Spacing（无间隔）"
+
+#: ../../user/styles-understanding.rst:244
+msgid "Quote"
+msgstr "Quote（引用）"
+
+#: ../../user/styles-understanding.rst:245
+msgid "Subtitle"
+msgstr "Subtitle（副标题）"
+
+#: ../../user/styles-understanding.rst:246
+msgid "TOCHeading"
+msgstr "TOCHeading（目录标题）"
+
+#: ../../user/styles-understanding.rst:247
+msgid "Title"
+msgstr "Title（封面标题）"
+
+#: ../../user/styles-understanding.rst:251
+msgid "Character styles in default template"
+msgstr "默认模板中的字符样式"
+
+#: ../../user/styles-understanding.rst:253
+msgid "Body Text Char"
+msgstr "Body Text Char（正文文本字符）"
+
+#: ../../user/styles-understanding.rst:254
+msgid "Body Text 2 Char"
+msgstr "Body Text 2 Char（正文文本 2 字符）"
+
+#: ../../user/styles-understanding.rst:255
+msgid "Body Text 3 Char"
+msgstr "Body Text 3 Char（正文文本 3 字符）"
+
+#: ../../user/styles-understanding.rst:256
+msgid "Book Title"
+msgstr "Book Title（书籍标题）"
+
+#: ../../user/styles-understanding.rst:257
+msgid "Default Paragraph Font"
+msgstr "Default Paragraph Font（默认段落字体）"
+
+#: ../../user/styles-understanding.rst:258
+msgid "Emphasis"
+msgstr "Emphasis（强调）"
+
+#: ../../user/styles-understanding.rst:259
+msgid "Heading 1 Char"
+msgstr "Heading 1 Char（标题 1 字符）"
+
+#: ../../user/styles-understanding.rst:260
+msgid "Heading 2 Char"
+msgstr "Heading 2 Char（标题 2 字符）"
+
+#: ../../user/styles-understanding.rst:261
+msgid "Heading 3 Char"
+msgstr "Heading 3 Char（标题 3 字符）"
+
+#: ../../user/styles-understanding.rst:262
+msgid "Heading 4 Char"
+msgstr "Heading 4 Char（标题 4 字符）"
+
+#: ../../user/styles-understanding.rst:263
+msgid "Heading 5 Char"
+msgstr "Heading 5 Char（标题 5 字符）"
+
+#: ../../user/styles-understanding.rst:264
+msgid "Heading 6 Char"
+msgstr "Heading 6 Char（标题 6 字符）"
+
+#: ../../user/styles-understanding.rst:265
+msgid "Heading 7 Char"
+msgstr "Heading 7 Char（标题 7 字符）"
+
+#: ../../user/styles-understanding.rst:266
+msgid "Heading 8 Char"
+msgstr "Heading 8 Char（标题 8 字符）"
+
+#: ../../user/styles-understanding.rst:267
+msgid "Heading 9 Char"
+msgstr "Heading 9 Char（标题 9 字符）"
+
+#: ../../user/styles-understanding.rst:268
+msgid "Intense Emphasis"
+msgstr "Intense Emphasis（明显强调）"
+
+#: ../../user/styles-understanding.rst:269
+msgid "Intense Quote Char"
+msgstr "Intense Quote Char（明显引用字符）"
+
+#: ../../user/styles-understanding.rst:270
+msgid "Intense Reference"
+msgstr "Intense Reference（明显参考）"
+
+#: ../../user/styles-understanding.rst:271
+msgid "Macro Text Char"
+msgstr "Macro Text Char（宏文本字符）"
+
+#: ../../user/styles-understanding.rst:272
+msgid "Quote Char"
+msgstr "Quote Char（引用字符）"
+
+#: ../../user/styles-understanding.rst:273
+msgid "Strong"
+msgstr "Strong（加粗）"
+
+#: ../../user/styles-understanding.rst:274
+msgid "Subtitle Char"
+msgstr "Subtitle Char（副标题字符）"
+
+#: ../../user/styles-understanding.rst:275
+msgid "Subtle Emphasis"
+msgstr "Subtle Emphasis（不明显强调）"
+
+#: ../../user/styles-understanding.rst:276
+msgid "Subtle Reference"
+msgstr "Subtle Reference（不明显参考）"
+
+#: ../../user/styles-understanding.rst:277
+msgid "Title Char"
+msgstr "Title Char（封面标题字符）"
+
+#: ../../user/styles-understanding.rst:281
+msgid "Table styles in default template"
+msgstr "默认模板中的表格样式"
+
+#: ../../user/styles-understanding.rst:283
+msgid "Table Normal"
+msgstr "Table Normal（普通表格）"
+
+#: ../../user/styles-understanding.rst:284
+msgid "Colorful Grid"
+msgstr "Colorful Grid（彩色型网格）"
+
+#: ../../user/styles-understanding.rst:285
+msgid "Colorful Grid Accent 1"
+msgstr "Colorful Grid Accent 1（彩色型网格 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:286
+msgid "Colorful Grid Accent 2"
+msgstr "Colorful Grid Accent 2（彩色型网格 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:287
+msgid "Colorful Grid Accent 3"
+msgstr "Colorful Grid Accent 3（彩色型网格 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:288
+msgid "Colorful Grid Accent 4"
+msgstr "Colorful Grid Accent 4（彩色型网格 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:289
+msgid "Colorful Grid Accent 5"
+msgstr "Colorful Grid Accent 5（彩色型网格 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:290
+msgid "Colorful Grid Accent 6"
+msgstr "Colorful Grid Accent 6（彩色型网格 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:291
+msgid "Colorful List"
+msgstr "Colorful List（彩色型列表）"
+
+#: ../../user/styles-understanding.rst:292
+msgid "Colorful List Accent 1"
+msgstr "Colorful List Accent 1（彩色型列表 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:293
+msgid "Colorful List Accent 2"
+msgstr "Colorful List Accent 2（彩色型列表 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:294
+msgid "Colorful List Accent 3"
+msgstr "Colorful List Accent 3（彩色型列表 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:295
+msgid "Colorful List Accent 4"
+msgstr "Colorful List Accent 4（彩色型列表 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:296
+msgid "Colorful List Accent 5"
+msgstr "Colorful List Accent 5（彩色型列表 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:297
+msgid "Colorful List Accent 6"
+msgstr "Colorful List Accent 6（彩色型列表 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:298
+msgid "Colorful Shading"
+msgstr "Colorful Shading（彩色底纹）"
+
+#: ../../user/styles-understanding.rst:299
+msgid "Colorful Shading Accent 1"
+msgstr "Colorful Shading Accent 1（彩色底纹 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:300
+msgid "Colorful Shading Accent 2"
+msgstr "Colorful Shading Accent 2（彩色底纹 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:301
+msgid "Colorful Shading Accent 3"
+msgstr "Colorful Shading Accent 3（彩色底纹 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:302
+msgid "Colorful Shading Accent 4"
+msgstr "Colorful Shading Accent 4（彩色底纹 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:303
+msgid "Colorful Shading Accent 5"
+msgstr "Colorful Shading Accent 5（彩色底纹 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:304
+msgid "Colorful Shading Accent 6"
+msgstr "Colorful Shading Accent 6（彩色底纹 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:305
+msgid "Dark List"
+msgstr "Dark List（深色列表）"
+
+#: ../../user/styles-understanding.rst:306
+msgid "Dark List Accent 1"
+msgstr "Dark List Accent 1（深色列表 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:307
+msgid "Dark List Accent 2"
+msgstr "Dark List Accent 2（深色列表 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:308
+msgid "Dark List Accent 3"
+msgstr "Dark List Accent 3（深色列表 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:309
+msgid "Dark List Accent 4"
+msgstr "Dark List Accent 4（深色列表 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:310
+msgid "Dark List Accent 5"
+msgstr "Dark List Accent 5（深色列表 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:311
+msgid "Dark List Accent 6"
+msgstr "Dark List Accent 6（深色列表 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:312
+msgid "Light Grid"
+msgstr "Light Grid（浅色型网格）"
+
+#: ../../user/styles-understanding.rst:313
+msgid "Light Grid Accent 1"
+msgstr "Light Grid Accent 1（浅色型网格 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:314
+msgid "Light Grid Accent 2"
+msgstr "Light Grid Accent 2（浅色型网格 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:315
+msgid "Light Grid Accent 3"
+msgstr "Light Grid Accent 3（浅色型网格 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:316
+msgid "Light Grid Accent 4"
+msgstr "Light Grid Accent 4（浅色型网格 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:317
+msgid "Light Grid Accent 5"
+msgstr "Light Grid Accent 5（浅色型网格 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:318
+msgid "Light Grid Accent 6"
+msgstr "Light Grid Accent 6（浅色型网格 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:319
+msgid "Light List"
+msgstr "Light List（浅色型列表）"
+
+#: ../../user/styles-understanding.rst:320
+msgid "Light List Accent 1"
+msgstr "Light List Accent 1（浅色型列表 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:321
+msgid "Light List Accent 2"
+msgstr "Light List Accent 2（浅色型列表 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:322
+msgid "Light List Accent 3"
+msgstr "Light List Accent 3（浅色型列表 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:323
+msgid "Light List Accent 4"
+msgstr "Light List Accent 4（浅色型列表 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:324
+msgid "Light List Accent 5"
+msgstr "Light List Accent 5（浅色型列表 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:325
+msgid "Light List Accent 6"
+msgstr "Light List Accent 6（浅色型列表 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:326
+msgid "Light Shading"
+msgstr "Light Shading（浅色底纹）"
+
+#: ../../user/styles-understanding.rst:327
+msgid "Light Shading Accent 1"
+msgstr "Light Shading Accent 1（浅色底纹 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:328
+msgid "Light Shading Accent 2"
+msgstr "Light Shading Accent 2（浅色底纹 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:329
+msgid "Light Shading Accent 3"
+msgstr "Light Shading Accent 3（浅色底纹 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:330
+msgid "Light Shading Accent 4"
+msgstr "Light Shading Accent 4（浅色底纹 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:331
+msgid "Light Shading Accent 5"
+msgstr "Light Shading Accent 5（浅色底纹 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:332
+msgid "Light Shading Accent 6"
+msgstr "Light Shading Accent 6（浅色底纹 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:333
+msgid "Medium Grid 1"
+msgstr "Medium Grid 1（中度网格 1）"
+
+#: ../../user/styles-understanding.rst:334
+msgid "Medium Grid 1 Accent 1"
+msgstr "Medium Grid 1 Accent 1（中度网格 1 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:335
+msgid "Medium Grid 1 Accent 2"
+msgstr "Medium Grid 1 Accent 2（中度网格 1 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:336
+msgid "Medium Grid 1 Accent 3"
+msgstr "Medium Grid 1 Accent 3（中度网格 1 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:337
+msgid "Medium Grid 1 Accent 4"
+msgstr "Medium Grid 1 Accent 4（中度网格 1 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:338
+msgid "Medium Grid 1 Accent 5"
+msgstr "Medium Grid 1 Accent 5（中度网格 1 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:339
+msgid "Medium Grid 1 Accent 6"
+msgstr "Medium Grid 1 Accent 6（中度网格 1 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:340
+msgid "Medium Grid 2"
+msgstr "Medium Grid 2（中度网格 2）"
+
+#: ../../user/styles-understanding.rst:341
+msgid "Medium Grid 2 Accent 1"
+msgstr "Medium Grid 2 Accent 1（中度网格 2 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:342
+msgid "Medium Grid 2 Accent 2"
+msgstr "Medium Grid 2 Accent 2（中度网格 2 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:343
+msgid "Medium Grid 2 Accent 3"
+msgstr "Medium Grid 2 Accent 3（中度网格 2 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:344
+msgid "Medium Grid 2 Accent 4"
+msgstr "Medium Grid 2 Accent 4（中度网格 2 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:345
+msgid "Medium Grid 2 Accent 5"
+msgstr "Medium Grid 2 Accent 5（中度网格 2 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:346
+msgid "Medium Grid 2 Accent 6"
+msgstr "Medium Grid 2 Accent 6（中度网格 2 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:347
+msgid "Medium Grid 3"
+msgstr "Medium Grid 3（中度网格 3）"
+
+#: ../../user/styles-understanding.rst:348
+msgid "Medium Grid 3 Accent 1"
+msgstr "Medium Grid 3 Accent 1（中度网格 3 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:349
+msgid "Medium Grid 3 Accent 2"
+msgstr "Medium Grid 3 Accent 2（中度网格 3 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:350
+msgid "Medium Grid 3 Accent 3"
+msgstr "Medium Grid 3 Accent 3（中度网格 3 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:351
+msgid "Medium Grid 3 Accent 4"
+msgstr "Medium Grid 3 Accent 4（中度网格 3 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:352
+msgid "Medium Grid 3 Accent 5"
+msgstr "Medium Grid 3 Accent 5（中度网格 3 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:353
+msgid "Medium Grid 3 Accent 6"
+msgstr "Medium Grid 3 Accent 6（中度网格 3 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:354
+msgid "Medium List 1"
+msgstr "Medium List 1（中度列表 1）"
+
+#: ../../user/styles-understanding.rst:355
+msgid "Medium List 1 Accent 1"
+msgstr "Medium List 1 Accent 1（中度列表 1 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:356
+msgid "Medium List 1 Accent 2"
+msgstr "Medium List 1 Accent 2（中度列表 1 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:357
+msgid "Medium List 1 Accent 3"
+msgstr "Medium List 1 Accent 3（中度列表 1 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:358
+msgid "Medium List 1 Accent 4"
+msgstr "Medium List 1 Accent 4（中度列表 1 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:359
+msgid "Medium List 1 Accent 5"
+msgstr "Medium List 1 Accent 5（中度列表 1 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:360
+msgid "Medium List 1 Accent 6"
+msgstr "Medium List 1 Accent 6（中度列表 1 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:361
+msgid "Medium List 2"
+msgstr "Medium List 2（中度列表 2）"
+
+#: ../../user/styles-understanding.rst:362
+msgid "Medium List 2 Accent 1"
+msgstr "Medium List 2 Accent 1（中度列表 2 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:363
+msgid "Medium List 2 Accent 2"
+msgstr "Medium List 2 Accent 2（中度列表 2 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:364
+msgid "Medium List 2 Accent 3"
+msgstr "Medium List 2 Accent 3（中度列表 2 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:365
+msgid "Medium List 2 Accent 4"
+msgstr "Medium List 2 Accent 4（中度列表 2 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:366
+msgid "Medium List 2 Accent 5"
+msgstr "Medium List 2 Accent 5（中度列表 2 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:367
+msgid "Medium List 2 Accent 6"
+msgstr "Medium List 2 Accent 6（中度列表 2 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:368
+msgid "Medium Shading 1"
+msgstr "Medium Shading 1（中度底纹 1）"
+
+#: ../../user/styles-understanding.rst:369
+msgid "Medium Shading 1 Accent 1"
+msgstr "Medium Shading 1 Accent 1（中度底纹 1 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:370
+msgid "Medium Shading 1 Accent 2"
+msgstr "Medium Shading 1 Accent 2（中度底纹 1 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:371
+msgid "Medium Shading 1 Accent 3"
+msgstr "Medium Shading 1 Accent 3（中度底纹 1 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:372
+msgid "Medium Shading 1 Accent 4"
+msgstr "Medium Shading 1 Accent 4（中度底纹 1 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:373
+msgid "Medium Shading 1 Accent 5"
+msgstr "Medium Shading 1 Accent 5（中度底纹 1 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:374
+msgid "Medium Shading 1 Accent 6"
+msgstr "Medium Shading 1 Accent 6（中度底纹 1 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:375
+msgid "Medium Shading 2"
+msgstr "Medium Shading 2（中度底纹 2）"
+
+#: ../../user/styles-understanding.rst:376
+msgid "Medium Shading 2 Accent 1"
+msgstr "Medium Shading 2 Accent 1（中度底纹 2 - 强调文字颜色 1）"
+
+#: ../../user/styles-understanding.rst:377
+msgid "Medium Shading 2 Accent 2"
+msgstr "Medium Shading 2 Accent 2（中度底纹 2 - 强调文字颜色 2）"
+
+#: ../../user/styles-understanding.rst:378
+msgid "Medium Shading 2 Accent 3"
+msgstr "Medium Shading 2 Accent 3（中度底纹 2 - 强调文字颜色 3）"
+
+#: ../../user/styles-understanding.rst:379
+msgid "Medium Shading 2 Accent 4"
+msgstr "Medium Shading 2 Accent 4（中度底纹 2 - 强调文字颜色 4）"
+
+#: ../../user/styles-understanding.rst:380
+msgid "Medium Shading 2 Accent 5"
+msgstr "Medium Shading 2 Accent 5（中度底纹 2 - 强调文字颜色 5）"
+
+#: ../../user/styles-understanding.rst:381
+msgid "Medium Shading 2 Accent 6"
+msgstr "Medium Shading 2 Accent 6（中度底纹 2 - 强调文字颜色 6）"
+
+#: ../../user/styles-understanding.rst:382
+msgid "Table Grid"
+msgstr "Table Grid（网格型）"

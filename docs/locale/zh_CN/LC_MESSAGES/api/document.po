@@ -1,0 +1,293 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: 2027-01-03 00:35+0800\n"
+"Last-Translator: python-docx2 contributors\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../api/document.rst:5
+msgid "Document objects"
+msgstr "文档对象"
+
+#: ../../api/document.rst:7
+msgid "The main Document and related objects."
+msgstr "主文档及相关对象。"
+
+#: ../../api/document.rst:11
+msgid "|Document| constructor"
+msgstr "|Document| 构造函数"
+
+#: ../../../src/docx/api.py:docstring of docx.api.Document:1
+msgid "Return a |Document| object loaded from `docx`, where `docx` can be either a path to a ``.docx`` file (a string) or a file-like object."
+msgstr "返回从 `docx` 加载的 |Document| 对象，其中 `docx` 可以是指向 ``.docx`` 文件的路径（字符串）或类文件对象。"
+
+#: ../../../src/docx/api.py:docstring of docx.api.Document:4
+msgid "If `docx` is missing or ``None``, the built-in default document \"template\" is loaded."
+msgstr "如果省略 `docx` 或传入 ``None`` ，则加载内置的默认文档“模板”。"
+
+#: ../../api/document.rst:17
+msgid "|Document| objects"
+msgstr "|Document| 对象"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document:1
+msgid "WordprocessingML (WML) document."
+msgstr "WordprocessingML (WML) 文档。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document:3
+msgid "Not intended to be constructed directly. Use :func:`docx.Document` to open or create a document."
+msgstr "不应直接实例化此类；请使用 :func:`docx.Document` 打开或创建文档。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_comment:1
+msgid "Add a comment to the document, anchored to the specified runs."
+msgstr "向文档添加一条锚定到指定文本片段（Run）上的批注。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_comment:3
+msgid "`runs` can be a single `Run` object or a non-empty sequence of `Run` objects. Only the first and last run of a sequence are used, it's just more convenient to pass a whole sequence when that's what you have handy, like `paragraph.runs` for example. When `runs` contains a single `Run` object, that run serves as both the first and last run."
+msgstr "`runs` 可以是单个 `Run` 对象，也可以是由 `Run` 对象组成的非空序列。传入序列时实际仅使用其中的首尾两个文本片段，允许直接传入整个序列只是为了方便在手头已有序列（如 `paragraph.runs` ）时直接调用。当 `runs` 仅包含一个 `Run` 对象时，该文本片段同时作为起始和结束文本片段。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_comment:8
+msgid "A comment can be anchored only on an even run boundary, meaning the text the comment \"references\" must be a non-zero integer number of consecutive runs. The runs need not be _contiguous_ per se, like the first can be in one paragraph and the last in the next paragraph, but all runs between the first and the last will be included in the reference."
+msgstr "批注只能锚定在完整的文本片段边界上，也就是说批注所“引用”的文本必须由正整数个连续排列的文本片段组成。这些文本片段不必位于同一段落内（例如起始文本片段在某一段落，结束文本片段在下一段落），但首尾之间的所有文本片段都会被纳入批注引用范围。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_comment:13
+msgid "The comment reference range is delimited by placing a `w:commentRangeStart` element before the first run and a `w:commentRangeEnd` element after the last run. This is why only the first and last run are required and why a single run can serve as both first and last. Word works out which text to highlight in the UI based on these range markers."
+msgstr "批注引用范围通过在起始文本片段前插入 `w:commentRangeStart` 元素、在结束文本片段后插入 `w:commentRangeEnd` 元素来界定。这正是只需提供首尾两个文本片段、且单个文本片段可同时充当首尾的原因。Word 会根据这对范围标记自动确定界面中需要高亮显示的文本。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_comment:18
+msgid "`text` allows the contents of a simple comment to be provided in the call, providing for the common case where a comment is a single phrase or sentence without special formatting such as bold or italics. More complex comments can be added using the returned `Comment` object in much the same way as a `Document` or (table) `Cell` object, using methods like `.add_paragraph()`, .add_run()`, etc."
+msgstr "`text` 参数允许在调用时直接传入简单批注的内容，适用于批注仅由不含粗体、斜体等特殊格式的单句或短语构成的常见场景。若需构建更复杂的批注，可使用返回的 `Comment` 对象，像操作 `Document` 或表格 `Cell` 对象一样调用 `.add_paragraph()` 、 `.add_run()` 等方法。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_comment:24
+msgid "The `author` and `initials` parameters allow that metadata to be set for the comment. `author` is a required attribute on a comment and is the empty string by default. `initials` is optional on a comment and may be omitted by passing |None|, but Word adds an `initials` attribute by default and we follow that convention by using the empty string when no `initials` argument is provided."
+msgstr "`author` 和 `initials` 参数用于设置批注的对应元数据。 `author` 是批注的必填属性，默认为空字符串。 `initials` 是可选属性，传入 |None| 可将其省略；不过 Word 默认会写入 `initials` 属性，因此未提供 `initials` 参数时本库遵循该惯例，默认使用空字符串。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_heading:1
+msgid "Return a heading paragraph newly added to the end of the document."
+msgstr "在文档末尾新增一个标题段落并返回该段落。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_heading:3
+msgid "The heading paragraph will contain `text` and have its paragraph style determined by `level`. If `level` is 0, the style is set to `Title`. If `level` is 1 (or omitted), `Heading 1` is used. Otherwise the style is set to `Heading {level}`. Raises |ValueError| if `level` is outside the range 0-9."
+msgstr "该标题段落包含 `text` ，其段落样式由 `level` 决定：若 `level` 为 0，样式设为 `Title` ；若 `level` 为 1（或省略），使用 `Heading 1` ；其他情况下样式设为 `Heading {level}` 。若 `level` 超出 0-9 的范围，则抛出 |ValueError| 。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_page_break:1
+msgid "Return newly |Paragraph| object containing only a page break."
+msgstr "返回一个新建的、仅包含分页符的 |Paragraph| 对象。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_paragraph:1
+msgid "Return paragraph newly added to the end of the document."
+msgstr "在文档末尾新增一个段落并返回该段落。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_paragraph:3
+msgid "The paragraph is populated with `text` and having paragraph style `style`."
+msgstr "该段落填充文本 `text` ，并应用段落样式 `style` 。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_paragraph:5
+msgid "`text` can contain tab (``\\t``) characters, which are converted to the appropriate XML form for a tab. `text` can also include newline (``\\n``) or carriage return (``\\r``) characters, each of which is converted to a line break."
+msgstr "`text` 可以包含制表符（ ``\\t`` ），它们会被转换为对应的制表符 XML 元素； `text` 也可以包含换行符（ ``\\n`` ）或回车符（ ``\\r`` ），每个都会被转换为软回车换行符。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_picture:1
+msgid "Return new picture shape added in its own paragraph at end of the document."
+msgstr "在文档末尾单独新建一个段落，在其中插入图片形状并返回该形状对象。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_picture:3
+msgid "The picture contains the image at `image_path_or_stream`, scaled based on `width` and `height`. If neither width nor height is specified, the picture appears at its native size. If only one is specified, it is used to compute a scaling factor that is then applied to the unspecified dimension, preserving the aspect ratio of the image. The native size of the picture is calculated using the dots-per-inch (dpi) value specified in the image file, defaulting to 72 dpi if no value is specified, as is often the case."
+msgstr "该图片包含来自 `image_path_or_stream` 的图像，并根据 `width` 和 `height` 进行缩放。若宽度和高度均未指定，图片按原始尺寸显示；若仅指定其中一项，则据此计算缩放比例并应用到另一维度，以保持图像的宽高比。图片的原始尺寸根据图像文件中指定的每英寸点数（DPI）计算；若图像未指定该值（常见情况），则默认按 72 DPI 计算。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_section:1
+msgid "Return a |Section| object newly added at the end of the document."
+msgstr "在文档末尾新增一节并返回该 |Section| 对象。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_section:3
+msgid "The optional `start_type` argument must be a member of the :ref:`WdSectionStart` enumeration, and defaults to ``WD_SECTION.NEW_PAGE`` if not provided."
+msgstr "可选参数 `start_type` 必须是 :ref:`WdSectionStart` 枚举的成员；若未提供，则默认为 ``WD_SECTION.NEW_PAGE`` 。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_table:1
+msgid "Add a table having row and column counts of `rows` and `cols` respectively."
+msgstr "添加一个行数为 `rows` 、列数为 `cols` 的表格。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.add_table:3
+msgid "`style` may be a table style object or a table style name. If `style` is |None|, the table inherits the default table style of the document."
+msgstr "`style` 可以是表格样式对象或表格样式名称。若 `style` 为 |None| ，表格将继承文档的默认表格样式。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.comments:1
+msgid "A |Comments| object providing access to comments added to the document."
+msgstr "提供对文档中所有批注的访问的 |Comments| 对象。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.core_properties:1
+msgid "A |CoreProperties| object providing Dublin Core properties of document."
+msgstr "提供文档都柏林核心（Dublin Core）属性的 |CoreProperties| 对象。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.inline_shapes:1
+msgid "The |InlineShapes| collection for this document."
+msgstr "此文档的 |InlineShapes| 内联形状集合。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.inline_shapes:3
+msgid "An inline shape is a graphical object, such as a picture, contained in a run of text and behaving like a character glyph, being flowed like other text in a paragraph."
+msgstr "内联形状是包含在文本片段中的图形对象（如图片），其排版行为类似于普通字符字形，随段落中的其他文本一起流动排版。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.iter_inner_content:1
+msgid "Generate each `Paragraph` or `Table` in this document in document order."
+msgstr "按文档顺序逐个生成此文档中的 `Paragraph` 或 `Table` 对象。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.paragraphs:1
+msgid "The |Paragraph| instances in the document, in document order."
+msgstr "按文档顺序排列的文档内所有 |Paragraph| 实例列表。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.paragraphs:3
+msgid "Note that paragraphs within revision marks such as ``<w:ins>`` or ``<w:del>`` do not appear in this list."
+msgstr "注意：位于修订标记（如 ``<w:ins>`` 或 ``<w:del>`` ）内部的段落不会出现在此列表中。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.part:1
+msgid "The |DocumentPart| object of this document."
+msgstr "此文档对应的 |DocumentPart| 部件对象。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.save:1
+msgid "Save this document to `path_or_stream`."
+msgstr "将此文档保存到 `path_or_stream` 。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.save:3
+msgid "`path_or_stream` can be either a path to a filesystem location (a string) or a file-like object."
+msgstr "`path_or_stream` 可以是文件系统路径（字符串）或类文件对象。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.sections:1
+msgid "|Sections| object providing access to each section in this document."
+msgstr "提供对文档中各个节的访问的 |Sections| 对象。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.settings:1
+msgid "A |Settings| object providing access to the document-level settings."
+msgstr "提供对文档级设置的访问的 |Settings| 对象。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.styles:1
+msgid "A |Styles| object providing access to the styles in this document."
+msgstr "提供对此文档中样式的访问的 |Styles| 对象。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.tables:1
+msgid "All |Table| instances in the document, in document order."
+msgstr "按文档顺序排列的文档内所有 |Table| 实例列表。"
+
+#: ../../../src/docx/document.py:docstring of docx.document.Document.tables:3
+msgid "Note that only tables appearing at the top level of the document appear in this list; a table nested inside a table cell does not appear. A table within revision marks such as ``<w:ins>`` or ``<w:del>`` will also not appear in the list."
+msgstr "注意：此列表仅包含位于文档顶层的表格，嵌套在表格单元格内部的表格不会出现；位于修订标记（如 ``<w:ins>`` 或 ``<w:del>`` ）内部的表格同样不会出现在此列表中。"
+
+#: ../../api/document.rst:25
+msgid "|BulkDocumentBuilder| objects"
+msgstr "|BulkDocumentBuilder| 对象"
+
+#: ../../../src/docx/bulk.py:docstring of docx.bulk.BulkDocumentBuilder:1
+msgid "Build a document body with fewer Python proxy allocations."
+msgstr "以更少的 Python 代理对象分配开销来批量构建文档正文。"
+
+#: ../../../src/docx/bulk.py:docstring of docx.bulk.BulkDocumentBuilder:3
+msgid "This helper is intended for generated documents containing many plain-text paragraphs. It writes the same paragraph and run XML used by the regular public API, then returns the normal :class:`~docx.document.Document` for further editing or saving."
+msgstr "此辅助类专为生成包含大量纯文本段落的文档而设计。它会写入与常规公共 API 相同的段落及文本片段 XML，随后返回常规的 :class:`~docx.document.Document` 对象以便进一步编辑或保存。"
+
+#: ../../../src/docx/bulk.py:docstring of docx.bulk.BulkDocumentBuilder.add_paragraph:1
+msgid "Append one plain-text paragraph and return its XML element."
+msgstr "追加一个纯文本段落并返回其底层 XML 元素。"
+
+#: ../../../src/docx/bulk.py:docstring of docx.bulk.BulkDocumentBuilder.add_paragraph:3
+msgid "``text`` uses the same tab and line-break conversion as :meth:`docx.document.Document.add_paragraph`. ``style`` accepts a style name."
+msgstr "``text`` 使用与 :meth:`docx.document.Document.add_paragraph` 相同的制表符与换行符转换规则。 ``style`` 接受样式名称字符串。"
+
+#: ../../../src/docx/bulk.py:docstring of docx.bulk.BulkDocumentBuilder.add_paragraphs:1
+msgid "Append each text value as a paragraph and return the number added."
+msgstr "将每个文本值依次作为段落追加，并返回所添加的段落数量。"
+
+#: ../../../src/docx/bulk.py:docstring of docx.bulk.BulkDocumentBuilder.add_paragraphs:3
+msgid "The input is serialized as one XML fragment and attached to the document in one operation. This is the main performance benefit over repeated public API calls for large generated documents."
+msgstr "输入内容会被序列化为单个 XML 片段，并在一次操作中挂载到文档中。对于大型生成文档而言，这正是其相比反复调用常规公共 API 的主要性能优势所在。"
+
+#: ../../../src/docx/bulk.py:docstring of docx.bulk.BulkDocumentBuilder.document:1
+msgid "Return the regular document object backed by this builder."
+msgstr "返回此构建器底层维护的常规文档对象。"
+
+#: ../../../src/docx/bulk.py:docstring of docx.bulk.BulkDocumentBuilder.new:1
+msgid "Return a builder backed by a new default document."
+msgstr "返回一个以新建默认文档为底层的构建器实例。"
+
+#: ../../api/document.rst:32
+msgid "|CoreProperties| objects"
+msgstr "|CoreProperties| 对象"
+
+#: ../../api/document.rst:34
+msgid "Each |Document| object provides access to its |CoreProperties| object via its :attr:`~docx.document.Document.core_properties` attribute. A |CoreProperties| object provides read/write access to the so-called *core properties* for the document. The core properties are author, category, comments, content_status, created, identifier, keywords, language, last_modified_by, last_printed, modified, revision, subject, title, and version."
+msgstr "可通过 |Document| 对象的 :attr:`~docx.document.Document.core_properties` 属性获取其 |CoreProperties| 对象，用于读取和修改文档的 *核心属性* 。核心属性包括：author、category、comments、content_status、created、identifier、keywords、language、last_modified_by、last_printed、modified、revision、subject、title 和 version。"
+
+#: ../../api/document.rst:41
+msgid "Each property is one of three types, |str|, |datetime|, or |int|. String properties are limited in length to 255 characters and return an empty string ('') if not set. Date properties are read back as UTC-aware |datetime| objects (``datetime.timezone.utc``); on assignment, values are formatted directly as ``YYYY-MM-DDTHH:MM:SSZ`` without timezone conversion, so callers should convert datetimes to UTC before assigning. Date properties return |None| if not set."
+msgstr "每个属性的类型均为 |str| 、 |datetime| 或 |int| 三者之一。字符串属性长度上限为 255 个字符，未设置时返回空字符串（''）。日期属性读取时返回带 UTC 时区的 |datetime| 对象（ ``datetime.timezone.utc`` ）；赋值时直接按 ``YYYY-MM-DDTHH:MM:SSZ`` 格式化写入而不做时区换算，因此调用方应在赋值前先将时间转换为 UTC。日期属性在未设置时返回 |None| 。"
+
+#: ../../api/document.rst:48
+msgid "|docx| does not automatically set any of the document core properties other than to add a core properties part to a presentation that doesn't have one (very uncommon). If |docx| adds a core properties part, it contains default values for the title, last_modified_by, revision, and modified properties. Client code should update properties like revision and last_modified_by if that behavior is desired."
+msgstr "除非文档本身缺少核心属性部件（极为少见）而需要由 |docx| 自动补齐一个，否则 |docx| 不会自动设置任何文档核心属性。如果 |docx| 新增了核心属性部件，其中会包含 title、last_modified_by、revision 和 modified 属性的默认值。若需要更新 revision 和 last_modified_by 等属性，应由调用方代码显式更新。"
+
+#: ../../api/document.rst:61
+msgid "`string` -- An entity primarily responsible for making the content of the resource."
+msgstr "`string` -- 主要负责创建该资源内容的实体。"
+
+#: ../../api/document.rst:66
+msgid "`string` -- A categorization of the content of this package. Example values might include: Resume, Letter, Financial Forecast, Proposal, or Technical Presentation."
+msgstr "`string` -- 此包内容的类别划分。示例值如：简历（Resume）、信函（Letter）、财务预测（Financial Forecast）、提案（Proposal）或技术演示（Technical Presentation）。"
+
+#: ../../api/document.rst:72
+msgid "`string` -- An account of the content of the resource."
+msgstr "`string` -- 对该资源内容的说明或备注。"
+
+#: ../../api/document.rst:76
+msgid "`string` -- completion status of the document, e.g. 'draft'"
+msgstr "`string` -- 文档的完成状态，例如 'draft'（草稿）。"
+
+#: ../../api/document.rst:80
+msgid "`datetime` -- time of intial creation of the document"
+msgstr "`datetime` -- 文档的初始创建时间。"
+
+#: ../../api/document.rst:84
+msgid "`string` -- An unambiguous reference to the resource within a given context, e.g. ISBN."
+msgstr "`string` -- 在特定上下文中对该资源的唯一标识引用，例如 ISBN。"
+
+#: ../../api/document.rst:89
+msgid "`string` -- descriptive words or short phrases likely to be used as search terms for this document"
+msgstr "`string` -- 可能用作此文档检索词的描述性词语或短语。"
+
+#: ../../api/document.rst:94
+msgid "`string` -- language the document is written in"
+msgstr "`string` -- 撰写该文档所使用的语言。"
+
+#: ../../api/document.rst:98
+msgid "`string` -- name or other identifier (such as email address) of person who last modified the document"
+msgstr "`string` -- 最后修改该文档的人员姓名或其他标识符（如电子邮箱地址）。"
+
+#: ../../api/document.rst:103
+msgid "`datetime` -- time the document was last printed"
+msgstr "`datetime` -- 文档最后一次打印的时间。"
+
+#: ../../api/document.rst:107
+msgid "`datetime` -- time the document was last modified"
+msgstr "`datetime` -- 文档最后一次修改的时间。"
+
+#: ../../api/document.rst:111
+msgid "`int` -- number of this revision, incremented by Word each time the document is saved. Note however |docx| does not automatically increment the revision number when it saves a document."
+msgstr "`int` -- 修订版本号，Word 每次保存文档时都会将其递增。但请注意， |docx| 保存文档时不会自动递增该修订号。"
+
+#: ../../api/document.rst:117
+msgid "`string` -- The topic of the content of the resource."
+msgstr "`string` -- 该资源内容的主题。"
+
+#: ../../api/document.rst:121
+msgid "`string` -- The name given to the resource."
+msgstr "`string` -- 赋予该资源的标题名称。"
+
+#: ../../api/document.rst:125
+msgid "`string` -- free-form version string"
+msgstr "`string` -- 自由格式的版本字符串。"

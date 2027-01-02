@@ -1,0 +1,257 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../user/styles-using.rst:3
+msgid "Working with Styles"
+msgstr "使用样式"
+
+#: ../../user/styles-using.rst:5
+msgid "This page uses concepts developed in the prior page without introduction. If a term is unfamiliar, consult the prior page :ref:`understanding_styles` for a definition."
+msgstr "本页直接使用上一节建立的概念，不再重复引入。如果遇到不熟悉的术语，请参阅上一节 :ref:`理解样式 <understanding_styles>` 中的定义。"
+
+#: ../../user/styles-using.rst:11
+msgid "Access a style"
+msgstr "访问样式"
+
+#: ../../user/styles-using.rst:13
+msgid "Styles are accessed using the :attr:`.Document.styles` attribute::"
+msgstr "可通过 :attr:`.Document.styles` 属性访问样式集合： ::"
+
+#: ../../user/styles-using.rst:20
+msgid "The |Styles| object provides dictionary-style access to defined styles by name::"
+msgstr "|Styles| 对象支持按样式名称以字典方式访问已定义的样式： ::"
+
+#: ../../user/styles-using.rst:26
+msgid "Built-in styles are stored in a WordprocessingML file using their English name, e.g. 'Heading 1', even though users working on a localized version of Word will see native language names in the UI, e.g. 'Kop 1'. Because |docx| operates on the WordprocessingML file, style lookups must use the English name. A document available on this external site allows you to create a mapping between local language names and English style names: http://www.thedoctools.com/index.php?show=mt_create_style_name_list"
+msgstr "内置样式在 WordprocessingML 文件中始终以其英文名称存储（例如 ``'Heading 1'``\\ ），尽管使用本地化版本 Word 的用户在界面上看到的是本地语言名称（例如中文界面的“标题 1”或荷兰语界面的 ``'Kop 1'``\\ ）。由于 |docx| 直接操作 WordprocessingML 文件，查找内置样式时必须使用英文名称。该外部网站提供了一份文档，可用于生成本地语言样式名与英文样式名之间的对照表： http://www.thedoctools.com/index.php?show=mt_create_style_name_list"
+
+#: ../../user/styles-using.rst:35
+msgid "User-defined styles, also known as *custom styles*, are not localized and are accessed with the name exactly as it appears in the Word UI."
+msgstr "用户定义的样式（即 *自定义样式*\\ ）不会被本地化，直接按其在 Word 界面中显示的名称访问即可。"
+
+#: ../../user/styles-using.rst:38
+msgid "The |Styles| object is also iterable. By using the identification properties on |BaseStyle|, various subsets of the defined styles can be generated. For example, this code will produce a list of the defined paragraph styles::"
+msgstr "|Styles| 对象也是可迭代的。结合 |BaseStyle| 上的标识属性，可以筛选出不同类别的已定义样式子集。例如，以下代码会生成所有已定义段落样式的列表： ::"
+
+#: ../../user/styles-using.rst:56
+msgid "Apply a style"
+msgstr "应用样式"
+
+#: ../../user/styles-using.rst:58
+msgid "The |Paragraph|, |Run|, and |Table| objects each have a :attr:`style` attribute. Assigning a style object to this attribute applies that style::"
+msgstr "|Paragraph|\\ 、\\ |Run| 和 |Table| 对象都带有 :attr:`style` 属性。将样式对象赋给该属性即可应用相应样式： ::"
+
+#: ../../user/styles-using.rst:71
+msgid "A style name can also be assigned directly, in which case |docx| will do the lookup for you::"
+msgstr "也可以直接将样式名称字符串赋给该属性，此时 |docx| 会自动完成样式查找： ::"
+
+#: ../../user/styles-using.rst:80
+msgid "A style can also be applied at creation time using either the style object or its name::"
+msgstr "还可以在创建元素时直接传入样式对象或样式名称来应用样式： ::"
+
+#: ../../user/styles-using.rst:93
+msgid "Add or delete a style"
+msgstr "添加或删除样式"
+
+#: ../../user/styles-using.rst:95
+msgid "A new style can be added to the document by specifying a unique name and a style type::"
+msgstr "指定唯一的样式名称和样式类型，即可向文档中添加新样式： ::"
+
+#: ../../user/styles-using.rst:106
+msgid "Use the :attr:`~.BaseStyle.base_style` property to specify a style the new style should inherit formatting settings from::"
+msgstr "使用 :attr:`~.BaseStyle.base_style` 属性可以指定新样式继承格式设置的基准样式： ::"
+
+#: ../../user/styles-using.rst:117
+msgid "A style can be removed from the document simply by calling its :meth:`~.BaseStyle.delete` method::"
+msgstr "调用样式对象的 :meth:`~.BaseStyle.delete` 方法即可将其从文档中移除： ::"
+
+#: ../../user/styles-using.rst:127
+msgid "The :meth:`.Style.delete` method removes the style's definition from the document. It does not affect content in the document to which that style is applied. Content having a style not defined in the document is rendered using the default style for that content object, e.g. 'Normal' in the case of a paragraph."
+msgstr ":meth:`.Style.delete` 方法只会从文档中移除该样式的定义，不会改动文档中已应用该样式的内容。引用了未定义样式的内容会回退按对应对象的默认样式进行渲染（例如段落会按 ``'Normal'`` 正文样式渲染）。"
+
+#: ../../user/styles-using.rst:135
+msgid "Define character formatting"
+msgstr "定义字符格式"
+
+#: ../../user/styles-using.rst:137
+msgid "Character, paragraph, and table styles can all specify character formatting to be applied to content with that style. All the character formatting that can be applied directly to text can be specified in a style. Examples include font typeface and size, bold, italic, and underline."
+msgstr "字符样式、段落样式和表格样式都可以指定应用于对应内容的字符格式。凡是能直接应用于文本的字符格式（例如字体名称、字号、粗体、斜体和下划线），都可以在样式中统一定义。"
+
+#: ../../user/styles-using.rst:142
+msgid "Each of these three style types have a :attr:`~._CharacterStyle.font` attribute providing access to a |Font| object. A style's |Font| object provides properties for getting and setting the character formatting for that style."
+msgstr "这三种样式类型都带有 :attr:`~._CharacterStyle.font` 属性，用于访问 |Font| 对象。样式的 |Font| 对象提供了读取和设置该样式字符格式的各项属性。"
+
+#: ../../user/styles-using.rst:147
+msgid "Several examples are provided here. For a complete set of the available properties, see the |Font| API documentation."
+msgstr "下面给出几个常见示例；完整的可用属性列表请参阅 |Font| 的 API 文档。"
+
+#: ../../user/styles-using.rst:150
+msgid "The font for a style can be accessed like this::"
+msgstr "可以按如下方式访问样式的字体对象： ::"
+
+#: ../../user/styles-using.rst:157
+msgid "Typeface and size are set like this::"
+msgstr "按如下方式设置字体名称和字号： ::"
+
+#: ../../user/styles-using.rst:163
+msgid "Many font properties are *tri-state*, meaning they can take the values |True|, |False|, and |None|. |True| means the property is \"on\", |False| means it is \"off\". Conceptually, the |None| value means \"inherit\". Because a style exists in an inheritance hierarchy, it is important to have the ability to specify a property at the right place in the hierarchy, generally as far up the hierarchy as possible. For example, if all headings should be in the Arial typeface, it makes more sense to set that property on the `Heading 1` style and have `Heading 2` inherit from `Heading 1`."
+msgstr "许多字体属性都是 *三态* 属性，即可以取值为 |True|\\ 、\\ |False| 或 |None|\\ 。\\ |True| 表示“开启”该属性，\\ |False| 表示“关闭”该属性，而 |None| 在概念上表示“继承”。由于样式处于继承层次结构中，能够在恰当的层级（通常是尽可能靠上的层级）设置属性非常重要。例如，如果所有标题都应使用 Arial 字体，更合理的做法是在 ``Heading 1`` 样式上设置该字体，并让 ``Heading 2`` 继承自 ``Heading 1``\\ 。"
+
+#: ../../user/styles-using.rst:172
+msgid "Bold and italic are tri-state properties, as are all-caps, strikethrough, superscript, and many others. See the |Font| API documentation for a full list::"
+msgstr "粗体和斜体都是三态属性，全部大写、删除线、上标等众多属性同样如此。完整列表请参阅 |Font| 的 API 文档： ::"
+
+#: ../../user/styles-using.rst:188
+msgid "Underline is a bit of a special case. It is a hybrid of a tri-state property and an enumerated value property. |True| means single underline, by far the most common. |False| means no underline, but more often |None| is the right choice if no underlining is wanted since it is rare to inherit it from a base style. The other forms of underlining, such as double or dashed, are specified with a member of the :ref:`WdUnderline` enumeration::"
+msgstr "下划线是一个比较特殊的属性，它结合了三态属性与枚举值属性。\\ |True| 表示最常用的单下划线；\\ |False| 表示无下划线，不过如果不需要下划线，通常更适合设为 |None|\\ ，因为样式很少会从基准样式继承下划线。双下划线、虚线下划线等其他下划线形式，可通过 :ref:`WdUnderline` 枚举成员来指定： ::"
+
+#: ../../user/styles-using.rst:203
+msgid "Define paragraph formatting"
+msgstr "定义段落格式"
+
+#: ../../user/styles-using.rst:205
+msgid "Both a paragraph style and a table style allow paragraph formatting to be specified. These styles provide access to a |ParagraphFormat| object via their :attr:`~._ParagraphStyle.paragraph_format` property."
+msgstr "段落样式和表格样式都允许指定段落格式。这两类样式均通过 :attr:`~._ParagraphStyle.paragraph_format` 属性提供对 |ParagraphFormat| 对象的访问。"
+
+#: ../../user/styles-using.rst:209
+msgid "Paragraph formatting includes layout behaviors such as justification, indentation, space before and after, page break before, and widow/orphan control. For a complete list of the available properties, consult the API documentation page for the |ParagraphFormat| object."
+msgstr "段落格式涵盖对齐方式、缩进、段前与段后间距、段前分页以及孤行控制等排版行为。完整的可用属性列表请参阅 |ParagraphFormat| 对象的 API 文档。"
+
+#: ../../user/styles-using.rst:214
+msgid "Here's an example of how you would create a paragraph style having hanging indentation of 1/4 inch, 12 points spacing above, and widow/orphan control::"
+msgstr "下面的示例演示如何创建一个带有 1/4 英寸悬挂缩进、12 磅段前间距并开启孤行控制的段落样式： ::"
+
+#: ../../user/styles-using.rst:229
+msgid "Use paragraph-specific style properties"
+msgstr "使用段落专属的样式属性"
+
+#: ../../user/styles-using.rst:231
+msgid "A paragraph style has a :attr:`~._ParagraphStyle.next_paragraph_style` property that specifies the style to be applied to new paragraphs inserted after a paragraph of that style. This is most useful when the style would normally appear only once in a sequence, such as a heading. In that case, the paragraph style can automatically be set back to a body style after completing the heading."
+msgstr "段落样式提供了 :attr:`~._ParagraphStyle.next_paragraph_style` 属性，用于指定在该样式段落之后新建段落时自动应用的后续样式。当某种样式通常不会连续出现（例如标题）时，这一属性尤为实用：输入完标题回车后，下一段会自动切回正文样式。"
+
+#: ../../user/styles-using.rst:238
+msgid "In the most common case (body paragraphs), subsequent paragraphs should receive the same style as the current paragraph. The default handles this case well by applying the same style if a next paragraph style is not specified."
+msgstr "在最常见的场景（正文段落）下，后续段落应当沿用当前段落的样式。默认行为很好地覆盖了这一需求：未指定后续段落样式时，会自动沿用当前样式。"
+
+#: ../../user/styles-using.rst:243
+msgid "Here's an example of how you would change the next paragraph style of the *Heading 1* style to *Body Text*::"
+msgstr "下面的示例演示如何将 *Heading 1* 样式的后续段落样式更改为 *Body Text*\\ ： ::"
+
+#: ../../user/styles-using.rst:252
+msgid "The default behavior can be restored by assigning |None| or the style itself::"
+msgstr "将该属性赋值为 |None| 或该样式对象自身，即可恢复默认行为： ::"
+
+#: ../../user/styles-using.rst:268
+msgid "Control how a style appears in the Word UI"
+msgstr "控制样式在 Word 界面中的显示方式"
+
+#: ../../user/styles-using.rst:270
+msgid "The properties of a style fall into two categories, *behavioral properties* and *formatting properties*. Its behavioral properties control when and where the style appears in the Word UI. Its formatting properties determine the formatting of content to which the style is applied, such as the size of the font and its paragraph indentation."
+msgstr "样式的属性分为两类：\\ *行为属性* 和 *格式属性*\\ 。行为属性控制样式何时以及在何处出现在 Word 界面中；格式属性则决定应用该样式后的内容外观，例如字号和段落缩进。"
+
+#: ../../user/styles-using.rst:276
+msgid "There are five behavioral properties of a style:"
+msgstr "样式共有五个行为属性："
+
+#: ../../user/styles-using.rst:278
+msgid ":attr:`~.BaseStyle.hidden`"
+msgstr ":attr:`~.BaseStyle.hidden`"
+
+#: ../../user/styles-using.rst:279
+msgid ":attr:`~.BaseStyle.unhide_when_used`"
+msgstr ":attr:`~.BaseStyle.unhide_when_used`"
+
+#: ../../user/styles-using.rst:280
+msgid ":attr:`~.BaseStyle.priority`"
+msgstr ":attr:`~.BaseStyle.priority`"
+
+#: ../../user/styles-using.rst:281
+msgid ":attr:`~.BaseStyle.quick_style`"
+msgstr ":attr:`~.BaseStyle.quick_style`"
+
+#: ../../user/styles-using.rst:282
+msgid ":attr:`~.BaseStyle.locked`"
+msgstr ":attr:`~.BaseStyle.locked`"
+
+#: ../../user/styles-using.rst:284
+msgid "See the :ref:`style_behavior` section in :ref:`understanding_styles` for a description of how these behavioral properties interact to determine when and where a style appears in the Word UI."
+msgstr "关于这些行为属性如何协同决定样式在 Word 界面中的显示时机与位置，请参阅 :ref:`理解样式 <understanding_styles>` 中的 :ref:`样式行为 <style_behavior>` 一节。"
+
+#: ../../user/styles-using.rst:288
+msgid "The :attr:`priority` property takes an integer value. The other four style behavior properties are *tri-state*, meaning they can take the value |True| (on), |False| (off), or |None| (inherit)."
+msgstr ":attr:`priority` 属性接受整数值；其余四个样式行为属性均为 *三态* 属性，可以取值为 |True|\\ （开启）、\\ |False|\\ （关闭）或 |None|\\ （继承）。"
+
+#: ../../user/styles-using.rst:293
+msgid "Display a style in the style gallery"
+msgstr "在样式库中显示样式"
+
+#: ../../user/styles-using.rst:295
+msgid "The following code will cause the 'Body Text' paragraph style to appear first in the style gallery::"
+msgstr "以下代码会让 ``'Body Text'`` 段落样式排在样式库首位显示： ::"
+
+#: ../../user/styles-using.rst:307
+msgid "Remove a style from the style gallery"
+msgstr "从样式库中移除样式"
+
+#: ../../user/styles-using.rst:309
+msgid "This code will remove the 'Normal' paragraph style from the style gallery, but allow it to remain in the recommended list::"
+msgstr "以下代码会将 ``'Normal'`` 段落样式从样式库中移除，但仍保留在推荐列表中： ::"
+
+#: ../../user/styles-using.rst:319
+msgid "Working with Latent Styles"
+msgstr "使用潜在样式"
+
+#: ../../user/styles-using.rst:321
+msgid "See the :ref:`builtin_styles` and :ref:`latent_styles` sections in :ref:`understanding_styles` for a description of how latent styles define the behavioral properties of built-in styles that are not yet defined in the `styles.xml` part of a .docx file."
+msgstr "关于潜在样式如何为尚未写入 ``.docx`` 文件 ``styles.xml`` 部件中的内置样式定义行为属性，请参阅 :ref:`理解样式 <understanding_styles>` 中的 :ref:`内置样式 <builtin_styles>` 与 :ref:`潜在样式 <latent_styles>` 章节。"
+
+#: ../../user/styles-using.rst:327
+msgid "Access the latent styles in a document"
+msgstr "访问文档中的潜在样式"
+
+#: ../../user/styles-using.rst:329
+msgid "The latent styles in a document are accessed from the styles object::"
+msgstr "可通过样式集合对象访问文档中的潜在样式： ::"
+
+#: ../../user/styles-using.rst:334
+msgid "A |LatentStyles| object supports :meth:`len`, iteration, and dictionary-style access by style name::"
+msgstr "|LatentStyles| 对象支持 :meth:`len`\\ 、迭代遍历，以及按样式名称进行字典式访问： ::"
+
+#: ../../user/styles-using.rst:351
+msgid "Change latent style defaults"
+msgstr "修改潜在样式默认值"
+
+#: ../../user/styles-using.rst:353
+msgid "The |LatentStyles| object also provides access to the default behavioral properties for built-in styles in the current document. These defaults provide the value for any undefined attributes of the |_LatentStyle| definitions and to all behavioral properties of built-in styles having no explicit latent style definition. See the API documentation for the |LatentStyles| object for the complete set of available properties::"
+msgstr "|LatentStyles| 对象还提供了当前文档中内置样式的默认行为属性设置。这些默认值既用于补齐各 |_LatentStyle| 定义中未显式指定的属性，也适用于没有任何显式潜在样式定义的内置样式的所有行为属性。完整的可用属性列表请参阅 |LatentStyles| 对象的 API 文档： ::"
+
+#: ../../user/styles-using.rst:367
+msgid "Add a latent style definition"
+msgstr "添加潜在样式定义"
+
+#: ../../user/styles-using.rst:369
+msgid "A new latent style can be added using the :meth:`~.LatentStyles.add_latent_style` method on |LatentStyles|. This code adds a new latent style for the builtin style 'List Bullet', setting it to appear in the style gallery::"
+msgstr "可通过 |LatentStyles| 上的 :meth:`~.LatentStyles.add_latent_style` 方法添加新的潜在样式定义。以下代码为内置样式 ``'List Bullet'`` 添加一条潜在样式定义，并将其设为在样式库中显示： ::"
+
+#: ../../user/styles-using.rst:382
+msgid "Delete a latent style definition"
+msgstr "删除潜在样式定义"
+
+#: ../../user/styles-using.rst:384
+msgid "A latent style definition can be deleted by calling its :meth:`~.LatentStyle.delete` method::"
+msgstr "调用潜在样式定义对象的 :meth:`~.LatentStyle.delete` 方法即可将其删除： ::"

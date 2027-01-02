@@ -1,0 +1,333 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: 2027-01-03 00:35+0800\n"
+"Last-Translator: python-docx2 contributors\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../api/table.rst:5
+msgid "Table objects"
+msgstr "表格对象"
+
+#: ../../api/table.rst:7
+msgid "Table objects are constructed using the ``add_table()`` method on |Document|."
+msgstr "表格对象通过 |Document| 上的 ``add_table()`` 方法创建。"
+
+#: ../../api/table.rst:14
+msgid "|Table| objects"
+msgstr "|Table| 对象"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table:1
+msgid "Proxy class for a WordprocessingML ``<w:tbl>`` element."
+msgstr "WordprocessingML ``<w:tbl>`` 元素的代理类。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.add_column:1
+msgid "Return a |_Column| object of `width`, newly added rightmost to the table."
+msgstr "在表格最右侧新增一个宽度为 `width` 的列，并返回该 |_Column| 对象。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.add_row:1
+msgid "Return a |_Row| instance, newly added bottom-most to the table."
+msgstr "在表格最底部新增一行，并返回该 |_Row| 实例。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.alignment:1
+msgid "Read/write."
+msgstr "读写属性。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.alignment:3
+msgid "A member of :ref:`WdRowAlignment` or None, specifying the positioning of this table between the page margins. |None| if no setting is specified, causing the effective value to be inherited from the style hierarchy."
+msgstr ":ref:`WdRowAlignment` 的枚举成员或 None，指定此表格在页面左右页边距之间的对齐位置。若未指定设置则为 |None| ，此时实际生效的值从样式层级中继承。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.autofit:1
+msgid "|True| if column widths can be automatically adjusted to improve the fit of cell contents."
+msgstr "若允许自动调整列宽以适应单元格内容，则为 |True| 。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.autofit:4
+msgid "|False| if table layout is fixed. Column widths are adjusted in either case if total column width exceeds page width. Read/write boolean."
+msgstr "若采用固定表格布局，则为 |False| 。无论哪种情况，只要各列总宽度超出页面宽度，列宽都会被调整。读写布尔属性。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.cell:1
+msgid "|_Cell| at `row_idx`, `col_idx` intersection."
+msgstr "位于 `row_idx` 行与 `col_idx` 列交汇处的 |_Cell| 对象。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.cell:3
+msgid "(0, 0) is the top, left-most cell."
+msgstr "(0, 0) 表示左上角的单元格。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.column_cells:1
+msgid "Sequence of cells in the column at `column_idx` in this table."
+msgstr "此表格中索引为 `column_idx` 的列内的单元格序列。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.columns:1
+msgid "|_Columns| instance representing the sequence of columns in this table."
+msgstr "表示此表格中列序列的 |_Columns| 实例。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.row_cells:1
+msgid "DEPRECATED: Use `table.rows[row_idx].cells` instead."
+msgstr "已弃用：请改用 `table.rows[row_idx].cells` 。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.row_cells:3
+msgid "Sequence of cells in the row at `row_idx` in this table."
+msgstr "此表格中索引为 `row_idx` 的行内的单元格序列。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.rows:1
+msgid "|_Rows| instance containing the sequence of rows in this table."
+msgstr "包含此表格中行序列的 |_Rows| 实例。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.style:1
+msgid "|_TableStyle| object representing the style applied to this table."
+msgstr "表示应用于此表格的样式的 |_TableStyle| 对象。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.style:3
+msgid "Read/write. The default table style for the document (often `Normal Table`) is returned if the table has no directly-applied style. Assigning |None| to this property removes any directly-applied table style causing it to inherit the default table style of the document."
+msgstr "读写属性。如果表格未直接应用样式，则返回文档的默认表格样式（通常为 `Normal Table` ）。将此属性赋值为 |None| 会移除所有直接应用的表格样式，使其继承文档的默认表格样式。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.style:8
+msgid "Note that the style name of a table style differs slightly from that displayed in the user interface; a hyphen, if it appears, must be removed. For example, `Light Shading - Accent 1` becomes `Light Shading Accent 1`."
+msgstr "注意：表格样式的名称与用户界面中显示的名称略有差异——如果界面名称中带有连字符，必须将其去掉。例如 `Light Shading - Accent 1` 应写作 `Light Shading Accent 1` 。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.table_direction:1
+msgid "Member of :ref:`WdTableDirection` indicating cell-ordering direction."
+msgstr "表示单元格排列方向的 :ref:`WdTableDirection` 枚举成员。"
+
+#: ../../../src/docx/table.py:docstring of docx.table.Table.table_direction:3
+msgid "For example: `WD_TABLE_DIRECTION.LTR`. |None| indicates the value is inherited from the style hierarchy."
+msgstr "例如： `WD_TABLE_DIRECTION.LTR` 。 |None| 表示该值从样式层级中继承。"
+
+#: ../../api/table.rst:22
+msgid "|_Cell| objects"
+msgstr "|_Cell| 对象"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell:1
+msgid "Table cell."
+msgstr "表格单元格。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.add_paragraph:1
+msgid "Return a paragraph newly added to the end of the content in this cell."
+msgstr "在此单元格内容末尾新增一个段落并返回该段落。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.add_paragraph:3
+msgid "If present, `text` is added to the paragraph in a single run. If specified, the paragraph style `style` is applied. If `style` is not specified or is |None|, the result is as though the 'Normal' style was applied. Note that the formatting of text in a cell can be influenced by the table style. `text` can contain tab (``\\t``) characters, which are converted to the appropriate XML form for a tab. `text` can also include newline (``\\n``) or carriage return (``\\r``) characters, each of which is converted to a line break."
+msgstr "如果提供了 `text` ，则会将其置于单个文本片段中添加到段落内。如果指定了 `style` ，则应用该段落样式；若未指定或为 |None| ，效果等同于应用 'Normal'（正文）样式。注意单元格内文本的最终格式可能会受到表格样式的影响。 `text` 可以包含制表符（ ``\\t`` ），它们会被转换为对应的制表符 XML 元素； `text` 也可以包含换行符（ ``\\n`` ）或回车符（ ``\\r`` ），每个都会被转换为软回车换行符。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.add_table:1
+msgid "Return a table newly added to this cell after any existing cell content."
+msgstr "在此单元格现有内容之后新增一个嵌套表格并返回该表格。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.add_table:3
+msgid "The new table will have `rows` rows and `cols` columns."
+msgstr "新建的表格包含 `rows` 行和 `cols` 列。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.add_table:5
+msgid "An empty paragraph is added after the table because Word requires a paragraph element as the last element in every cell."
+msgstr "由于 Word 要求每个单元格的最后一个子元素必须是段落元素，因此会在新表格之后自动追加一个空段落。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.grid_span:1
+msgid "Number of layout-grid cells this cell spans horizontally."
+msgstr "此单元格在水平方向上跨越的布局网格列数。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.grid_span:3
+msgid "A \"normal\" cell has a grid-span of 1. A horizontally merged cell has a grid-span of 2 or more."
+msgstr "“常规”未合并单元格的网格跨度为 1；水平合并后的单元格其网格跨度为 2 或更大。"
+
+#: ../../../src/docx/table.py:docstring of docx.blkcntnr.BlockItemContainer.iter_inner_content:1
+msgid "Generate each `Paragraph` or `Table` in this container in document order."
+msgstr "按文档顺序逐个生成此容器中的 `Paragraph` 或 `Table` 对象。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.merge:1
+msgid "Return a merged cell created by spanning the rectangular region having this cell and `other_cell` as diagonal corners."
+msgstr "合并以此单元格和 `other_cell` 为对角顶点的矩形区域，并返回合并后的单元格。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.merge:4
+msgid "Raises |InvalidSpanError| if the cells do not define a rectangular region."
+msgstr "如果这两个单元格未能界定出一个合法的矩形区域，则抛出 |InvalidSpanError| 。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.paragraphs:1
+msgid "List of paragraphs in the cell."
+msgstr "单元格中的段落列表。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.paragraphs:3
+msgid "A table cell is required to contain at least one block-level element and end with a paragraph. By default, a new cell contains a single paragraph. Read-only"
+msgstr "表格单元格必须至少包含一个块级元素，并且必须以段落结尾。默认情况下，新建的单元格包含一个段落。只读。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.tables:1
+msgid "List of tables in the cell, in the order they appear."
+msgstr "单元格中的表格列表，按出现顺序排列。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.tables:3
+msgid "Read-only."
+msgstr "只读。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.text:1
+msgid "The entire contents of this cell as a string of text."
+msgstr "以纯文本字符串形式返回此单元格的全部内容。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.text:3
+msgid "Assigning a string to this property replaces all existing content with a single paragraph containing the assigned text in a single run."
+msgstr "向此属性赋值字符串会将单元格的现有全部内容替换为仅含一个文本片段的单个段落，其中存放所赋文本。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.vertical_alignment:1
+msgid "Member of :ref:`WdCellVerticalAlignment` or None."
+msgstr ":ref:`WdCellVerticalAlignment` 的枚举成员或 None。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.vertical_alignment:3
+msgid "A value of |None| indicates vertical alignment for this cell is inherited. Assigning |None| causes any explicitly defined vertical alignment to be removed, restoring inheritance."
+msgstr "值为 |None| 表示此单元格的垂直对齐方式由继承决定。赋值为 |None| 会移除已显式定义的垂直对齐方式，恢复继承。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Cell.width:1
+msgid "The width of this cell in EMU, or |None| if no explicit width is set."
+msgstr "此单元格的宽度（单位为 EMU）；若未显式设置宽度，则为 |None| 。"
+
+#: ../../api/table.rst:31
+msgid "|_Row| objects"
+msgstr "|_Row| 对象"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row:1
+msgid "Table row."
+msgstr "表格行。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.cells:1
+msgid "Sequence of |_Cell| instances corresponding to cells in this row."
+msgstr "与此行中各单元格对应的 |_Cell| 实例序列。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.cells:3
+msgid "Note that Word allows table rows to start later than the first column and end before the last column."
+msgstr "注意：Word 允许表格行从第一列之后才开始，也允许在最后一列之前提前结束。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.cells:6
+msgid "Only cells actually present are included in the return value."
+msgstr "返回值中仅包含实际存在的单元格。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.cells:7
+msgid "This implies the length of this cell sequence may differ between rows of the same table."
+msgstr "这意味着同一张表格中不同行的单元格序列长度可能并不相同。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.cells:8
+msgid "If you are reading the cells from each row to form a rectangular \"matrix\" data structure of the table cell values, you will need to account for empty leading and/or trailing layout-grid positions using `.grid_cols_before` and `.grid_cols_after`."
+msgstr "如果你要逐行读取单元格来构建表示表格数据的矩形“矩阵”数据结构，需要借助 `.grid_cols_before` 和 `.grid_cols_after` 来补齐行首和/或行尾空缺的布局网格位置。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.grid_cols_after:1
+msgid "Count of unpopulated grid-columns after the last cell in this row."
+msgstr "此行最后一个单元格之后未填充的网格列数量。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.grid_cols_after:3
+msgid "Word allows a row to \"end early\", meaning that one or more cells are not present at the end of that row."
+msgstr "Word 允许某一行“提前结束”，即该行末尾缺失一个或多个单元格。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.grid_cols_after:6
+msgid "Note these are not simply \"empty\" cells. The renderer reads this value and \"skips\" this many columns after drawing the last cell."
+msgstr "注意这些并非普通的“空白”单元格。渲染器会读取此数值，并在绘制完最后一个单元格后直接“跳过”相应数量的列。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.grid_cols_after:9
+msgid "Note this also implies that not all rows are guaranteed to have the same number of cells, e.g. `_Row.cells` could have length `n` for one row and `n - m` for the next row in the same table. Visually this appears as a column (at the beginning or end, not in the middle) with one or more cells missing."
+msgstr "这也意味着并非所有行都保证具有相同数量的单元格，例如同一张表格中某一行的 `_Row.cells` 长度为 `n` ，而下一行可能为 `n - m` 。在视觉上，这表现为首列或末列（不会在中间列）缺失了一个或多个单元格。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.grid_cols_before:1
+msgid "Count of unpopulated grid-columns before the first cell in this row."
+msgstr "此行第一个单元格之前未填充的网格列数量。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.grid_cols_before:3
+msgid "Word allows a row to \"start late\", meaning that one or more cells are not present at the beginning of that row."
+msgstr "Word 允许某一行“延后开始”，即该行开头缺失一个或多个单元格。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.grid_cols_before:6
+msgid "Note these are not simply \"empty\" cells. The renderer reads this value and skips forward to the table layout-grid position of the first cell in this row; the renderer \"skips\" this many columns before drawing the first cell."
+msgstr "注意这些并非普通的“空白”单元格。渲染器会读取此数值，直接跳到此行第一个单元格所在的表格布局网格位置——即在绘制第一个单元格前先“跳过”相应数量的列。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.grid_cols_before:10
+msgid "Note this also implies that not all rows are guaranteed to have the same number of cells, e.g. `_Row.cells` could have length `n` for one row and `n - m` for the next row in the same table."
+msgstr "这也意味着并非所有行都保证具有相同数量的单元格，例如同一张表格中某一行的 `_Row.cells` 长度为 `n` ，而下一行可能为 `n - m` 。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.height:1
+msgid "Return a |Length| object representing the height of this cell, or |None| if no explicit height is set."
+msgstr "返回表示此行高度的 |Length| 对象；若未显式设置行高，则返回 |None| 。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.height_rule:1
+msgid "Return the height rule of this cell as a member of the :ref:`WdRowHeightRule`."
+msgstr "以 :ref:`WdRowHeightRule` 枚举成员的形式返回此行的行高规则。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.height_rule:3
+msgid "This value is |None| if no explicit height_rule is set."
+msgstr "若未显式设置 height_rule，则此值为 |None| 。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.index:1
+msgid "Index of this row in its table, starting from zero."
+msgstr "此行在所属表格中的从零开始的索引。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.repeat_as_header:1
+msgid "Whether this row repeats as a header on subsequent pages."
+msgstr "此行是否在跨页后的后续页面顶部作为表头行重复显示。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.repeat_as_header:3
+msgid "``True`` enables repeating, ``False`` explicitly disables it, and ``None`` removes the direct setting."
+msgstr "``True`` 启用跨页重复表头， ``False`` 显式禁用， ``None`` 则移除直接设置。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Row.table:1
+msgid "Reference to the |Table| object this row belongs to."
+msgstr "对此行所属 |Table| 对象的引用。"
+
+#: ../../api/table.rst:38
+msgid "|_Column| objects"
+msgstr "|_Column| 对象"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Column:1
+msgid "Table column."
+msgstr "表格列。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Column.cells:1
+msgid "Sequence of |_Cell| instances corresponding to cells in this column."
+msgstr "与此列中各单元格对应的 |_Cell| 实例序列。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Column.index:1
+msgid "Index of this column in its table, starting from zero."
+msgstr "此列在所属表格中的从零开始的索引。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Column.table:1
+msgid "Reference to the |Table| object this column belongs to."
+msgstr "对此列所属 |Table| 对象的引用。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Column.width:1
+msgid "The width of this column in EMU, or |None| if no explicit width is set."
+msgstr "此列的宽度（单位为 EMU）；若未显式设置列宽，则为 |None| 。"
+
+#: ../../api/table.rst:45
+msgid "|_Rows| objects"
+msgstr "|_Rows| 对象"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Rows:1
+msgid "Sequence of |_Row| objects corresponding to the rows in a table."
+msgstr "与表格中各行对应的 |_Row| 对象序列。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Rows:3
+msgid "Supports ``len()``, iteration, indexed access, and slicing."
+msgstr "支持 ``len()`` 、迭代、按索引访问以及切片。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Rows.table:1
+msgid "Reference to the |Table| object this row collection belongs to."
+msgstr "对此行集合所属 |Table| 对象的引用。"
+
+#: ../../api/table.rst:52
+msgid "|_Columns| objects"
+msgstr "|_Columns| 对象"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Columns:1
+msgid "Sequence of |_Column| instances corresponding to the columns in a table."
+msgstr "与表格中各列对应的 |_Column| 实例序列。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Columns:3
+msgid "Supports ``len()``, iteration and indexed access."
+msgstr "支持 ``len()`` 、迭代以及按索引访问。"
+
+#: ../../../src/docx/table.py:docstring of docx.table._Columns.table:1
+msgid "Reference to the |Table| object this column collection belongs to."
+msgstr "对此列集合所属 |Table| 对象的引用。"

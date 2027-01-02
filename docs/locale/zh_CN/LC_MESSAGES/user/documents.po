@@ -1,0 +1,89 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../user/documents.rst:4
+msgid "Working with Documents"
+msgstr "使用文档"
+
+#: ../../user/documents.rst:6
+msgid "|docx| allows you to create new documents as well as make changes to existing ones. Actually, it only lets you make changes to existing documents; it's just that if you start with a document that doesn't have any content, it might feel at first like you're creating one from scratch."
+msgstr "|docx| 既可以创建新文档，也可以修改现有文档。确切地说，它其实只对现有文档进行修改；只不过当你从一份没有任何正文内容的文档开始时，乍看起来就像是从零创建新文档一样。"
+
+#: ../../user/documents.rst:11
+msgid "This characteristic is a powerful one. A lot of how a document looks is determined by the parts that are left when you delete all the content. Things like styles and page headers and footers are contained separately from the main content, allowing you to place a good deal of customization in your starting document that then appears in the document you produce."
+msgstr "这一特性非常实用。文档的很大一部分外观是由删空正文后仍保留下来的部分决定的。样式、页眉和页脚等内容与正文分开存储，因此你可以在起始文档中预先做好大量定制，最终生成的文档便会自然继承这些设置。"
+
+#: ../../user/documents.rst:17
+msgid "Let's walk through the steps to create a document one example at a time, starting with two of the main things you can do with a document, open it and save it."
+msgstr "下面我们通过示例逐步演示创建文档的过程，先从针对文档最核心的两项操作开始：打开文档与保存文档。"
+
+#: ../../user/documents.rst:23
+msgid "Opening a document"
+msgstr "打开文档"
+
+#: ../../user/documents.rst:25
+msgid "The simplest way to get started is to open a new document without specifying a file to open::"
+msgstr "最简单的入门方式是不指定文件路径，直接打开一份新文档： ::"
+
+#: ../../user/documents.rst:33
+msgid "This creates a new document from the built-in default template and saves it unchanged to a file named 'test.docx'. The so-called \"default template\" is actually just a Word file having no content, stored with the installed |docx| package. It's roughly the same as you get by picking the *Word Document* template after selecting Word's **File > New from Template...** menu item."
+msgstr "这会基于内置默认模板创建一份新文档，并将其原样保存为名为 ``test.docx`` 的文件。所谓的“默认模板”其实就是随已安装的 |docx| 包一同存放的一份不含正文内容的空白 Word 文件，大致相当于在 Word 菜单中选择 **文件 > 从模板新建...** 后挑选 *Word 文档* 模板所得到的结果。"
+
+#: ../../user/documents.rst:41
+msgid "REALLY opening a document"
+msgstr "真正打开现有文档"
+
+#: ../../user/documents.rst:43
+msgid "If you want more control over the final document, or if you want to change an existing document, you need to open one with a filename::"
+msgstr "如果你希望更精细地控制最终文档的外观，或者需要修改现有文档，就需要传入文件名来打开它： ::"
+
+#: ../../user/documents.rst:49
+msgid "Things to note:"
+msgstr "注意事项："
+
+#: ../../user/documents.rst:51
+msgid "You can open any Word 2007 or later file this way (.doc files from Word 2003 and earlier won't work). While you might not be able to manipulate all the contents yet, whatever is already in there will load and save just fine. The feature set is still being built out, so you can't add or change things like footnotes yet, but if the document has them |docx| leaves them intact when saving."
+msgstr "你可以通过这种方式打开任何 Word 2007 及更高版本的文件（Word 2003 及更早版本的 ``.doc`` 文件不受支持）。虽然目前还无法通过 API 操作所有类型的内容，但文档中已有的任何内容都能正常加载和保存。功能集仍在持续完善，例如目前还不能添加或修改脚注，但如果原文档中已经包含脚注，\\ |docx| 在保存时会将其原封不动地保留下来。"
+
+#: ../../user/documents.rst:58
+msgid "If you use the same filename to open and save the file, |docx| will obediently overwrite the original file without a peep. You'll want to make sure that's what you intend."
+msgstr "如果打开和保存时使用相同的文件名，\\ |docx| 会直接覆盖原文件而不发出任何提示，请务必确认这符合你的预期。"
+
+#: ../../user/documents.rst:64
+msgid "Opening a 'file-like' document"
+msgstr "打开“类文件”文档"
+
+#: ../../user/documents.rst:66
+msgid "|docx| can open a document from a so-called *file-like* object. It can also save to a file-like object. This can be handy when you want to get the source or target document over a network connection or from a database and don't want to (or aren't allowed to) interact with the file system. In practice this means you can pass an open binary file or :class:`io.BytesIO` stream object to open or save a document like so::"
+msgstr "|docx| 可以从所谓的 *类文件* 对象中打开文档，也可以将文档保存到类文件对象中。当你需要通过网络连接或从数据库获取源文档或输出目标文档，且不希望（或无权）读写本地文件系统时，这会非常方便。实际使用时，你可以传入已打开的二进制文件对象或 :class:`io.BytesIO` 流对象来打开或保存文档，如下所示： ::"
+
+#: ../../user/documents.rst:84
+msgid "The ``'rb'`` binary file mode is required across platforms so the underlying ZIP archive can be read as raw bytes."
+msgstr "在所有平台上都必须使用 ``'rb'`` 二进制文件模式，以便将底层的 ZIP 归档作为原始字节读取。"
+
+#: ../../user/documents.rst:89
+msgid "Batch-building large plain-text documents"
+msgstr "批量构建大型纯文本文档"
+
+#: ../../user/documents.rst:91
+msgid "When generating large documents with tens of thousands of plain-text paragraphs, |BulkDocumentBuilder| writes paragraph and run XML without per-paragraph proxy allocations (omit ``style`` when using the default paragraph style)::"
+msgstr "在生成包含数万个纯文本段落的大型文档时，\\ |BulkDocumentBuilder| 可直接写入段落与文本片段的 XML，从而避免逐段分配代理对象的开销（使用默认段落样式时应省略 ``style`` 参数）： ::"
+
+#: ../../user/documents.rst:108
+msgid "You can also wrap an existing template document via ``BulkDocumentBuilder(Document(\"template.docx\"))`` and continue editing ``builder.document`` with regular table, section, header, or style APIs before saving."
+msgstr "你也可以通过 ``BulkDocumentBuilder(Document(\"template.docx\"))`` 包装现有的模板文档，并在保存前继续使用常规的表格、节、页眉或样式 API 编辑 ``builder.document``\\ 。"

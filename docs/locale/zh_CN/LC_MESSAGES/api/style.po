@@ -1,0 +1,356 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: 2027-01-03 00:35+0800\n"
+"Last-Translator: python-docx2 contributors\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../api/style.rst:5
+msgid "Style-related objects"
+msgstr "样式相关对象"
+
+#: ../../api/style.rst:7
+msgid "A style is used to collect a set of formatting properties under a single name and apply those properties to a content object all at once. This promotes formatting consistency throughout a document and across related documents and allows formatting changes to be made globally by changing the definition in the appropriate style."
+msgstr "样式用于将一组格式属性归集在同一个名称下，并一次性应用到内容对象上。这不仅有助于保持单篇文档内部及多篇关联文档之间的格式一致性，还能通过修改对应样式的定义实现全局格式更新。"
+
+#: ../../api/style.rst:15
+msgid "|Styles| objects"
+msgstr "|Styles| 对象"
+
+#: ../../../src/docx/styles/styles.py:docstring of docx.styles.styles.Styles:1
+msgid "Provides access to the styles defined in a document."
+msgstr "提供对文档中已定义样式的访问。"
+
+#: ../../../src/docx/styles/styles.py:docstring of docx.styles.styles.Styles:3
+msgid "Accessed using the :attr:`.Document.styles` property. Supports ``len()``, iteration, and dictionary-style access by style name."
+msgstr "通过 :attr:`.Document.styles` 属性访问。支持 ``len()`` 、迭代以及按样式名称进行字典式访问。"
+
+#: ../../../src/docx/styles/styles.py:docstring of docx.styles.styles.Styles.add_style:1
+msgid "Return a newly added style object of `style_type` and identified by `name`."
+msgstr "新增并返回一个类型为 `style_type` 、由 `name` 标识的样式对象。"
+
+#: ../../../src/docx/styles/styles.py:docstring of docx.styles.styles.Styles.add_style:3
+msgid "A builtin style can be defined by passing True for the optional `builtin` argument."
+msgstr "向可选参数 `builtin` 传入 True 可定义内置样式。"
+
+#: ../../../src/docx/styles/styles.py:docstring of docx.styles.styles.Styles.default:1
+msgid "Return the default style for `style_type` or |None| if no default is defined for that type (not common)."
+msgstr "返回指定 `style_type` 的默认样式；若该类型未定义默认样式（少见），则返回 |None| 。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent.LatentStyles.element:1
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle.element:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.element:1
+#: ../../../src/docx/styles/styles.py:docstring of docx.styles.styles.Styles.element:1
+msgid "The lxml element proxied by this object."
+msgstr "此对象所代理的底层 lxml 元素。"
+
+#: ../../../src/docx/styles/styles.py:docstring of docx.styles.styles.Styles.latent_styles:1
+msgid "A |LatentStyles| object providing access to the default behaviors for latent styles and the collection of |_LatentStyle| objects that define overrides of those defaults for a particular named latent style."
+msgstr "提供对潜在样式默认行为的访问、以及对针对特定具名潜在样式覆盖这些默认行为的 |_LatentStyle| 对象集合的访问的 |LatentStyles| 对象。"
+
+#: ../../api/style.rst:27
+msgid "|BaseStyle| objects"
+msgstr "|BaseStyle| 对象"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle:1
+msgid "Base class for the various types of style object, paragraph, character, table, and numbering."
+msgstr "各类样式对象（段落样式、字符样式、表格样式和编号样式）的基类。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle:4
+msgid "These properties and methods are inherited by all style objects."
+msgstr "所有样式对象均继承以下属性和方法。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.builtin:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.builtin:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.builtin:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.builtin:1
+msgid "Read-only."
+msgstr "只读。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.builtin:3
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.builtin:3
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.builtin:3
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.builtin:3
+msgid "|True| if this style is a built-in style. |False| indicates it is a custom (user-defined) style. Note this value is based on the presence of a `customStyle` attribute in the XML, not on specific knowledge of which styles are built into Word."
+msgstr "若此样式为内置样式则为 |True| ，为 |False| 则表示它是自定义（用户定义）样式。注意：该值依据 XML 中是否存在 `customStyle` 属性判定，而非基于对 Word 内置样式清单的硬编码知识。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.delete:1
+msgid "Remove this style definition from the document."
+msgstr "从文档中移除此样式定义。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.delete:3
+msgid "Note that calling this method does not remove or change the style applied to any document content. Content items having the deleted style will be rendered using the default style, as is any content with a style not defined in the document."
+msgstr "注意：调用此方法不会移除或更改已应用到任何文档内容上的样式引用。与所有引用了未在文档中定义的样式的内容一样，应用了已删除样式的内容项将使用默认样式进行渲染。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.hidden:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.hidden:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.hidden:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.hidden:1
+msgid "|True| if display of this style in the style gallery and list of recommended styles is suppressed."
+msgstr "若禁止在样式库和推荐样式列表中显示此样式，则为 |True| 。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.hidden:4
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.hidden:4
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.hidden:4
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.hidden:4
+msgid "|False| otherwise. In order to be shown in the style gallery, this value must be |False| and :attr:`.quick_style` must be |True|."
+msgstr "否则为 |False| 。若要在样式库中显示，此属性值必须为 |False| 且 :attr:`.quick_style` 必须为 |True| 。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.locked:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.quick_style:4
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.locked:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.quick_style:4
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.locked:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.quick_style:4
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.locked:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.quick_style:4
+msgid "Read/write Boolean."
+msgstr "读写布尔属性。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.locked:3
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.locked:3
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.locked:3
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.locked:3
+msgid "|True| if this style is locked. A locked style does not appear in the styles panel or the style gallery and cannot be applied to document content. This behavior is only active when formatting protection is turned on for the document (via the Developer menu)."
+msgstr "若此样式已锁定则为 |True| 。锁定的样式不会出现在样式窗格或样式库中，也无法应用到文档内容上。该行为仅在为文档开启了格式保护（通过“开发工具”菜单）时生效。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.name:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.name:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.name:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.name:1
+msgid "The UI name of this style."
+msgstr "此样式在界面中显示的名称。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.priority:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.priority:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.priority:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.priority:1
+msgid "The integer sort key governing display sequence of this style in the Word UI."
+msgstr "控制此样式在 Word 界面中显示顺序的整数排序键。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.priority:3
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.priority:3
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.priority:3
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.priority:3
+msgid "|None| indicates no setting is defined, causing Word to use the default value of 0. Style name is used as a secondary sort key to resolve ordering of styles having the same priority value."
+msgstr "|None| 表示未定义该设置，此时 Word 使用默认值 0。对于具有相同优先级数值的多个样式，将以样式名称作为次要排序键来决定先后顺序。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.quick_style:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.quick_style:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.quick_style:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.quick_style:1
+msgid "|True| if this style should be displayed in the style gallery when :attr:`.hidden` is |False|."
+msgstr "当 :attr:`.hidden` 为 |False| 时，若此样式应显示在样式库中，则为 |True| 。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.type:1
+msgid "Member of :ref:`WdStyleType` corresponding to the type of this style, e.g. ``WD_STYLE_TYPE.PARAGRAPH``."
+msgstr "对应此样式类型的 :ref:`WdStyleType` 枚举成员，例如 ``WD_STYLE_TYPE.PARAGRAPH`` 。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.unhide_when_used:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.unhide_when_used:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.unhide_when_used:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.unhide_when_used:1
+msgid "|True| if an application should make this style visible the next time it is applied to content."
+msgstr "若应用程序应在下次将此样式应用到内容时取消其隐藏状态使其可见，则为 |True| 。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.BaseStyle.unhide_when_used:4
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.unhide_when_used:4
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.unhide_when_used:4
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.unhide_when_used:4
+msgid "False otherwise. Note that |docx| does not automatically unhide a style having |True| for this attribute when it is applied to content."
+msgstr "否则为 False。注意：当把此属性为 |True| 的样式应用到内容时， |docx| 不会自动取消该样式的隐藏状态。"
+
+#: ../../api/style.rst:39
+msgid "|CharacterStyle| objects"
+msgstr "|CharacterStyle| 对象"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle:1
+msgid "A character style."
+msgstr "字符样式。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle:3
+msgid "A character style is applied to a |Run| object and primarily provides character- level formatting via the |Font| object in its :attr:`.font` property."
+msgstr "字符样式应用于 |Run| 对象，主要通过其 :attr:`.font` 属性中的 |Font| 对象提供字符级格式。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.base_style:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.base_style:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.base_style:1
+msgid "Style object this style inherits from or |None| if this style is not based on another style."
+msgstr "此样式所继承的基样式对象；若此样式未基于其他样式，则为 |None| 。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.CharacterStyle.font:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.font:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.font:1
+msgid "The |Font| object providing access to the character formatting properties for this style, such as font name and size."
+msgstr "提供对此样式字符格式属性（如字体名称和字号）的访问的 |Font| 对象。"
+
+#: ../../api/style.rst:50
+msgid "|ParagraphStyle| objects"
+msgstr "|ParagraphStyle| 对象"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle:1
+msgid "A paragraph style."
+msgstr "段落样式。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle:3
+msgid "A paragraph style provides both character formatting and paragraph formatting such as indentation and line-spacing."
+msgstr "段落样式同时提供字符格式以及缩进、行距等段落格式。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.next_paragraph_style:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.next_paragraph_style:1
+msgid "|_ParagraphStyle| object representing the style to be applied automatically to a new paragraph inserted after a paragraph of this style."
+msgstr "表示在此样式的段落之后插入新段落时将自动应用的样式的 |_ParagraphStyle| 对象。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.next_paragraph_style:4
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.next_paragraph_style:4
+msgid "Returns self if no next paragraph style is defined. Assigning |None| or `self` removes the setting such that new paragraphs are created using this same style."
+msgstr "若未定义后续段落样式，则返回自身（self）。赋值为 |None| 或 `self` 会移除该设置，使后续新建段落继续沿用当前样式。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style.ParagraphStyle.paragraph_format:1
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle.paragraph_format:1
+msgid "The |ParagraphFormat| object providing access to the paragraph formatting properties for this style such as indentation."
+msgstr "提供对此样式段落格式属性（如缩进）的访问的 |ParagraphFormat| 对象。"
+
+#: ../../api/style.rst:61
+msgid "|_TableStyle| objects"
+msgstr "|_TableStyle| 对象"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle:1
+msgid "A table style."
+msgstr "表格样式。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._TableStyle:3
+msgid "A table style provides character and paragraph formatting for its contents as well as special table formatting properties."
+msgstr "表格样式为其内容提供字符和段落格式，以及专有的表格格式属性。"
+
+#: ../../api/style.rst:72
+msgid "|_NumberingStyle| objects"
+msgstr "|_NumberingStyle| 对象"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._NumberingStyle:1
+msgid "A numbering style."
+msgstr "编号样式。"
+
+#: ../../../src/docx/styles/style.py:docstring of docx.styles.style._NumberingStyle:3
+msgid "Not yet implemented."
+msgstr "尚未实现。"
+
+#: ../../api/style.rst:79
+msgid "|LatentStyles| objects"
+msgstr "|LatentStyles| 对象"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent.LatentStyles:1
+msgid "Provides access to the default behaviors for latent styles in this document and to the collection of |_LatentStyle| objects that define overrides of those defaults for a particular named latent style."
+msgstr "提供对此文档中潜在样式默认行为的访问，以及对针对特定具名潜在样式覆盖这些默认行为的 |_LatentStyle| 对象集合的访问。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent.LatentStyles.add_latent_style:1
+msgid "Return a newly added |_LatentStyle| object to override the inherited defaults defined in this latent styles object for the built-in style having `name`."
+msgstr "新增并返回一个 |_LatentStyle| 对象，用于为名称为 `name` 的内置样式覆盖此潜在样式集合对象中定义的继承默认值。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent.LatentStyles.default_priority:1
+msgid "Integer between 0 and 99 inclusive specifying the default sort order for latent styles in style lists and the style gallery."
+msgstr "0 到 99（含）之间的整数，用于指定潜在样式在样式列表和样式库中的默认排序优先级。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent.LatentStyles.default_priority:4
+msgid "|None| if no value is assigned, which causes Word to use the default value 99."
+msgstr "若未赋值则为 |None| ，此时 Word 使用默认值 99。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent.LatentStyles.default_to_hidden:1
+msgid "Boolean specifying whether the default behavior for latent styles is to be hidden."
+msgstr "布尔值，指定潜在样式的默认行为是否为隐藏。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent.LatentStyles.default_to_hidden:4
+msgid "A hidden style does not appear in the recommended list or in the style gallery."
+msgstr "隐藏样式不会出现在推荐列表或样式库中。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent.LatentStyles.default_to_locked:1
+msgid "Boolean specifying whether the default behavior for latent styles is to be locked."
+msgstr "布尔值，指定潜在样式的默认行为是否为锁定。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent.LatentStyles.default_to_locked:4
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle.locked:3
+msgid "A locked style does not appear in the styles panel or the style gallery and cannot be applied to document content. This behavior is only active when formatting protection is turned on for the document (via the Developer menu)."
+msgstr "锁定的样式不会出现在样式窗格或样式库中，也无法应用到文档内容上。该行为仅在为文档开启了格式保护（通过“开发工具”菜单）时生效。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent.LatentStyles.default_to_quick_style:1
+msgid "Boolean specifying whether the default behavior for latent styles is to appear in the style gallery when not hidden."
+msgstr "布尔值，指定潜在样式在未隐藏时的默认行为是否为显示在样式库中。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent.LatentStyles.default_to_unhide_when_used:1
+msgid "Boolean specifying whether the default behavior for latent styles is to be unhidden when first applied to content."
+msgstr "布尔值，指定潜在样式的默认行为是否为在首次应用到内容时取消隐藏。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent.LatentStyles.load_count:1
+msgid "Integer specifying the number of built-in styles to initialize to the defaults specified in this |LatentStyles| object."
+msgstr "整数，指定要按此 |LatentStyles| 对象中所设默认值进行初始化的内置样式数量。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent.LatentStyles.load_count:4
+msgid "|None| if there is no setting in the XML (very uncommon). The default Word 2011 template sets this value to 276, accounting for the built-in styles in Word 2010."
+msgstr "若 XML 中无此设置（极为少见），则为 |None| 。Word 2011 的默认模板将此值设为 276，对应 Word 2010 中的内置样式数量。"
+
+#: ../../api/style.rst:91
+msgid "|_LatentStyle| objects"
+msgstr "|_LatentStyle| 对象"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle:1
+msgid "Proxy for an `w:lsdException` element, which specifies display behaviors for a built-in style when no definition for that style is stored yet in the `styles.xml` part."
+msgstr "`w:lsdException` 元素的代理对象；当 `styles.xml` 部件中尚未存储某个内置样式的定义时，该元素用于指定该内置样式的界面显示行为。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle:5
+msgid "The values in this element override the defaults specified in the parent `w:latentStyles` element."
+msgstr "此元素中的各个设置值会覆盖父元素 `w:latentStyles` 中指定的默认值。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle.delete:1
+msgid "Remove this latent style definition such that the defaults defined in the containing |LatentStyles| object provide the effective value for each of its attributes."
+msgstr "移除此潜在样式例外定义，使其各项属性的实际生效值回退为所属 |LatentStyles| 对象中定义的默认值。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle.delete:5
+msgid "Attempting to access any attributes on this object after calling this method will raise |AttributeError|."
+msgstr "调用此方法后若尝试访问此对象的任何属性，都将抛出 |AttributeError| 。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle.hidden:1
+msgid "Tri-state value specifying whether this latent style should appear in the recommended list."
+msgstr "三态值，指定此潜在样式是否应从推荐列表中隐藏（不显示）。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle.hidden:4
+msgid "|None| indicates the effective value is inherited from the parent ``<w:latentStyles>`` element."
+msgstr "|None| 表示实际生效的值继承自父级 ``<w:latentStyles>`` 元素。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle.locked:1
+msgid "Tri-state value specifying whether this latent styles is locked."
+msgstr "三态值，指定此潜在样式是否已锁定。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle.name:1
+msgid "The name of the built-in style this exception applies to."
+msgstr "此潜在样式例外项所适用的内置样式名称。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle.priority:1
+msgid "The integer sort key for this latent style in the Word UI."
+msgstr "此潜在样式在 Word 界面中的整数排序键。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle.quick_style:1
+msgid "Tri-state value specifying whether this latent style should appear in the Word styles gallery when not hidden."
+msgstr "三态值，指定此潜在样式在未隐藏时是否应显示在 Word 样式库中。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle.quick_style:4
+msgid "|None| indicates the effective value should be inherited from the default values in its parent |LatentStyles| object."
+msgstr "|None| 表示实际生效的值应继承自父级 |LatentStyles| 对象中的默认值。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle.unhide_when_used:1
+msgid "Tri-state value specifying whether this style should have its :attr:`hidden` attribute set |False| the next time the style is applied to content."
+msgstr "三态值，指定下次将此样式应用到内容时是否应将其 :attr:`hidden` 属性设为 |False| 。"
+
+#: ../../../src/docx/styles/latent.py:docstring of docx.styles.latent._LatentStyle.unhide_when_used:4
+msgid "|None| indicates the effective value should be inherited from the default specified by its parent |LatentStyles| object."
+msgstr "|None| 表示实际生效的值应继承自父级 |LatentStyles| 对象所指定的默认值。"

@@ -1,0 +1,445 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/text/font.rst:3
+msgid "Font"
+msgstr "字体"
+
+#: ../../dev/analysis/features/text/font.rst:5
+msgid "Word supports a rich variety of character formatting. Character formatting can be applied at various levels in the *style hierarchy*. At the lowest level, it can be applied directly to a run of text content. Above that, it can be applied to character, paragraph and table styles. It can also be applied to an abstract numbering definition. At the highest levels it can be applied via a theme or document defaults."
+msgstr "Word 支持丰富多样的字符格式设置。字符格式可以在 *样式层级* 的多个级别上应用：在最底层，可直接应用于单个文本片段；往上一层，可应用于字符样式、段落样式和表格样式，也可应用于抽象编号定义；在最高层，则可通过主题或文档默认值统一应用。"
+
+#: ../../dev/analysis/features/text/font.rst:14
+msgid "Typeface name"
+msgstr "字型名称"
+
+#: ../../dev/analysis/features/text/font.rst:16
+msgid "Word allows multiple typefaces to be specified for character content in a single run. This allows different Unicode character ranges such as ASCII and Arabic to be used in a single run, each being rendered in the typeface specified for that range."
+msgstr "Word 允许为单个文本片段中的字符内容指定多种字型，从而支持在同一文本片段中混用 ASCII 与阿拉伯文等不同 Unicode 字符范围，并按各自范围所指定的字型进行渲染。"
+
+#: ../../dev/analysis/features/text/font.rst:21
+msgid "Up to eight distinct typefaces may be specified for a font. Four are used to specify a typeface for a distinct code point range. These are:"
+msgstr "一个字体对象最多可指定八种不同的字型属性，其中四个用于直接为不同的码位范围指定字型："
+
+#: ../../dev/analysis/features/text/font.rst:24
+msgid "`w:ascii` - used for the first 128 Unicode code points"
+msgstr "`w:ascii` —— 用于前 128 个 Unicode 码位"
+
+#: ../../dev/analysis/features/text/font.rst:25
+msgid "`w:cs` - used for complex script code points"
+msgstr "`w:cs` —— 用于复杂文种码位"
+
+#: ../../dev/analysis/features/text/font.rst:26
+msgid "`w:eastAsia` - used for East Asian code points"
+msgstr "`w:eastAsia` —— 用于东亚文种码位"
+
+#: ../../dev/analysis/features/text/font.rst:27
+msgid "`w:hAnsi` - standing for *high ANSI*, but effectively the catch-all for any code points not specified by one of the other three."
+msgstr "`w:hAnsi` —— 意为 *高位 ANSI（high ANSI）* ，实际上用作其余三个范围未涵盖的所有码位的兜底字型。"
+
+#: ../../dev/analysis/features/text/font.rst:30
+msgid "The other four, `w:asciiTheme`, `w:csTheme`, `w:eastAsiaTheme`, and `w:hAnsiTheme` are used to indirectly specify a theme-defined font. This allows the typeface to be set centrally in the document. These four attributes have lower precedence than the first four, so for example the value of `w:asciiTheme` is ignored if a `w:ascii` attribute is also present."
+msgstr "另外四个属性 `w:asciiTheme` 、 `w:csTheme` 、 `w:eastAsiaTheme` 和 `w:hAnsiTheme` 用于间接引用主题中定义的字体，从而支持在文档级别集中设置字型。这四个主题属性的优先级低于前四个直接字型属性；例如当同时存在 `w:ascii` 属性时， `w:asciiTheme` 的值会被忽略。"
+
+#: ../../dev/analysis/features/text/font.rst:36
+msgid "The typeface name used for a run is specified in the `w:rPr/w:rFonts` element. There are 8 attributes that in combination specify the typeface to be used."
+msgstr "文本片段所使用的字型名称在 `w:rPr/w:rFonts` 元素中指定，由上述 8 个属性共同决定实际使用的字型。"
+
+#: ../../dev/analysis/features/text/font.rst:41
+#: ../../dev/analysis/features/text/font.rst:115
+msgid "Protocol"
+msgstr "调用协议"
+
+#: ../../dev/analysis/features/text/font.rst:43
+msgid "Initially, only the base typeface name is supported by the API, using the :attr:`~.Font.name` property. Its value is the that of the `w:rFonts/@w:ascii` attribute or |None| if not present. Assignment to this property sets both the `w:ascii` and the `w:hAnsi` attribute to the assigned string or removes them both if |None| is assigned::"
+msgstr "初始阶段 API 仅通过 :attr:`~.Font.name` 属性支持基础字型名称。其返回值为 `w:rFonts/@w:ascii` 属性的值，若该属性不存在则返回 |None| 。向该属性赋值字符串时会同时将 `w:ascii` 和 `w:hAnsi` 属性设为该字符串；赋值为 |None| 时则会同时移除这两个属性： ::"
+
+#: ../../dev/analysis/features/text/font.rst:58
+msgid "Boolean run properties"
+msgstr "布尔型文本片段属性"
+
+#: ../../dev/analysis/features/text/font.rst:60
+msgid "Character formatting that is either on or off, such as bold, italic, and small caps. Certain of these properties are *toggle properties* that may cancel each other out if they appear more than once in the style hierarchy. See §17.7.3 for more details on toggle properties. They don't affect the API specified here."
+msgstr "只有开启或关闭两种状态的字符格式，例如加粗、斜体和小型大写字母。其中一部分属性属于 *切换属性（toggle properties）* ：如果在样式层级中多次出现，可能会相互抵消。关于切换属性的详情参见规范 §17.7.3，这并不影响此处规定的 API。"
+
+#: ../../dev/analysis/features/text/font.rst:66
+msgid "The following run properties are boolean (tri-state) properties:"
+msgstr "以下文本片段属性为布尔（三态）属性："
+
+#: ../../dev/analysis/features/text/font.rst:69
+#: ../../dev/analysis/features/text/font.rst:175
+msgid "element"
+msgstr "元素"
+
+#: ../../dev/analysis/features/text/font.rst:69
+#: ../../dev/analysis/features/text/font.rst:175
+msgid "spec"
+msgstr "规范章节"
+
+#: ../../dev/analysis/features/text/font.rst:69
+#: ../../dev/analysis/features/text/font.rst:175
+msgid "name"
+msgstr "名称"
+
+#: ../../dev/analysis/features/text/font.rst:71
+#: ../../dev/analysis/features/text/font.rst:177
+msgid "`<b/>`"
+msgstr "`<b/>`"
+
+#: ../../dev/analysis/features/text/font.rst:71
+#: ../../dev/analysis/features/text/font.rst:177
+msgid "§17.3.2.1"
+msgstr "§17.3.2.1"
+
+#: ../../dev/analysis/features/text/font.rst:71
+#: ../../dev/analysis/features/text/font.rst:177
+msgid "Bold"
+msgstr "加粗"
+
+#: ../../dev/analysis/features/text/font.rst:73
+#: ../../dev/analysis/features/text/font.rst:179
+msgid "`<bCs/>`"
+msgstr "`<bCs/>`"
+
+#: ../../dev/analysis/features/text/font.rst:73
+#: ../../dev/analysis/features/text/font.rst:179
+msgid "§17.3.2.2"
+msgstr "§17.3.2.2"
+
+#: ../../dev/analysis/features/text/font.rst:73
+#: ../../dev/analysis/features/text/font.rst:179
+msgid "Complex Script Bold"
+msgstr "复杂文种加粗"
+
+#: ../../dev/analysis/features/text/font.rst:75
+#: ../../dev/analysis/features/text/font.rst:181
+msgid "`<caps/>`"
+msgstr "`<caps/>`"
+
+#: ../../dev/analysis/features/text/font.rst:75
+#: ../../dev/analysis/features/text/font.rst:181
+msgid "§17.3.2.5"
+msgstr "§17.3.2.5"
+
+#: ../../dev/analysis/features/text/font.rst:75
+#: ../../dev/analysis/features/text/font.rst:181
+msgid "Display All Characters as Capital Letters"
+msgstr "全部字符显示为大写字母"
+
+#: ../../dev/analysis/features/text/font.rst:77
+msgid "`<cs/>`"
+msgstr "`<cs/>`"
+
+#: ../../dev/analysis/features/text/font.rst:77
+msgid "§17.3.2.7"
+msgstr "§17.3.2.7"
+
+#: ../../dev/analysis/features/text/font.rst:77
+msgid "Use Complex Script Formatting on Run"
+msgstr "对文本片段使用复杂文种格式"
+
+#: ../../dev/analysis/features/text/font.rst:79
+msgid "`<dstrike/>`"
+msgstr "`<dstrike/>`"
+
+#: ../../dev/analysis/features/text/font.rst:79
+msgid "§17.3.2.9"
+msgstr "§17.3.2.9"
+
+#: ../../dev/analysis/features/text/font.rst:79
+msgid "Double Strikethrough"
+msgstr "双删除线"
+
+#: ../../dev/analysis/features/text/font.rst:81
+#: ../../dev/analysis/features/text/font.rst:183
+msgid "`<emboss/>`"
+msgstr "`<emboss/>`"
+
+#: ../../dev/analysis/features/text/font.rst:81
+#: ../../dev/analysis/features/text/font.rst:183
+msgid "§17.3.2.13"
+msgstr "§17.3.2.13"
+
+#: ../../dev/analysis/features/text/font.rst:81
+#: ../../dev/analysis/features/text/font.rst:183
+msgid "Embossing"
+msgstr "阳文（浮雕）"
+
+#: ../../dev/analysis/features/text/font.rst:83
+#: ../../dev/analysis/features/text/font.rst:185
+msgid "`<i/>`"
+msgstr "`<i/>`"
+
+#: ../../dev/analysis/features/text/font.rst:83
+#: ../../dev/analysis/features/text/font.rst:185
+msgid "§17.3.2.16"
+msgstr "§17.3.2.16"
+
+#: ../../dev/analysis/features/text/font.rst:83
+#: ../../dev/analysis/features/text/font.rst:185
+msgid "Italics"
+msgstr "斜体"
+
+#: ../../dev/analysis/features/text/font.rst:85
+#: ../../dev/analysis/features/text/font.rst:187
+msgid "`<iCs/>`"
+msgstr "`<iCs/>`"
+
+#: ../../dev/analysis/features/text/font.rst:85
+#: ../../dev/analysis/features/text/font.rst:187
+msgid "§17.3.2.17"
+msgstr "§17.3.2.17"
+
+#: ../../dev/analysis/features/text/font.rst:85
+#: ../../dev/analysis/features/text/font.rst:187
+msgid "Complex Script Italics"
+msgstr "复杂文种斜体"
+
+#: ../../dev/analysis/features/text/font.rst:87
+#: ../../dev/analysis/features/text/font.rst:189
+msgid "`<imprint/>`"
+msgstr "`<imprint/>`"
+
+#: ../../dev/analysis/features/text/font.rst:87
+#: ../../dev/analysis/features/text/font.rst:189
+msgid "§17.3.2.18"
+msgstr "§17.3.2.18"
+
+#: ../../dev/analysis/features/text/font.rst:87
+#: ../../dev/analysis/features/text/font.rst:189
+msgid "Imprinting"
+msgstr "阴文（雕刻）"
+
+#: ../../dev/analysis/features/text/font.rst:89
+msgid "`<noProof/>`"
+msgstr "`<noProof/>`"
+
+#: ../../dev/analysis/features/text/font.rst:89
+msgid "§17.3.2.21"
+msgstr "§17.3.2.21"
+
+#: ../../dev/analysis/features/text/font.rst:89
+msgid "Do Not Check Spelling or Grammar"
+msgstr "不检查拼写或语法"
+
+#: ../../dev/analysis/features/text/font.rst:91
+msgid "`<oMath/>`"
+msgstr "`<oMath/>`"
+
+#: ../../dev/analysis/features/text/font.rst:91
+msgid "§17.3.2.22"
+msgstr "§17.3.2.22"
+
+#: ../../dev/analysis/features/text/font.rst:91
+msgid "Office Open XML Math"
+msgstr "Office Open XML 数学公式"
+
+#: ../../dev/analysis/features/text/font.rst:93
+#: ../../dev/analysis/features/text/font.rst:191
+msgid "`<outline/>`"
+msgstr "`<outline/>`"
+
+#: ../../dev/analysis/features/text/font.rst:93
+#: ../../dev/analysis/features/text/font.rst:191
+msgid "§17.3.2.23"
+msgstr "§17.3.2.23"
+
+#: ../../dev/analysis/features/text/font.rst:93
+#: ../../dev/analysis/features/text/font.rst:191
+msgid "Display Character Outline"
+msgstr "空心（显示字符轮廓）"
+
+#: ../../dev/analysis/features/text/font.rst:95
+msgid "`<rtl/>`"
+msgstr "`<rtl/>`"
+
+#: ../../dev/analysis/features/text/font.rst:95
+msgid "§17.3.2.30"
+msgstr "§17.3.2.30"
+
+#: ../../dev/analysis/features/text/font.rst:95
+msgid "Right To Left Text"
+msgstr "从右向左文本"
+
+#: ../../dev/analysis/features/text/font.rst:97
+#: ../../dev/analysis/features/text/font.rst:193
+msgid "`<shadow/>`"
+msgstr "`<shadow/>`"
+
+#: ../../dev/analysis/features/text/font.rst:97
+#: ../../dev/analysis/features/text/font.rst:193
+msgid "§17.3.2.31"
+msgstr "§17.3.2.31"
+
+#: ../../dev/analysis/features/text/font.rst:97
+#: ../../dev/analysis/features/text/font.rst:193
+msgid "Shadow"
+msgstr "阴影"
+
+#: ../../dev/analysis/features/text/font.rst:99
+#: ../../dev/analysis/features/text/font.rst:195
+msgid "`<smallCaps/>`"
+msgstr "`<smallCaps/>`"
+
+#: ../../dev/analysis/features/text/font.rst:99
+#: ../../dev/analysis/features/text/font.rst:195
+msgid "§17.3.2.33"
+msgstr "§17.3.2.33"
+
+#: ../../dev/analysis/features/text/font.rst:99
+#: ../../dev/analysis/features/text/font.rst:195
+msgid "Small Caps"
+msgstr "小型大写字母"
+
+#: ../../dev/analysis/features/text/font.rst:101
+msgid "`<snapToGrid/>`"
+msgstr "`<snapToGrid/>`"
+
+#: ../../dev/analysis/features/text/font.rst:101
+msgid "§17.3.2.34"
+msgstr "§17.3.2.34"
+
+#: ../../dev/analysis/features/text/font.rst:101
+msgid "Use Document Grid Settings For Inter- Character Spacing"
+msgstr "字符间距对齐到文档网格设置"
+
+#: ../../dev/analysis/features/text/font.rst:104
+msgid "`<specVanish/>`"
+msgstr "`<specVanish/>`"
+
+#: ../../dev/analysis/features/text/font.rst:104
+msgid "§17.3.2.36"
+msgstr "§17.3.2.36"
+
+#: ../../dev/analysis/features/text/font.rst:104
+msgid "Paragraph Mark is Always Hidden"
+msgstr "始终隐藏段落标记"
+
+#: ../../dev/analysis/features/text/font.rst:106
+#: ../../dev/analysis/features/text/font.rst:197
+msgid "`<strike/>`"
+msgstr "`<strike/>`"
+
+#: ../../dev/analysis/features/text/font.rst:106
+#: ../../dev/analysis/features/text/font.rst:197
+msgid "§17.3.2.37"
+msgstr "§17.3.2.37"
+
+#: ../../dev/analysis/features/text/font.rst:106
+#: ../../dev/analysis/features/text/font.rst:197
+msgid "Single Strikethrough"
+msgstr "单删除线"
+
+#: ../../dev/analysis/features/text/font.rst:108
+#: ../../dev/analysis/features/text/font.rst:199
+msgid "`<vanish/>`"
+msgstr "`<vanish/>`"
+
+#: ../../dev/analysis/features/text/font.rst:108
+#: ../../dev/analysis/features/text/font.rst:199
+msgid "§17.3.2.41"
+msgstr "§17.3.2.41"
+
+#: ../../dev/analysis/features/text/font.rst:108
+#: ../../dev/analysis/features/text/font.rst:199
+msgid "Hidden Text"
+msgstr "隐藏文字"
+
+#: ../../dev/analysis/features/text/font.rst:110
+msgid "`<webHidden/>`"
+msgstr "`<webHidden/>`"
+
+#: ../../dev/analysis/features/text/font.rst:110
+msgid "§17.3.2.44"
+msgstr "§17.3.2.44"
+
+#: ../../dev/analysis/features/text/font.rst:110
+msgid "Web Hidden Text"
+msgstr "Web 视图隐藏文字"
+
+#: ../../dev/analysis/features/text/font.rst:117
+msgid "At the API level, each of the boolean run properties is a read/write 'tri-state' property, having the possible values |True|, |False|, and |None|."
+msgstr "在 API 层面，每个布尔型文本片段属性都是可读写的“三态”属性，可能取值为 |True| 、 |False| 和 |None| 。"
+
+#: ../../dev/analysis/features/text/font.rst:120
+msgid "The following interactive session demonstrates the protocol for querying and applying run-level properties::"
+msgstr "以下交互式会话演示了查询和设置文本片段级属性的调用协议： ::"
+
+#: ../../dev/analysis/features/text/font.rst:136
+msgid "The semantics of the three values are as follows:"
+msgstr "三种取值的语义如下："
+
+#: ../../dev/analysis/features/text/font.rst:139
+msgid "value"
+msgstr "取值"
+
+#: ../../dev/analysis/features/text/font.rst:139
+msgid "meaning"
+msgstr "含义"
+
+#: ../../dev/analysis/features/text/font.rst:141
+msgid "True"
+msgstr "True"
+
+#: ../../dev/analysis/features/text/font.rst:141
+msgid "The effective value of the property is unconditionally `on`. Contrary settings in the style hierarchy have no effect."
+msgstr "该属性的有效值无条件为 `on` （开启），样式层级中与之相反的设置不会生效。"
+
+#: ../../dev/analysis/features/text/font.rst:144
+msgid "False"
+msgstr "False"
+
+#: ../../dev/analysis/features/text/font.rst:144
+msgid "The effective value of the property is unconditionally `off`. Contrary settings in the style hierarchy have no effect."
+msgstr "该属性的有效值无条件为 `off` （关闭），样式层级中与之相反的设置不会生效。"
+
+#: ../../dev/analysis/features/text/font.rst:147
+msgid "None"
+msgstr "None"
+
+#: ../../dev/analysis/features/text/font.rst:147
+msgid "The element is not present. The effective value is inherited from the style hierarchy. If no value for this property is present in the style hierarchy, the effective value is `off`."
+msgstr "对应 XML 元素不存在，有效值从样式层级中继承；若样式层级中均未指定该属性值，则有效值为 `off` （关闭）。"
+
+#: ../../dev/analysis/features/text/font.rst:155
+msgid "Toggle properties"
+msgstr "切换属性"
+
+#: ../../dev/analysis/features/text/font.rst:157
+msgid "Certain of the boolean run properties are *toggle properties*. A toggle property is one that behaves like a `toggle` at certain places in the style hierarchy. Toggle here means that setting the property on has the effect of reversing the prior setting rather than unconditionally setting the property on."
+msgstr "部分布尔型文本片段属性属于 *切换属性* 。切换属性是指在样式层级的特定位置上表现为 `toggle` （翻转开关）行为的属性：此处的“切换”意味着将该属性设为开启时，实际效果是反转上层已有的开关状态，而非无条件开启。"
+
+#: ../../dev/analysis/features/text/font.rst:163
+msgid "This behavior allows these properties to be overridden (turned off) in inheriting styles. For example, consider a character style `emphasized` that sets bold on. Another style, `strong` inherits from `emphasized`, but should display in italic rather than bold. Setting bold off has no effect because it is overridden by the bold in `strong` (I think). Because bold is a toggle property, setting bold on in `emphasized` causes its value to be toggled, to False, achieving the desired effect. See §17.7.3 for more details on toggle properties."
+msgstr "这种机制使得子样式在继承时能够覆盖（关闭）这些属性。例如，假设某个基础字符样式开启了加粗，另一个继承自它的子样式需要显示为斜体而非加粗；由于加粗是切换属性，在子样式中再次开启加粗即可将其状态翻转为 False，从而达到关闭加粗的效果。关于切换属性的更多细节参见规范 §17.7.3。"
+
+#: ../../dev/analysis/features/text/font.rst:172
+msgid "The following run properties are toggle properties:"
+msgstr "以下文本片段属性属于切换属性："
+
+#: ../../dev/analysis/features/text/font.rst:204
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/text/font.rst:225
+msgid "Schema excerpt"
+msgstr "Schema 摘录"
+
+#: ../../dev/analysis/features/text/font.rst:229
+msgid "It appears the run properties may appear in any order and may appear multiple times each. Not sure what the semantics of that would be or why one would want to do it, but something to note. Word seems to place them in the order below when it writes the file.::"
+msgstr "看起来文本片段属性可以按任意顺序出现，且每个属性均可重复出现多次。目前尚不清楚重复出现时的语义和用途，但值得留心。Word 在写出文件时似乎会按如下顺序排列这些属性： ::"

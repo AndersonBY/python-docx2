@@ -1,0 +1,165 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/header.rst:4
+msgid "Header and Footer"
+msgstr "页眉与页脚"
+
+#: ../../dev/analysis/features/header.rst:6
+msgid "In a WordprocessingML document, a page header is text that is separated from the main body of text and appears at the top of a printed page. The page headers in a document are often the same from page to page, with only small differences in content, such as a section title or page number. Such a header is also known as a running head."
+msgstr "在 WordprocessingML 文档中，页面页眉是独立于正文之外、出现在打印页面顶部的文本。文档各页的页眉通常保持一致，仅在章节标题或页码等局部内容上有所差异；这种页眉也称为栏外标题（running head）。"
+
+#: ../../dev/analysis/features/header.rst:11
+msgid "A page footer is analogous in every way to a page header except that it appears at the bottom of a page. It should not be confused with a footnote, which is not uniform between pages. For brevity's sake, the term `header` is often used here to refer to what may be either a header or footer object, trusting the reader to understand its applicability to both object types."
+msgstr "页面页脚除了出现在页面底部之外，其余各方面均与页面页眉一致。请勿将其与各页内容不统一的脚注混淆。为简明起见，本文常用 `header` （页眉）统指页眉或页脚对象，读者可将其说明推广至这两种对象类型。"
+
+#: ../../dev/analysis/features/header.rst:17
+msgid "In book-printed documents, where pages are printed on both sides, when opened, the front or `recto` side of each page appears to the right of the bound edge and the back or `verso` side of each page appears on the left. The first printed page receives the page-number \"1\", and is always a recto page. Because pages are numbered consecutively, each recto page receives an `odd` page number and each verso page receives an `even` page number."
+msgstr "在双面印刷的书籍文档中，翻开书页时，纸张的正面（即右页 `recto` ）位于装订线右侧，背面（即左页 `verso` ）位于装订线左侧。第一页印刷页码为“1”，始终是右页。由于页码连续编号，所有右页均为 `odd` （奇数）页码，所有左页均为 `even` （偶数）页码。"
+
+#: ../../dev/analysis/features/header.rst:24
+msgid "The header appearing on a recto page often differs from that on a verso page. Supporting this difference gives rise to the option to have an even-page header that differs from the default odd-page header in a document. This \"both odd-and-even headers\" option is applied at the document level and affects all sections of the document."
+msgstr "右页上的页眉往往与左页不同。为支持这一差异，文档提供了使偶数页页眉不同于默认奇数页页眉的选项。该“奇偶页不同”选项作用于文档级别，影响文档中的所有节。"
+
+#: ../../dev/analysis/features/header.rst:29
+msgid "The header appearing on the first page of a section (e.g. a chapter) may differ from that appearing on subsequent pages. Supporting this difference gives rise to the option to set a distinct first-page header. This \"different first-page-header\" option is applied at the section level and may differ from section-to-section in the document."
+msgstr "一节（例如一章）首页上的页眉也可能与后续页面不同。为支持这一差异，提供了单独设置首页页眉的选项。该“首页不同”选项作用于节级别，文档中各个节可以分别独立配置。"
+
+#: ../../dev/analysis/features/header.rst:34
+msgid "In WordprocessingML, a header or footer appears within the margin area of a page. With a few exceptions, a header or footer may contain all the types of content that can appear in the main body, including text and images. Each header and footer has access to the styles defined in ``/word/styles.xml``."
+msgstr "在 WordprocessingML 中，页眉或页脚位于页面的页边距区域内。除少数例外情况外，页眉或页脚可以包含正文中能够出现的所有内容类型（包括文本和图像）。每个页眉和页脚均可使用 ``/word/styles.xml`` 中定义的样式。"
+
+#: ../../dev/analysis/features/header.rst:39
+msgid "Each section has its own set of headers and footers, although a section can be configured to \"inherit\" headers and footers from the prior section. Each section can have three header definitions, the default header, even header, and first page header. When different even/odd headers are not enabled, the default header appears on both even and odd numbered pages. If even/odd headers are enabled, the default header is used for odd pages. A corresponding set of three footer definitions are also possible. All header/footer definitions are optional."
+msgstr "每一节都有自己的一组页眉和页脚，也可以配置为从上一节“继承”页眉和页脚。每一节最多可以有三种页眉定义：默认页眉、偶数页页眉和首页页眉。未启用奇偶页不同页眉时，默认页眉同时显示在奇数页和偶数页上；启用奇偶页不同页眉时，默认页眉用于奇数页。页脚同样有与之对应的三种定义。所有页眉和页脚定义均为可选项。"
+
+#: ../../dev/analysis/features/header.rst:49
+msgid "Open Questions"
+msgstr "待确认问题"
+
+#: ../../dev/analysis/features/header.rst:51
+msgid "What about a continuous section break? What is the header/footer behavior there?"
+msgstr "连续分节符的情况如何？此时页眉和页脚的行为是怎样的？"
+
+#: ../../dev/analysis/features/header.rst:55
+msgid "Candidate Protocol"
+msgstr "候选协议"
+
+#: ../../dev/analysis/features/header.rst:57
+msgid "Every section has a header; it is never None::"
+msgstr "每一节都有一个页眉对象，绝不为 None： ::"
+
+#: ../../dev/analysis/features/header.rst:64
+msgid "There are three header properties on |Section|: `.header`, `.even_page_header`, and `.first_page_header`. All header objects share the same properties and methods. There are three corresponding properties for the footers."
+msgstr "|Section| 上有三个页眉属性： `.header` 、 `.even_page_header` 和 `.first_page_header` 。所有页眉对象共享相同的属性与方法。页脚也同样有三个对应属性。"
+
+#: ../../dev/analysis/features/header.rst:69
+msgid "Header is a subclass of |BlockItemContainer|, from which it inherits the same content editing capabilities as |Document|, such as `.add_paragraph()`."
+msgstr "页眉类是 |BlockItemContainer| 的子类，从中继承了与 |Document| 相同的内容编辑能力，例如 `.add_paragraph()` 。"
+
+#: ../../dev/analysis/features/header.rst:72
+msgid "If the `w:headerReference` element for a header is not present, the definition for that header is \"inherited\" from the prior section. This action is recursive, such that, for example, the header definition from the first section could be applied to the third section. A header that inherits its definition is said to be \"linked to previous\". Perhaps counterintuitively, a header for the first section can be \"linked to previous\", even though no previous section exists. The `.is_linked_to_previous` property is simply a test for the existence of a header definition in the current section::"
+msgstr "如果某个页眉对应的 `w:headerReference` 元素不存在，该页眉的定义就会从上一节“继承”。这种继承是递归的，例如第一节的页眉定义可以一直传递应用到第三节。继承上一节定义的页眉称为“链接到前一节（linked to previous）”。也许有些反直觉，第一节的页眉也可以处于“链接到前一节”状态，尽管它前面并没有上一节。 `.is_linked_to_previous` 属性本质上只是检测当前节中是否存在该页眉的独立定义： ::"
+
+#: ../../dev/analysis/features/header.rst:84
+msgid "Editing operations transparently operate on the source header, the one in the first prior section having a header of that type (when one is not present in the current section). If no prior sections have a header, one is created in the first section of the document on the first constructive edit call::"
+msgstr "当当前节不存在对应页眉定义时，编辑操作会透明地作用于源页眉——即向前查找第一个拥有该类型页眉定义的节中的页眉。如果前面所有节都没有该类型页眉，则在首次执行构造性编辑调用时会在文档第一节中创建一个： ::"
+
+#: ../../dev/analysis/features/header.rst:96
+msgid "Assigning False to `.is_linked_to_previous` creates a blank header for that section when one does not already exist::"
+msgstr "向 `.is_linked_to_previous` 赋值 False 时，若该节尚无独立页眉，则会为其创建一个空白页眉： ::"
+
+#: ../../dev/analysis/features/header.rst:105
+msgid "Conversely, an existing header is deleted from a section by assigning True to `.is_linked_to_previous`::"
+msgstr "反之，向 `.is_linked_to_previous` 赋值 True 会从该节中删除现有的独立页眉定义： ::"
+
+#: ../../dev/analysis/features/header.rst:114
+msgid "The document settings object has a read/write `.odd_and_even_pages_header_footer` property that indicates verso and recto pages will have a different header. Any existing even page header definitions are preserved when `.odd_and_even_pages_header_footer` is False; they are simply not rendered by Word. Assigning `True` to `.odd_and_even_pages_header_footer` does not automatically create new even header definitions::"
+msgstr "文档设置对象具有可读写的 `.odd_and_even_pages_header_footer` 属性，用于指示左页（偶数页）和右页（奇数页）是否使用不同页眉。当 `.odd_and_even_pages_header_footer` 为 False 时，已有的偶数页页眉定义仍会保留，只是 Word 不会渲染它们。将 `.odd_and_even_pages_header_footer` 赋值为 `True` 并不会自动新建偶数页页眉定义： ::"
+
+#: ../../dev/analysis/features/header.rst:127
+msgid "`Section` has a read/write `.different_first_page_header_footer` property that indicates whether the first page of the section should have a distinct header. Assigning `True` to `.different_first_page_header_footer` does not automatically create a new first page header definition::"
+msgstr "`Section` 具有可读写的 `.different_first_page_header_footer` 属性，用于指示该节首页是否使用独立页眉。将 `.different_first_page_header_footer` 赋值为 `True` 不会自动新建首页页眉定义： ::"
+
+#: ../../dev/analysis/features/header.rst:142
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/header.rst:146
+msgid "There are seven different permutations of headers:"
+msgstr "页眉配置共有以下几种典型组合情形："
+
+#: ../../dev/analysis/features/header.rst:148
+msgid "The same header on all pages of the document::"
+msgstr "文档所有页面使用相同页眉： ::"
+
+#: ../../dev/analysis/features/header.rst:156
+msgid "Only an odd header. The section is exactly the same as above but `settings.xml` has the the `<w:evenAndOddHeaders>` property::"
+msgstr "仅奇数页有页眉。节定义与上例完全相同，但 `settings.xml` 中带有 `<w:evenAndOddHeaders>` 属性： ::"
+
+#: ../../dev/analysis/features/header.rst:165
+msgid "Different even and odd headers::"
+msgstr "奇偶页页眉不同： ::"
+
+#: ../../dev/analysis/features/header.rst:173
+msgid "Distinct first page header, subsequent pages all have the same header::"
+msgstr "首页页眉独立，后续页面均使用相同页眉： ::"
+
+#: ../../dev/analysis/features/header.rst:182
+msgid "Distinct first, even, and odd page headers::"
+msgstr "首页、偶数页与奇数页页眉各自独立： ::"
+
+#: ../../dev/analysis/features/header.rst:192
+msgid "A header part::"
+msgstr "页眉部件： ::"
+
+#: ../../dev/analysis/features/header.rst:207
+msgid "Word Behavior"
+msgstr "Word 行为"
+
+#: ../../dev/analysis/features/header.rst:209
+msgid "When you turn off even/odd headers, Word sets the value of `w:evenAndOddHeaders` to 0, but does not actually remove the even header."
+msgstr "关闭奇偶页不同页眉时，Word 会将 `w:evenAndOddHeaders` 的值设为 0，但并不会实际删除偶数页页眉。"
+
+#: ../../dev/analysis/features/header.rst:212
+msgid "When you turn off first page header, Word sets the value of `w:titlePg` to 0, but does not actually remove the even header."
+msgstr "关闭首页不同页眉时，Word 会将 `w:titlePg` 的值设为 0，但并不会实际删除已有的页眉定义。"
+
+#: ../../dev/analysis/features/header.rst:215
+msgid "Word will load a file with an even page header but no odd page header."
+msgstr "对于只有偶数页页眉而没有奇数页页眉的文件，Word 也能正常加载。"
+
+#: ../../dev/analysis/features/header.rst:219
+msgid "MS API"
+msgstr "MS API"
+
+#: ../../dev/analysis/features/header.rst:223
+msgid "WdHeaderFooterIndex Enumeration::"
+msgstr "WdHeaderFooterIndex 枚举： ::"
+
+#: ../../dev/analysis/features/header.rst:229
+msgid "Create footer in MS API::"
+msgstr "在 MS API 中创建页脚： ::"
+
+#: ../../dev/analysis/features/header.rst:236
+msgid "PageSetup object::"
+msgstr "PageSetup 对象： ::"
+
+#: ../../dev/analysis/features/header.rst:243
+msgid "Schema Excerpt"
+msgstr "Schema 摘录"

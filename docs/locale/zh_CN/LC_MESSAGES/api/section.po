@@ -1,0 +1,293 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: 2027-01-03 00:35+0800\n"
+"Last-Translator: python-docx2 contributors\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../api/section.rst:6
+msgid "Section objects"
+msgstr "节对象"
+
+#: ../../api/section.rst:8
+msgid "Provides access to section properties such as margins and page orientation."
+msgstr "提供对页边距、纸张方向等节属性的访问。"
+
+#: ../../api/section.rst:12
+msgid "|Sections| objects"
+msgstr "|Sections| 对象"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Sections:1
+msgid "Sequence of |Section| objects corresponding to the sections in the document."
+msgstr "与文档中各个节一一对应的 |Section| 对象序列。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Sections:3
+msgid "Supports ``len()``, iteration, and indexed access."
+msgstr "支持 ``len()`` 、迭代以及按索引访问。"
+
+#: ../../api/section.rst:21
+msgid "|Section| objects"
+msgstr "|Section| 对象"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section:1
+msgid "Document section, providing access to section and page setup settings."
+msgstr "文档中的节，提供对分节属性及页面设置的访问。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section:3
+msgid "Also provides access to headers and footers."
+msgstr "同时提供对页眉和页脚的访问。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.bottom_margin:1
+msgid "Read/write. Bottom margin for pages in this section, in EMU."
+msgstr "读写属性。本节页面的下边距，单位为英制公制单位（EMU）。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.bottom_margin:3
+msgid "`None` when no bottom margin has been specified. Assigning |None| removes any bottom-margin setting."
+msgstr "未指定下边距时为 `None` 。赋值为 |None| 会移除下边距设置。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.column_count:1
+msgid "Number of text columns in this section. Read/write, minimum value is 1."
+msgstr "本节的正文分栏数。读写属性，最小值为 1。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.column_separator:1
+msgid "True when a vertical separator line is drawn between text columns."
+msgstr "在正文分栏之间绘制垂直分隔线时为 True。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.column_spacing:1
+msgid "Spacing between text columns, in EMU, or None when unspecified."
+msgstr "正文各栏之间的间距（单位为 EMU）；未指定时为 None。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.different_first_page_header_footer:1
+msgid "True if this section displays a distinct first-page header and footer."
+msgstr "若本节启用首页不同的独立页眉和页脚，则为 True。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.different_first_page_header_footer:3
+msgid "Read/write. The definition of the first-page header and footer are accessed using :attr:`.first_page_header` and :attr:`.first_page_footer` respectively."
+msgstr "读写属性。首页页眉和首页页脚的定义分别通过 :attr:`.first_page_header` 和 :attr:`.first_page_footer` 访问。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.even_page_footer:1
+msgid "|_Footer| object defining footer content for even pages."
+msgstr "定义偶数页页脚内容的 |_Footer| 对象。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.even_page_footer:3
+msgid "The content of this footer definition is ignored unless the document setting :attr:`~.Settings.odd_and_even_pages_header_footer` is set True."
+msgstr "除非文档设置 :attr:`~.Settings.odd_and_even_pages_header_footer` 设为 True，否则此页脚定义的内容会被忽略。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.even_page_header:1
+msgid "|_Header| object defining header content for even pages."
+msgstr "定义偶数页页眉内容的 |_Header| 对象。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.even_page_header:3
+msgid "The content of this header definition is ignored unless the document setting :attr:`~.Settings.odd_and_even_pages_header_footer` is set True."
+msgstr "除非文档设置 :attr:`~.Settings.odd_and_even_pages_header_footer` 设为 True，否则此页眉定义的内容会被忽略。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.first_page_footer:1
+msgid "|_Footer| object defining footer content for the first page of this section."
+msgstr "定义本节首页页脚内容的 |_Footer| 对象。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.first_page_footer:3
+msgid "The content of this footer definition is ignored unless the property :attr:`.different_first_page_header_footer` is set True."
+msgstr "除非属性 :attr:`.different_first_page_header_footer` 设为 True，否则此页脚定义的内容会被忽略。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.first_page_header:1
+msgid "|_Header| object defining header content for the first page of this section."
+msgstr "定义本节首页页眉内容的 |_Header| 对象。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.first_page_header:3
+msgid "The content of this header definition is ignored unless the property :attr:`.different_first_page_header_footer` is set True."
+msgstr "除非属性 :attr:`.different_first_page_header_footer` 设为 True，否则此页眉定义的内容会被忽略。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.footer:1
+msgid "|_Footer| object representing default page footer for this section."
+msgstr "表示本节默认页脚的 |_Footer| 对象。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.footer:3
+msgid "The default footer is used for odd-numbered pages when separate odd/even footers are enabled. It is used for both odd and even-numbered pages otherwise."
+msgstr "启用奇偶页不同页脚时，默认页脚用于奇数页；否则同时用于奇数页和偶数页。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.footer_distance:1
+msgid "Distance from bottom edge of page to bottom edge of the footer."
+msgstr "页面底边到页脚底边的距离。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.footer_distance:3
+msgid "Read/write. |None| if no setting is present in the XML."
+msgstr "读写属性。若 XML 中未包含该设置，则为 |None| 。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.gutter:1
+msgid "|Length| object representing page gutter size in English Metric Units."
+msgstr "以英制公制单位（EMU）表示页面装订线宽度的 |Length| 对象。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.gutter:3
+msgid "Read/write. The page gutter is extra spacing added to the `inner` margin to ensure even margins after page binding. Generally only used in book-bound documents with double-sided and facing pages."
+msgstr "读写属性。页面装订线是附加在 `inner` （内侧）页边距上的额外留白，用以确保装订后两侧页边距均匀，通常仅用于双面打印并对页装订的书册文档。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.gutter:7
+msgid "This setting applies to all pages in this section."
+msgstr "此设置适用于本节中的所有页面。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.header:1
+msgid "|_Header| object representing default page header for this section."
+msgstr "表示本节默认页眉的 |_Header| 对象。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.header:3
+msgid "The default header is used for odd-numbered pages when separate odd/even headers are enabled. It is used for both odd and even-numbered pages otherwise."
+msgstr "启用奇偶页不同页眉时，默认页眉用于奇数页；否则同时用于奇数页和偶数页。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.header_distance:1
+msgid "Distance from top edge of page to top edge of header."
+msgstr "页面顶边到页眉顶边的距离。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.header_distance:3
+msgid "Read/write. |None| if no setting is present in the XML. Assigning |None| causes default value to be used."
+msgstr "读写属性。若 XML 中未包含该设置，则为 |None| 。赋值为 |None| 将恢复使用默认值。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.iter_inner_content:1
+msgid "Generate each Paragraph or Table object in this `section`."
+msgstr "逐个生成此 `section` 中的 Paragraph 或 Table 对象。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.iter_inner_content:3
+msgid "Items appear in document order."
+msgstr "各元素按文档顺序生成。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.left_margin:1
+msgid "|Length| object representing the left margin for all pages in this section in English Metric Units."
+msgstr "以英制公制单位（EMU）表示本节所有页面左边距的 |Length| 对象。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.orientation:1
+msgid ":ref:`WdOrientation` member specifying page orientation for this section."
+msgstr "指定本节纸张方向的 :ref:`WdOrientation` 枚举成员。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.orientation:3
+msgid "One of ``WD_ORIENT.PORTRAIT`` or ``WD_ORIENT.LANDSCAPE``."
+msgstr "取值为 ``WD_ORIENT.PORTRAIT`` 或 ``WD_ORIENT.LANDSCAPE`` 之一。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.page_height:1
+msgid "Total page height used for this section."
+msgstr "本节所使用的页面总高度。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.page_height:3
+msgid "This value is inclusive of all edge spacing values such as margins."
+msgstr "此数值包含页边距等所有边缘留白。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.page_height:5
+msgid "Page orientation is taken into account, so for example, its expected value would be ``Inches(8.5)`` for letter-sized paper when orientation is landscape."
+msgstr "该值会计入纸张方向的影响；例如对于横向排版的 Letter 规格纸张，其预期值为 ``Inches(8.5)`` 。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.page_width:1
+msgid "Total page width used for this section."
+msgstr "本节所使用的页面总宽度。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.page_width:3
+msgid "This value is like \"paper size\" and includes all edge spacing values such as margins."
+msgstr "此数值相当于“纸张尺寸”，包含页边距等所有边缘留白。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.page_width:6
+msgid "Page orientation is taken into account, so for example, its expected value would be ``Inches(11)`` for letter-sized paper when orientation is landscape."
+msgstr "该值会计入纸张方向的影响；例如对于横向排版的 Letter 规格纸张，其预期值为 ``Inches(11)`` 。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.right_margin:1
+msgid "|Length| object representing the right margin for all pages in this section in English Metric Units."
+msgstr "以英制公制单位（EMU）表示本节所有页面右边距的 |Length| 对象。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.start_type:1
+msgid "Type of page-break (if any) inserted at the start of this section."
+msgstr "在本节起始处插入的分节起始类型（分页方式，若有）。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.start_type:3
+msgid "For exmple, ``WD_SECTION_START.ODD_PAGE`` if the section should begin on the next odd page, possibly inserting two page-breaks instead of one."
+msgstr "例如，若该节应从下一个奇数页开始（必要时可能插入两个分页符而非一个），则其值为 ``WD_SECTION_START.ODD_PAGE`` 。"
+
+#: ../../../src/docx/section.py:docstring of docx.section.Section.top_margin:1
+msgid "|Length| object representing the top margin for all pages in this section in English Metric Units."
+msgstr "以英制公制单位（EMU）表示本节所有页面上边距的 |Length| 对象。"
+
+#: ../../api/section.rst:29
+msgid "|_Header| and |_Footer| objects"
+msgstr "|_Header| 与 |_Footer| 对象"
+
+#: ../../../src/docx/section.py:docstring of docx.section._Header:1
+msgid "Page header, used for all three types (default, even-page, and first-page)."
+msgstr "页面页眉对象，通用于全部三种页眉类型（默认页眉、偶数页页眉和首页页眉）。"
+
+#: ../../../src/docx/section.py:docstring of docx.section._Header:3
+msgid "Note that, like a document or table cell, a header must contain a minimum of one paragraph and a new or otherwise \"empty\" header contains a single empty paragraph. This first paragraph can be accessed as `header.paragraphs[0]` for purposes of adding content to it. Using :meth:`add_paragraph()` by itself to add content will leave an empty paragraph above the newly added one."
+msgstr "注意：与文档或表格单元格类似，页眉至少包含一个段落，新建或“空白”的页眉中默认带有一个空段落。若要向页眉写入内容，可通过 `header.paragraphs[0]` 访问首个段落；如果直接调用 :meth:`add_paragraph()` 添加内容，则会在新增段落上方留下一个空段落。"
+
+#: ../../../src/docx/section.py:docstring of docx.blkcntnr.BlockItemContainer.add_paragraph:1
+msgid "Return paragraph newly added to the end of the content in this container."
+msgstr "在此容器内容末尾新增一个段落并返回该段落。"
+
+#: ../../../src/docx/section.py:docstring of docx.blkcntnr.BlockItemContainer.add_paragraph:3
+msgid "The paragraph has `text` in a single run if present, and is given paragraph style `style`."
+msgstr "如果提供了 `text` ，则将其置于单个文本片段中，并为段落应用段落样式 `style` 。"
+
+#: ../../../src/docx/section.py:docstring of docx.blkcntnr.BlockItemContainer.add_paragraph:6
+msgid "If `style` is |None|, no paragraph style is applied, which has the same effect as applying the 'Normal' style."
+msgstr "如果 `style` 为 |None| ，则不显式应用段落样式，其效果等同于应用 'Normal'（正文）样式。"
+
+#: ../../../src/docx/section.py:docstring of docx.blkcntnr.BlockItemContainer.add_table:1
+msgid "Return table of `width` having `rows` rows and `cols` columns."
+msgstr "返回一个总宽度为 `width` 、包含 `rows` 行和 `cols` 列的表格。"
+
+#: ../../../src/docx/section.py:docstring of docx.blkcntnr.BlockItemContainer.add_table:3
+msgid "The table is appended appended at the end of the content in this container."
+msgstr "该表格会追加到此容器现有内容的末尾。"
+
+#: ../../../src/docx/section.py:docstring of docx.blkcntnr.BlockItemContainer.add_table:5
+msgid "`width` is evenly distributed between the table columns."
+msgstr "`width` 会在表格各列之间均分。"
+
+#: ../../../src/docx/section.py:docstring of docx.section._Footer.is_linked_to_previous:1
+#: ../../../src/docx/section.py:docstring of docx.section._Header.is_linked_to_previous:1
+msgid "``True`` if this header/footer uses the definition from the prior section."
+msgstr "如果此页眉或页脚沿用上一节的定义，则为 ``True`` 。"
+
+#: ../../../src/docx/section.py:docstring of docx.section._Footer.is_linked_to_previous:3
+#: ../../../src/docx/section.py:docstring of docx.section._Header.is_linked_to_previous:3
+msgid "``False`` if this header/footer has an explicit definition."
+msgstr "如果此页眉或页脚具有显式独立定义，则为 ``False`` 。"
+
+#: ../../../src/docx/section.py:docstring of docx.section._Footer.is_linked_to_previous:5
+#: ../../../src/docx/section.py:docstring of docx.section._Header.is_linked_to_previous:5
+msgid "Assigning ``True`` to this property removes the header/footer definition for this section, causing it to \"inherit\" the corresponding definition of the prior section. Assigning ``False`` causes a new, empty definition to be added for this section, but only if no definition is already present."
+msgstr "将此属性赋值为 ``True`` 会移除本节的页眉或页脚定义，使其“继承”上一节的对应定义。赋值为 ``False`` 会在本节尚未存在独立定义时为其新建一个空白定义（若已有定义则保持不变）。"
+
+#: ../../../src/docx/section.py:docstring of docx.blkcntnr.BlockItemContainer.iter_inner_content:1
+msgid "Generate each `Paragraph` or `Table` in this container in document order."
+msgstr "按文档顺序逐个生成此容器中的 `Paragraph` 或 `Table` 对象。"
+
+#: ../../../src/docx/section.py:docstring of docx.section._Footer.paragraphs:1
+#: ../../../src/docx/section.py:docstring of docx.section._Header.paragraphs:1
+msgid "A list containing the paragraphs in this container, in document order."
+msgstr "按文档顺序包含此容器中所有段落的列表。"
+
+#: ../../../src/docx/section.py:docstring of docx.section._Footer.paragraphs:3
+#: ../../../src/docx/section.py:docstring of docx.section._Footer.tables:3
+#: ../../../src/docx/section.py:docstring of docx.section._Header.paragraphs:3
+#: ../../../src/docx/section.py:docstring of docx.section._Header.tables:3
+msgid "Read-only."
+msgstr "只读。"
+
+#: ../../../src/docx/section.py:docstring of docx.section._Footer.tables:1
+#: ../../../src/docx/section.py:docstring of docx.section._Header.tables:1
+msgid "A list containing the tables in this container, in document order."
+msgstr "按文档顺序包含此容器中所有表格的列表。"
+
+#: ../../../src/docx/section.py:docstring of docx.section._Footer:1
+msgid "Page footer, used for all three types (default, even-page, and first-page)."
+msgstr "页面页脚对象，通用于全部三种页脚类型（默认页脚、偶数页页脚和首页页脚）。"
+
+#: ../../../src/docx/section.py:docstring of docx.section._Footer:3
+msgid "Note that, like a document or table cell, a footer must contain a minimum of one paragraph and a new or otherwise \"empty\" footer contains a single empty paragraph. This first paragraph can be accessed as `footer.paragraphs[0]` for purposes of adding content to it. Using :meth:`add_paragraph()` by itself to add content will leave an empty paragraph above the newly added one."
+msgstr "注意：与文档或表格单元格类似，页脚至少包含一个段落，新建或“空白”的页脚中默认带有一个空段落。若要向页脚写入内容，可通过 `footer.paragraphs[0]` 访问首个段落；如果直接调用 :meth:`add_paragraph()` 添加内容，则会在新增段落上方留下一个空段落。"

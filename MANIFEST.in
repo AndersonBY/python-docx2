@@ -1,4 +1,4 @@
-include HISTORY.rst LICENSE README.md
+include HISTORY.rst LICENSE README.md README.zh-CN.md
 graft src/docx/templates
 graft features
 graft tests
@@ -7,3 +7,4 @@ prune docs/_build
 global-exclude .DS_Store
 global-exclude __pycache__
 global-exclude *.py[co]
+global-exclude *.mo

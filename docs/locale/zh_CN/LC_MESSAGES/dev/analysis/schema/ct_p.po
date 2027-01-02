@@ -1,0 +1,60 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../dev/analysis/schema/ct_p.rst:3
+msgid "``CT_P``"
+msgstr "``CT_P``"
+
+#: ../../dev/analysis/schema/ct_p.rst:1
+msgid "Spec Name"
+msgstr "规范名称"
+
+#: ../../dev/analysis/schema/ct_p.rst:1
+msgid "Paragraph"
+msgstr "段落"
+
+#: ../../dev/analysis/schema/ct_p.rst:1
+msgid "Tag(s)"
+msgstr "标签"
+
+#: ../../dev/analysis/schema/ct_p.rst:1
+msgid "w:p"
+msgstr "w:p"
+
+#: ../../dev/analysis/schema/ct_p.rst:1
+msgid "Namespace"
+msgstr "命名空间"
+
+#: ../../dev/analysis/schema/ct_p.rst:1
+msgid "wordprocessingml (wml.xsd)"
+msgstr "wordprocessingml (wml.xsd)"
+
+#: ../../dev/analysis/schema/ct_p.rst:1
+msgid "Spec Section"
+msgstr "规范章节"
+
+#: ../../dev/analysis/schema/ct_p.rst:1
+msgid "17.3.1.22"
+msgstr "17.3.1.22"
+
+#: ../../dev/analysis/schema/ct_p.rst:17
+msgid "Schema excerpt"
+msgstr "Schema 摘录"
+

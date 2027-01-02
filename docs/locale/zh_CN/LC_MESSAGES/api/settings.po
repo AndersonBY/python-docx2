@@ -1,0 +1,41 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: 2027-01-03 00:35+0800\n"
+"Last-Translator: python-docx2 contributors\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../api/settings.rst:5
+msgid "Document |Settings| objects"
+msgstr "文档 |Settings| 对象"
+
+#: ../../../src/docx/settings.py:docstring of docx.settings.Settings:1
+msgid "Provides access to document-level settings for a document."
+msgstr "提供对文档级设置的访问。"
+
+#: ../../../src/docx/settings.py:docstring of docx.settings.Settings:3
+msgid "Accessed using the :attr:`.Document.settings` property."
+msgstr "通过 :attr:`.Document.settings` 属性访问。"
+
+#: ../../../src/docx/settings.py:docstring of docx.settings.Settings.element:1
+msgid "The lxml element proxied by this object."
+msgstr "此对象所代理的底层 lxml 元素。"
+
+#: ../../../src/docx/settings.py:docstring of docx.settings.Settings.odd_and_even_pages_header_footer:1
+msgid "True if this document has distinct odd and even page headers and footers."
+msgstr "若此文档启用了奇偶页不同的页眉和页脚，则为 True。"
+
+#: ../../../src/docx/settings.py:docstring of docx.settings.Settings.odd_and_even_pages_header_footer:3
+msgid "Read/write."
+msgstr "读写属性。"

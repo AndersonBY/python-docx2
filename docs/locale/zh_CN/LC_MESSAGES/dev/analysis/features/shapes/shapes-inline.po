@@ -1,0 +1,133 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:3
+msgid "Inline shape"
+msgstr "内联形状"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:5
+msgid "Word allows a graphical object to be placed into a document as an inline object. An inline shape appears as a ``<w:drawing>`` element as a child of a ``<w:r>`` element."
+msgstr "Word 允许将图形对象作为内联对象放入文档中。内联形状在 XML 中表现为 ``<w:r>`` 元素下的 ``<w:drawing>`` 子元素。"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:11
+msgid "Candidate protocol -- inline shape access"
+msgstr "候选协议 —— 内联形状访问"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:13
+msgid "The following interactive session illustrates the protocol for accessing an inline shape::"
+msgstr "以下交互式会话展示了访问内联形状的调用协议： ::"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:22
+msgid "Resources"
+msgstr "参考资料"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:24
+msgid "`Document Members (Word) on MSDN`_"
+msgstr "`Document Members (Word) on MSDN`_"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:25
+msgid "`InlineShape Members (Word) on MSDN`_"
+msgstr "`InlineShape Members (Word) on MSDN`_"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:26
+msgid "`Shape Members (Word) on MSDN`_"
+msgstr "`Shape Members (Word) on MSDN`_"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:39
+msgid "MS API"
+msgstr "MS API"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:41
+msgid "The Shapes and InlineShapes properties on Document hold references to things like pictures in the MS API."
+msgstr "在 MS API 中，Document 上的 Shapes 和 InlineShapes 属性持有对图片等图形对象的引用。"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:44
+msgid "Height and Width"
+msgstr "Height 与 Width"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:45
+msgid "Borders"
+msgstr "Borders"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:46
+msgid "Shadow"
+msgstr "Shadow"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:47
+msgid "Hyperlink"
+msgstr "Hyperlink"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:48
+msgid "PictureFormat (providing brightness, color, crop, transparency, contrast)"
+msgstr "PictureFormat（提供亮度、颜色、裁剪、透明度、对比度设置）"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:49
+msgid "ScaleHeight and ScaleWidth"
+msgstr "ScaleHeight 与 ScaleWidth"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:50
+msgid "HasChart"
+msgstr "HasChart"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:51
+msgid "HasSmartArt"
+msgstr "HasSmartArt"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:52
+msgid "Type (Chart, LockedCanvas, Picture, SmartArt, etc.)"
+msgstr "Type（Chart、LockedCanvas、Picture、SmartArt 等）"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:56
+msgid "Spec references"
+msgstr "规范参考"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:58
+msgid "17.3.3.9 drawing (DrawingML Object)"
+msgstr "17.3.3.9 drawing（DrawingML 对象）"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:59
+msgid "20.4.2.8 inline (Inline DrawingML Object)"
+msgstr "20.4.2.8 inline（内联 DrawingML 对象）"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:60
+msgid "20.4.2.7 extent (Drawing Object Size)"
+msgstr "20.4.2.7 extent（绘图对象尺寸）"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:64
+msgid "Minimal XML"
+msgstr "最小化 XML"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:68
+msgid "This XML represents my best guess of the minimal inline shape container that Word will load::"
+msgstr "下面这段 XML 是根据分析推测出的 Word 能够正常加载的最小内联形状容器结构： ::"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:89
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:93
+msgid "A ``CT_Drawing`` (``<w:drawing>``) element can appear in a run, as a peer of, for example, a ``<w:t>`` element. This element contains a DrawingML object. WordprocessingML drawings are discussed in section 20.4 of the ISO/IEC spec."
+msgstr "``CT_Drawing`` （ ``<w:drawing>`` ）元素可以出现在文本片段中，与 ``<w:t>`` 等元素同级。该元素内部包含一个 DrawingML 对象。WordprocessingML 绘图相关规范详见 ISO/IEC 规范第 20.4 节。"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:97
+msgid "This XML represents an inline shape inserted inline on a paragraph by itself. The particulars of the graphical object itself are redacted::"
+msgstr "下面这段 XML 表示单独作为一个段落内联插入的内联形状（图形对象本身的内部细节已省略）： ::"
+
+#: ../../dev/analysis/features/shapes/shapes-inline.rst:127
+msgid "Schema definitions"
+msgstr "Schema 定义"

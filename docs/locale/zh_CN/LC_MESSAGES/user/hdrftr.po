@@ -1,0 +1,145 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../user/hdrftr.rst:4
+msgid "Working with Headers and Footers"
+msgstr "使用页眉与页脚"
+
+#: ../../user/hdrftr.rst:6
+msgid "Word supports *page headers* and *page footers*. A page header is text that appears in the top margin area of each page, separated from the main body of text, and usually conveying context information, such as the document title, author, creation date, or the page number. The page headers in a document are the same from page to page, with only small differences in content, such as a changing section title or page number. A page header is also known as a *running head*."
+msgstr "Word 支持 *页眉* 和 *页脚*\\ 。页眉是出现在每页顶部页边距区域中的内容，与正文分隔开来，通常用于展示文档标题、作者、创建日期或页码等上下文信息。同一份文档中各页的页眉在版式和内容上保持一致，仅在章节标题或页码等动态字段上有细微变化。页眉有时也称为 *活页眉*\\ （running head）。"
+
+#: ../../user/hdrftr.rst:13
+msgid "A *page footer* is analogous in every way to a page header except that it appears at the bottom of a page. It should not be confused with a footnote, which is not uniform between pages. For brevity's sake, the term `header` is often used here to refer to what may be either a header or footer object, trusting the reader to understand its applicability to both object types."
+msgstr "*页脚* 除了位于页面底部之外，在各方面都与页眉完全类似。请注意不要将页脚与脚注混淆，脚注在各页之间并不是统一重复的内容。为简洁起见，下文经常用 *页眉* 一词统称页眉或页脚对象，所述规则同样适用于这两种对象类型。"
+
+#: ../../user/hdrftr.rst:21
+msgid "Accessing the header for a section"
+msgstr "访问节的页眉"
+
+#: ../../user/hdrftr.rst:23
+msgid "Headers and footers are linked to a `section`; this allows each section to have a distinct header and/or footer. For example, a landscape section might have a wider header than a portrait section."
+msgstr "页眉和页脚绑定在 *节*\\ （section）上，这使得每一节都可以拥有各自独立的页眉或页脚。例如，横向排版的一节可以拥有比纵向排版节更宽的页眉。"
+
+#: ../../user/hdrftr.rst:27
+msgid "Each section object has a ``.header`` property providing access to a |_Header| object for that section::"
+msgstr "每个节对象都有一个 ``.header`` 属性，用于访问该节对应的 |_Header| 对象： ::"
+
+#: ../../user/hdrftr.rst:36
+msgid "A |_Header| object is `always` present on ``Section.header``, even when no header is defined for that section. The presence of an actual header definition is indicated by ``_Header.is_linked_to_previous``::"
+msgstr "即使某一节尚未定义页眉，\\ ``Section.header`` 上也 *始终* 存在一个 |_Header| 对象。该节是否真正包含独立的页眉定义，由 ``_Header.is_linked_to_previous`` 属性指示： ::"
+
+#: ../../user/hdrftr.rst:43
+msgid "A value of ``True`` indicates the |_Header| object contains no header definition and the section will display the same header as the previous section. This \"inheritance\" behavior is recursive, such that a \"linked\" header actually gets its definition from the first prior section having a header definition. This \"linked\" state is indicated as *\"Same as previous\"* in the Word UI."
+msgstr "值为 ``True`` 表示该 |_Header| 对象本身不包含页眉定义，当前节将显示与上一节相同的页眉。这种“继承”行为是递归的，即处于“链接”状态的页眉实际上会向上回溯，采用前面第一个真正具有页眉定义的节的页眉。这种链接状态在 Word 界面中显示为 *“与上一节相同”*\\ 。"
+
+#: ../../user/hdrftr.rst:49
+msgid "A new document does not have a header (on the single section it contains) and so ``.is_linked_to_previous`` is ``True`` in that case. Note this case may be a bit counterintuitive in that there *is no previous section header* to link to. In this \"no previous header\" case, no header is displayed."
+msgstr "新建文档（在其所含的唯一一节上）没有页眉定义，因此此时 ``.is_linked_to_previous`` 为 ``True``\\ 。这一点初看可能有些反直觉，因为前面 *并不存在可链接的上一节页眉*\\ 。在这种“无上一节页眉”的情况下，页面不会显示任何页眉。"
+
+#: ../../user/hdrftr.rst:56
+msgid "Adding a header (simple case)"
+msgstr "添加页眉（基础场景）"
+
+#: ../../user/hdrftr.rst:58
+msgid "A header can be added to a new document simply by editing the content of the |_Header| object. A |_Header| object is a \"story\" container and its content is edited just like a |Document| object. Note that like a new document, a new header already contains a single (empty) paragraph::"
+msgstr "只需直接编辑 |_Header| 对象的内容，即可为新文档添加页眉。\\ |_Header| 对象是一个内容流（story）容器，其内容编辑方式与 |Document| 对象相同。注意，与新建文档类似，新建的页眉中默认已经包含一个空段落： ::"
+
+#: ../../user/hdrftr.rst:69
+msgid "Note also that the act of adding content (or even just accessing ``header.paragraphs``) added a header definition and changed the state of ``.is_linked_to_previous``::"
+msgstr "另请注意，添加内容的操作（甚至仅仅是访问 ``header.paragraphs``\\ ）都会自动创建页眉定义，并将 ``.is_linked_to_previous`` 的状态更改为 ``False``\\ ： ::"
+
+#: ../../user/hdrftr.rst:77
+msgid "Adding \"zoned\" header content"
+msgstr "添加“分区”页眉内容"
+
+#: ../../user/hdrftr.rst:79
+msgid "A header with multiple \"zones\" is often accomplished using carefully placed tab stops."
+msgstr "包含左、中、右多个“分区”的页眉，通常通过精确设置的制表位来实现。"
+
+#: ../../user/hdrftr.rst:81
+msgid "The required tab-stops for a center and right-aligned \"zone\" are part of the ``Header`` and ``Footer`` styles in Word. If you're using a custom template rather than the `python-docx` default, it probably makes sense to define that style in your template."
+msgstr "Word 内置的 ``Header`` 和 ``Footer`` 样式中已经预置了居中分区和右对齐分区所需的制表位。如果你使用的是自定义模板而非 ``python-docx`` 默认模板，建议在模板中预先定义好该样式。"
+
+#: ../../user/hdrftr.rst:85
+msgid "Inserted tab characters (``\"\\t\"``) are used to separate left, center, and right-aligned header content::"
+msgstr "在文本中插入制表符（\\ ``\"\\t\"``\\ ）即可分隔左对齐、居中和右对齐的页眉内容： ::"
+
+#: ../../user/hdrftr.rst:95
+msgid "The ``Header`` style is automatically applied to a new header, so the third line just above (applying the ``Header`` style) is unnecessary in this case, but included here to illustrate the general case."
+msgstr "新建页眉会自动应用 ``Header`` 样式，因此上面代码中的第三行（显式应用 ``Header`` 样式）在此处并非必需，保留它是为了演示一般情况下的写法。"
+
+#: ../../user/hdrftr.rst:101
+msgid "Removing a header"
+msgstr "移除页眉"
+
+#: ../../user/hdrftr.rst:103
+msgid "An unwanted header can be removed by assigning ``True`` to its ``.is_linked_to_previous`` attribute::"
+msgstr "将 ``.is_linked_to_previous`` 属性赋值为 ``True``\\ ，即可移除不需要的页眉： ::"
+
+#: ../../user/hdrftr.rst:110
+msgid "The content for a header is irreversably deleted when ``True`` is assigned to ``.is_linked_to_previous``."
+msgstr "将 ``.is_linked_to_previous`` 设为 ``True`` 时，该页眉原有的内容会被不可逆地删除。"
+
+#: ../../user/hdrftr.rst:115
+msgid "Understanding headers in a multi-section document"
+msgstr "理解多节文档中的页眉"
+
+#: ../../user/hdrftr.rst:117
+msgid "The \"just start editing\" approach works fine for the simple case, but to make sense of header behaviors in a multi-section document, a few simple concepts will be helpful. Here they are in a nutshell:"
+msgstr "在单节基础场景下，“直接开始编辑”的做法完全够用；但在多节文档中，掌握以下几个基本概念将有助于理解页眉的行为规律："
+
+#: ../../user/hdrftr.rst:121
+msgid "Each section can have its own header definition (but doesn't have to)."
+msgstr "每一节都可以拥有自己的页眉定义（但并非必须）。"
+
+#: ../../user/hdrftr.rst:123
+msgid "A section that lacks a header definition inherits the header of the section before it. The ``_Header.is_linked_to_previous`` property simply reflects the presence of a header definition, ``False`` when a definition is present and ``True`` when not."
+msgstr "没有独立页眉定义的节会继承前一节的页眉。\\ ``_Header.is_linked_to_previous`` 属性仅反映当前节是否存在独立的页眉定义：存在定义时为 ``False``\\ ，不存在时为 ``True``\\ 。"
+
+#: ../../user/hdrftr.rst:127
+msgid "Lacking a header definition is the default state. A new document has no defined header and neither does a newly-inserted section. ``.is_linked_to_previous`` reports ``True`` in both those cases."
+msgstr "缺少页眉定义是默认状态。新建文档没有已定义的页眉，新插入的节同样如此；这两种情况下 ``.is_linked_to_previous`` 的值均为 ``True``\\ 。"
+
+#: ../../user/hdrftr.rst:131
+msgid "The content of a ``_Header`` object is its own content if it has a header definition. If not, its content is that of the first prior section that `does` have a header definition. If no sections have a header definition, a new one is added on the first section and all other sections inherit that one. This adding of a header definition happens the first time header content is accessed, perhaps by referencing ``header.paragraphs``."
+msgstr "如果 ``_Header`` 对象自身具有页眉定义，那么它的内容就是其自身的内容；否则，它的内容来自前面第一个 *确实* 具有页眉定义的节。如果所有节都没有页眉定义，则会在第一节上新建一个页眉定义，其余各节均继承该页眉。这一创建页眉定义的动作发生在首次访问页眉内容时（例如访问 ``header.paragraphs``\\ ）。"
+
+#: ../../user/hdrftr.rst:140
+msgid "Adding a header definition (general case)"
+msgstr "添加页眉定义（通用场景）"
+
+#: ../../user/hdrftr.rst:142
+msgid "An explicit header definition can be given to a section that lacks one by assigning ``False`` to its ``.is_linked_to_previous`` property::"
+msgstr "对于尚无独立页眉定义的节，将其 ``.is_linked_to_previous`` 属性设为 ``False`` 即可为其显式创建独立的页眉定义： ::"
+
+#: ../../user/hdrftr.rst:151
+msgid "The newly added header definition contains a single empty paragraph. Note that leaving the header this way is occasionally useful as it effectively \"turns-off\" a header for that section and those after it until the next section with a defined header."
+msgstr "新创建的页眉定义包含一个空段落。保持该页眉为空有时很实用，因为这相当于为当前节及其后续各节“关闭”了页眉显示，直到遇到下一个定义了页眉的节为止。"
+
+#: ../../user/hdrftr.rst:155
+msgid "Assigning ``False`` to ``.is_linked_to_previous`` on a header that already has a header definition does nothing."
+msgstr "对已经具有独立页眉定义的页眉将 ``.is_linked_to_previous`` 赋值为 ``False`` 不会产生任何影响。"
+
+#: ../../user/hdrftr.rst:160
+msgid "Inherited content is automatically located"
+msgstr "自动定位继承的页眉内容"
+
+#: ../../user/hdrftr.rst:162
+msgid "Editing the content of a header edits the content of the `source` header, taking into account any \"inheritance\". So for example, if the section 2 header inherits from section 1 and you edit the section 2 header, you actually change the contents of the section 1 header. A new header definition is not added for section 2 unless you first explicitly assign ``False`` to its ``.is_linked_to_previous`` property."
+msgstr "编辑页眉内容时，库会考虑继承关系，直接修改实际生效的 *源* 页眉内容。例如，当第 2 节的页眉继承自第 1 节时，编辑第 2 节的页眉实际上会修改第 1 节页眉的内容；除非你先显式将第 2 节页眉的 ``.is_linked_to_previous`` 属性设为 ``False``\\ ，否则不会为第 2 节新建独立的页眉定义。"

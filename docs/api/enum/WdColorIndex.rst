@@ -10,6 +10,9 @@ perhaps other applications.
 
 ----
 
+INHERITED
+    Color is inherited from the style hierarchy.
+
 AUTO
     Automatic color. Default; usually black.
 

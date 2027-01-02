@@ -1,0 +1,62 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: 2027-01-03 00:35+0800\n"
+"Last-Translator: python-docx2 contributors\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../api/shape.rst:5
+msgid "Shape-related objects"
+msgstr "形状相关对象"
+
+#: ../../api/shape.rst:11
+msgid "|InlineShapes| objects"
+msgstr "|InlineShapes| 对象"
+
+#: ../../../src/docx/shape.py:docstring of docx.shape.InlineShapes:1
+msgid "Sequence of |InlineShape| instances, supporting len(), iteration, and indexed access."
+msgstr "由 |InlineShape| 实例组成的序列，支持 len()、迭代以及按索引访问。"
+
+#: ../../api/shape.rst:19
+msgid "|InlineShape| objects"
+msgstr "|InlineShape| 对象"
+
+#: ../../api/shape.rst:21
+msgid "The ``width`` and ``height`` property of |InlineShape| provide a length object that is an instance of |Length|. These instances behave like an int, but also have built-in units conversion properties, e.g.::"
+msgstr "|InlineShape| 的 ``width`` 和 ``height`` 属性均返回属于 |Length| 实例的长度对象。这些实例的行为与整数类似，同时内置了单位换算属性，例如： ::"
+
+#: ../../../src/docx/shape.py:docstring of docx.shape.InlineShape:1
+msgid "Proxy for an ``<wp:inline>`` element, representing the container for an inline graphical object."
+msgstr "``<wp:inline>`` 元素的代理对象，表示内联图形对象的容器。"
+
+#: ../../../src/docx/shape.py:docstring of docx.shape.InlineShape.height:1
+#: ../../../src/docx/shape.py:docstring of docx.shape.InlineShape.width:1
+msgid "Read/write."
+msgstr "读写属性。"
+
+#: ../../../src/docx/shape.py:docstring of docx.shape.InlineShape.height:3
+msgid "The display height of this inline shape as an |Emu| instance."
+msgstr "此内联形状的显示高度，类型为 |Emu| 实例。"
+
+#: ../../../src/docx/shape.py:docstring of docx.shape.InlineShape.type:1
+msgid "The type of this inline shape as a member of ``docx.enum.shape.WD_INLINE_SHAPE``, e.g. ``LINKED_PICTURE``."
+msgstr "此内联形状的类型，取值为 ``docx.enum.shape.WD_INLINE_SHAPE`` 的枚举成员，例如 ``LINKED_PICTURE`` 。"
+
+#: ../../../src/docx/shape.py:docstring of docx.shape.InlineShape.type:4
+msgid "Read-only."
+msgstr "只读。"
+
+#: ../../../src/docx/shape.py:docstring of docx.shape.InlineShape.width:3
+msgid "The display width of this inline shape as an |Emu| instance."
+msgstr "此内联形状的显示宽度，类型为 |Emu| 实例。"

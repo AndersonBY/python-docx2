@@ -1,0 +1,178 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../api/enum/WdUnderline.rst:4
+msgid "``WD_UNDERLINE``"
+msgstr "``WD_UNDERLINE``"
+
+#: ../../api/enum/WdUnderline.rst:6
+msgid "Specifies the style of underline applied to a run of characters."
+msgstr "指定应用于字符片段的下划线样式。"
+
+#: ../../api/enum/WdUnderline.rst:10
+msgid "NONE"
+msgstr "NONE"
+
+#: ../../api/enum/WdUnderline.rst:11
+msgid "No underline. This setting overrides any inherited underline value, so can be used to remove underline from a run that inherits underlining from its containing paragraph. Note this is not the same as assigning |None| to Run.underline. |None| is a valid assignment value, but causes the run to inherit its underline value. Assigning ``WD_UNDERLINE.NONE`` causes underlining to be unconditionally turned off."
+msgstr "无下划线。此设置会覆盖任何继承的下划线值，因此可用于移除从所属段落继承了下划线的文本片段上的下划线。注意，这与将 |None| 赋给 Run.underline 不同。 |None| 是有效的赋值，但它会使文本片段继承其下划线值。赋值为 ``WD_UNDERLINE.NONE`` 则会无条件关闭下划线。"
+
+#: ../../api/enum/WdUnderline.rst:18
+msgid "SINGLE"
+msgstr "SINGLE"
+
+#: ../../api/enum/WdUnderline.rst:19
+msgid "A single line. Note that this setting is write-only in the sense that |True| (rather than ``WD_UNDERLINE.SINGLE``) is returned for a run having this setting."
+msgstr "单实线。注意，此设置在某种意义上是只写的：对于具有此设置的文本片段，读取时返回的是 |True| （而非 ``WD_UNDERLINE.SINGLE`` ）。"
+
+#: ../../api/enum/WdUnderline.rst:23
+msgid "WORDS"
+msgstr "WORDS"
+
+#: ../../api/enum/WdUnderline.rst:24
+msgid "Underline individual words only."
+msgstr "仅对字词加下划线（空格不加下划线）。"
+
+#: ../../api/enum/WdUnderline.rst:26
+msgid "DOUBLE"
+msgstr "DOUBLE"
+
+#: ../../api/enum/WdUnderline.rst:27
+msgid "A double line."
+msgstr "双实线。"
+
+#: ../../api/enum/WdUnderline.rst:29
+msgid "DOTTED"
+msgstr "DOTTED"
+
+#: ../../api/enum/WdUnderline.rst:30
+msgid "Dots."
+msgstr "点线。"
+
+#: ../../api/enum/WdUnderline.rst:32
+msgid "THICK"
+msgstr "THICK"
+
+#: ../../api/enum/WdUnderline.rst:33
+msgid "A single thick line."
+msgstr "单粗线。"
+
+#: ../../api/enum/WdUnderline.rst:35
+msgid "DASH"
+msgstr "DASH"
+
+#: ../../api/enum/WdUnderline.rst:36
+msgid "Dashes."
+msgstr "虚线。"
+
+#: ../../api/enum/WdUnderline.rst:38
+msgid "DOT_DASH"
+msgstr "DOT_DASH"
+
+#: ../../api/enum/WdUnderline.rst:39
+msgid "Alternating dots and dashes."
+msgstr "点划线（点与短划线交替）。"
+
+#: ../../api/enum/WdUnderline.rst:41
+msgid "DOT_DOT_DASH"
+msgstr "DOT_DOT_DASH"
+
+#: ../../api/enum/WdUnderline.rst:42
+msgid "An alternating dot-dot-dash pattern."
+msgstr "双点划线（点-点-短划线交替）。"
+
+#: ../../api/enum/WdUnderline.rst:44
+msgid "WAVY"
+msgstr "WAVY"
+
+#: ../../api/enum/WdUnderline.rst:45
+msgid "A single wavy line."
+msgstr "单波浪线。"
+
+#: ../../api/enum/WdUnderline.rst:47
+msgid "DOTTED_HEAVY"
+msgstr "DOTTED_HEAVY"
+
+#: ../../api/enum/WdUnderline.rst:48
+msgid "Heavy dots."
+msgstr "粗点线。"
+
+#: ../../api/enum/WdUnderline.rst:50
+msgid "DASH_HEAVY"
+msgstr "DASH_HEAVY"
+
+#: ../../api/enum/WdUnderline.rst:51
+msgid "Heavy dashes."
+msgstr "粗虚线。"
+
+#: ../../api/enum/WdUnderline.rst:53
+msgid "DOT_DASH_HEAVY"
+msgstr "DOT_DASH_HEAVY"
+
+#: ../../api/enum/WdUnderline.rst:54
+msgid "Alternating heavy dots and heavy dashes."
+msgstr "粗点划线（粗点与粗短划线交替）。"
+
+#: ../../api/enum/WdUnderline.rst:56
+msgid "DOT_DOT_DASH_HEAVY"
+msgstr "DOT_DOT_DASH_HEAVY"
+
+#: ../../api/enum/WdUnderline.rst:57
+msgid "An alternating heavy dot-dot-dash pattern."
+msgstr "粗双点划线（粗点-粗点-粗短划线交替）。"
+
+#: ../../api/enum/WdUnderline.rst:59
+msgid "WAVY_HEAVY"
+msgstr "WAVY_HEAVY"
+
+#: ../../api/enum/WdUnderline.rst:60
+msgid "A heavy wavy line."
+msgstr "粗波浪线。"
+
+#: ../../api/enum/WdUnderline.rst:62
+msgid "DASH_LONG"
+msgstr "DASH_LONG"
+
+#: ../../api/enum/WdUnderline.rst:63
+msgid "Long dashes."
+msgstr "长虚线。"
+
+#: ../../api/enum/WdUnderline.rst:65
+msgid "WAVY_DOUBLE"
+msgstr "WAVY_DOUBLE"
+
+#: ../../api/enum/WdUnderline.rst:66
+msgid "A double wavy line."
+msgstr "双波浪线。"
+
+#: ../../api/enum/WdUnderline.rst:68
+msgid "DASH_LONG_HEAVY"
+msgstr "DASH_LONG_HEAVY"
+
+#: ../../api/enum/WdUnderline.rst:69
+msgid "Long heavy dashes."
+msgstr "粗长虚线。"
+
+msgid "INHERITED"
+msgstr "INHERITED"
+
+msgid "Inherit underline setting from containing paragraph."
+msgstr "继承所在段落的下划线设置。"
+

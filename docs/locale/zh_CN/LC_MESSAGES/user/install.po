@@ -1,0 +1,57 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../user/install.rst:4
+msgid "Installing"
+msgstr "安装"
+
+#: ../../user/install.rst:6
+msgid "|docx| is published on PyPI as ``python-docx2`` and preserves the ``docx`` import namespace used by ``python-docx``."
+msgstr "|docx| 以 ``python-docx2`` 名称发布在 PyPI 上，并保留了与 ``python-docx`` 相同的 ``docx`` 导入命名空间。"
+
+#: ../../user/install.rst:10
+msgid "Do not install ``python-docx`` and ``python-docx2`` in the same virtual environment because both packages provide the top-level ``docx`` module."
+msgstr "请勿在同一个虚拟环境中同时安装 ``python-docx`` 和 ``python-docx2``\\ ，因为这两个包都提供顶层 ``docx`` 模块。"
+
+#: ../../user/install.rst:13
+msgid "Install with ``pip``::"
+msgstr "使用 ``pip`` 安装： ::"
+
+#: ../../user/install.rst:17
+msgid "Or add it to a ``uv`` project::"
+msgstr "或者将其添加到 ``uv`` 项目中： ::"
+
+#: ../../user/install.rst:21
+msgid "Verify the installation in Python::"
+msgstr "在 Python 中验证安装： ::"
+
+#: ../../user/install.rst:28
+msgid "Dependencies"
+msgstr "依赖项"
+
+#: ../../user/install.rst:30
+msgid "Python 3.12 or newer (tested on Python 3.12, 3.13, and 3.14)"
+msgstr "Python 3.12 或更高版本（已在 Python 3.12、3.13 和 3.14 上测试）"
+
+#: ../../user/install.rst:31
+msgid "``lxml >= 6.2.1``"
+msgstr "``lxml >= 6.2.1``"
+
+#: ../../user/install.rst:32
+msgid "``typing_extensions >= 4.9.0``"
+msgstr "``typing_extensions >= 4.9.0``"

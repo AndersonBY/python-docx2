@@ -1,11 +1,12 @@
 
-python-docx
-===========
+python-docx2
+============
 
 Release v\ |version| (:ref:`Installation <install>`)
 
-*python-docx* is a Python library for creating and updating Microsoft Word
-(.docx) files.
+*python-docx2* is a maintained Python 3.12+ library (preserving the ``docx``
+import namespace) for reading, creating, and updating Microsoft Word (.docx)
+files.
 
 
 What it can do
@@ -69,6 +70,7 @@ User Guide
 ----------
 
 .. toctree::
+   :caption: User Guide
    :maxdepth: 1
 
    user/install
@@ -89,6 +91,7 @@ API Documentation
 -----------------
 
 .. toctree::
+   :caption: API Reference
    :maxdepth: 2
 
    api/document
@@ -108,6 +111,7 @@ Contributor Guide
 -----------------
 
 .. toctree::
+   :caption: Contributor Guide
    :maxdepth: 1
 
    dev/analysis/index

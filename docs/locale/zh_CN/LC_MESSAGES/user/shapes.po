@@ -1,0 +1,37 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../user/shapes.rst:3
+msgid "Understanding pictures and other shapes"
+msgstr "理解图片与其他形状"
+
+#: ../../user/shapes.rst:5
+msgid "Conceptually, Word documents have two `layers`, a *text layer* and a *drawing layer*. In the text layer, text objects are flowed from left to right and from top to bottom, starting a new page when the prior one is filled. In the drawing layer, drawing objects, called `shapes`, are placed at arbitrary positions. These are sometimes referred to as `floating` shapes."
+msgstr "从概念上讲，Word 文档包含两个 *图层*\\ ：\\ *文本层* 和 *绘图层*\\ 。在文本层中，文本对象从左到右、从上到下依次流式排布，当前页排满后自动开启新页。在绘图层中，称为 *形状* 的绘图对象可以放置在任意位置，这类对象有时也称为 *浮动* 形状。"
+
+#: ../../user/shapes.rst:11
+msgid "A picture is a shape that can appear in either the text or drawing layer. When it appears in the text layer it is called an *inline shape*, or more specifically, an *inline picture*."
+msgstr "图片是一种既可以出现在文本层、也可以出现在绘图层中的形状。当图片位于文本层时，称为 *行内形状*\\ ，更具体地说，称为 *行内图片*\\ 。"
+
+#: ../../user/shapes.rst:15
+msgid "Inline shapes are treated like a big text character (a *character glyph*). The line height is increased to accomodate the shape and the shape is wrapped to a line it will fit on width-wise, just like text. Inserting text in front of it will cause it to move to the right. Often, a picture is placed in a paragraph by itself, but this is not required. It can have text before and after it in the paragraph in which it's placed."
+msgstr "行内形状会被当作一个大号文本字符（\\ *字符字形*\\ ）来处理。行高会自动增加以容纳该形状，并且当当前行宽度不足时，它会像普通文本一样自动换行。在它前面插入文本会使它向右移动。通常图片会单独放在一个段落中，但这并非强制要求；它所在段落的前后都可以包含文本。"
+
+#: ../../user/shapes.rst:22
+msgid "At the time of writing, |docx| only supports inline pictures. Floating pictures can be added. If you have an active use case, submit a feature request on the issue tracker. The ``Document.add_picture()`` method adds a specified picture to the end of the document in a paragraph of its own. However, by digging a little deeper into the API you can place text on either side of the picture in its paragraph, or both."
+msgstr "在撰写本文时，\\ |docx| 仅支持行内图片；浮动图片支持可在后续添加。如果你有实际使用场景，欢迎在问题跟踪器中提交功能请求。\\ ``Document.add_picture()`` 方法会在文档末尾新建一个独立段落并插入指定图片；不过，只要稍微深入了解一点 API，你也可以在图片所在段落的一侧或两侧同时放置文本。"

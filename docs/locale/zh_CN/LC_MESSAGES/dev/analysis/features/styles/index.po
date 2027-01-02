@@ -1,0 +1,261 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/styles/index.rst:3
+msgid "Styles"
+msgstr "样式"
+
+#: ../../dev/analysis/features/styles/index.rst:14
+msgid "Word supports the definition of `styles` to allow a group of formatting properties to be easily and consistently applied to a paragraph, run, table, or numbering scheme, all at once. The mechanism is similar to how Cascading Style Sheets (CSS) works with HTML."
+msgstr "Word 支持定义 `styles` （样式），以便将一组格式属性轻松且一致地一次性应用到段落、文本片段、表格或编号方案上。这一机制类似于层叠样式表（CSS）在 HTML 中的工作方式。"
+
+#: ../../dev/analysis/features/styles/index.rst:19
+msgid "Styles are defined in the ``styles.xml`` package part and are keyed to a paragraph, run, or table using the `styleId` string."
+msgstr "样式定义在包内的 ``styles.xml`` 部件中，并通过 `styleId` 字符串与段落、文本片段或表格相关联。"
+
+#: ../../dev/analysis/features/styles/index.rst:23
+msgid "Style visual behavior"
+msgstr "样式的界面显示行为"
+
+#: ../../dev/analysis/features/styles/index.rst:25
+msgid "**Sort order.** Built-in styles appear in order of the effective value of their `uiPriority` attribute. By default, a custom style will not receive a `uiPriority` attribute, causing its effective value to default to 0. This will generlly place custom styles at the top of the sort order. A set of styles having the same `uiPriority` value will be sub-sorted in alphabetical order."
+msgstr "**排序顺序。** 内置样式按其 `uiPriority` 属性的有效值顺序排列。默认情况下，自定义样式不会写入 `uiPriority` 属性，其有效值默认为 0，因此自定义样式通常会排在最前面。具有相同 `uiPriority` 值的样式会按名称字母顺序进行次级排序。"
+
+#: ../../dev/analysis/features/styles/index.rst:32
+msgid "If a `uiPriority` attribute is defined for a custom style, that style is interleaved with the built-in styles, according to their `uiPriority` value. The `uiPriority` attribute takes a signed integer, and accepts negative numbers. Note that Word does not allow the use of negative integers via its UI; rather it allows the `uiPriority` number of built-in types to be increased to produce the desired sorting behavior."
+msgstr "如果为自定义样式定义了 `uiPriority` 属性，则该样式会按 `uiPriority` 值与内置样式穿插排列。 `uiPriority` 属性接受有符号整数（包含负数）。注意 Word 界面不允许直接输入负整数，而是通过调大内置样式的 `uiPriority` 数值来达到所需的排序效果。"
+
+#: ../../dev/analysis/features/styles/index.rst:39
+msgid "**Identification.** A style is identified by its name, not its styleId attribute. The styleId is used only for internal linking of an object like a paragraph to a style. The styleId may be changed by the application, and in fact is routinely changed by Word on each save to be a transformation of the name."
+msgstr "**标识机制。** 样式由其名称（name）而非 styleId 属性标识。styleId 仅用于在内部将段落等对象关联到样式。应用程序可能会更改 styleId，事实上 Word 在每次保存时都会例行将其改写为由样式名称转换而来的形式。"
+
+#: ../../dev/analysis/features/styles/index.rst:45
+msgid "*Hypothesis.* Word calculates the `styleId` by removing all spaces from the style name."
+msgstr "*推论。* Word 通过移除样式名称中的所有空格来计算生成 `styleId` 。"
+
+#: ../../dev/analysis/features/styles/index.rst:48
+msgid "**List membership.** There are four style list options in the styles panel:"
+msgstr "**列表归属。** 样式面板中有四个样式列表筛选选项："
+
+#: ../../dev/analysis/features/styles/index.rst:50
+msgid "*Recommended.* The recommended list contains all latent and defined styles that have `semiHidden` == |False|."
+msgstr "*推荐。* 推荐列表包含所有满足 `semiHidden` == |False| 的潜在样式和已定义样式。"
+
+#: ../../dev/analysis/features/styles/index.rst:53
+msgid "*Styles in Use.* The styles-in-use list contains all styles that have been applied to content in the document (implying they are defined) that also have `semiHidden` == |False|."
+msgstr "*正在使用的样式。* 正在使用的样式列表包含文档内容中已实际应用（意味着已有显式定义）且满足 `semiHidden` == |False| 的所有样式。"
+
+#: ../../dev/analysis/features/styles/index.rst:57
+msgid "*In Current Document.* The in-current-document list contains all defined styles in the document having `semiHidden` == |False|."
+msgstr "*在当前文档中。* 当前文档样式列表包含文档中所有满足 `semiHidden` == |False| 的已定义样式。"
+
+#: ../../dev/analysis/features/styles/index.rst:60
+msgid "*All Styles.* The all-styles list contains all latent and defined styles in the document."
+msgstr "*所有样式。* 所有样式列表包含文档中的全部潜在样式和已定义样式。"
+
+#: ../../dev/analysis/features/styles/index.rst:63
+msgid "**Definition of built-in style.** When a built-in style is added to a document (upon first use), the value of each of the `locked`, `uiPriority` and `qFormat` attributes from its latent style definition (the `latentStyles` attributes overridden by those of any `lsdException` element) is used to override the corresponding value in the inserted style definition from their built-in defaults."
+msgstr "**内置样式的定义过程。** 当内置样式首次使用并添加到文档中时，其潜在样式定义中的 `locked` 、 `uiPriority` 和 `qFormat` 属性值（由 `lsdException` 元素属性覆盖 `latentStyles` 默认属性得出）会覆盖所插入样式定义中对应的内置默认值。"
+
+#: ../../dev/analysis/features/styles/index.rst:70
+msgid "Each built-in style has default attributes that can be revealed by setting the `latentStyles/@count` attribute to 0 and inspecting the style in the style manager. This may include default behavioral properties."
+msgstr "每个内置样式都具有默认属性（可能包含默认行为属性），可通过将 `latentStyles/@count` 属性设为 0 并在样式管理器中查看该样式来揭示这些默认值。"
+
+#: ../../dev/analysis/features/styles/index.rst:74
+msgid "Anomaly. Style \"No Spacing\" does not appear in the recommended list even though its behavioral attributes indicate it should. (Google indicates it may be a legacy style from Word 2003)."
+msgstr "特例：“无间隔（No Spacing）”样式的行为属性表明它本应出现在推荐列表中，但实际上并未出现（搜索资料显示它可能是源自 Word 2003 的遗留样式）。"
+
+#: ../../dev/analysis/features/styles/index.rst:78
+msgid "Word has 267 built-in styles, listed here: http://www.thedoctools.com/downloads/DocTools_List_Of_Built-in_Style_English_Danish_German_French.pdf"
+msgstr "Word 共有 267 种内置样式，完整清单见：http://www.thedoctools.com/downloads/DocTools_List_Of_Built-in_Style_English_Danish_German_French.pdf"
+
+#: ../../dev/analysis/features/styles/index.rst:81
+msgid "Note that at least one other sources has the number at 276 rather than 267."
+msgstr "注意：至少有另一份参考资料记载的数量是 276 种而非 267 种。"
+
+#: ../../dev/analysis/features/styles/index.rst:83
+msgid "**Appearance in the Style Gallery.** A style appears in the style gallery when: `semiHidden` == |False| and `qFormat` == |True|"
+msgstr "**在样式库中显示的条件。** 当满足 `semiHidden` == |False| 且 `qFormat` == |True| 时，样式会显示在样式库中。"
+
+#: ../../dev/analysis/features/styles/index.rst:88
+msgid "Glossary"
+msgstr "术语表"
+
+#: ../../dev/analysis/features/styles/index.rst:90
+msgid "built-in style"
+msgstr "内置样式（built-in style）"
+
+#: ../../dev/analysis/features/styles/index.rst:91
+msgid "One of a set of standard styles known to Word, such as \"Heading 1\". Built-in styles are presented in Word's style panel whether or not they are actually defined in the styles part."
+msgstr "Word 预置的一组标准样式之一，例如“Heading 1”。无论样式部件中是否已实际写入其定义，内置样式都会显示在 Word 的样式面板中。"
+
+#: ../../dev/analysis/features/styles/index.rst:95
+msgid "latent style"
+msgstr "潜在样式（latent style）"
+
+#: ../../dev/analysis/features/styles/index.rst:96
+msgid "A built-in style having no definition in a particular document is known as a *latent style* in that document."
+msgstr "在特定文档中尚无显式定义的内置样式，在该文档中称为 *潜在样式* 。"
+
+#: ../../dev/analysis/features/styles/index.rst:99
+msgid "style definition"
+msgstr "样式定义（style definition）"
+
+#: ../../dev/analysis/features/styles/index.rst:100
+msgid "A ``<w:style>`` element in the styles part that explicitly defines the attributes of a style."
+msgstr "样式部件中显式定义样式各项属性的 ``<w:style>`` 元素。"
+
+#: ../../dev/analysis/features/styles/index.rst:103
+msgid "recommended style list"
+msgstr "推荐样式列表（recommended style list）"
+
+#: ../../dev/analysis/features/styles/index.rst:104
+msgid "A list of styles that appears in the styles toolbox or panel when \"Recommended\" is selected from the \"List:\" dropdown box."
+msgstr "在样式工具箱或样式面板的“列表:”下拉框中选择“推荐”时所展示的样式列表。"
+
+#: ../../dev/analysis/features/styles/index.rst:109
+msgid "Word behavior"
+msgstr "Word 行为"
+
+#: ../../dev/analysis/features/styles/index.rst:111
+msgid "If no style having an assigned style id is defined in the styles part, the style application has no effect."
+msgstr "如果样式部件中没有定义与所指定样式 ID 匹配的样式，则应用该样式不会产生任何效果。"
+
+#: ../../dev/analysis/features/styles/index.rst:114
+msgid "Word does not add a formatting definition (``<w:style>`` element) for a built-in style until it is used."
+msgstr "在内置样式被实际使用之前，Word 不会为其添加格式定义（ ``<w:style>`` 元素）。"
+
+#: ../../dev/analysis/features/styles/index.rst:117
+msgid "Once present in the styles part, Word does not remove a built-in style definition if it is no longer applied to any content. The definition of each of the styles ever used in a document are accumulated in its ``styles.xml``."
+msgstr "内置样式定义一旦写入样式部件，即便后续不再应用于任何文档内容，Word 也不会将其移除。文档中曾经使用过的所有样式定义都会累积保存在 ``styles.xml`` 中。"
+
+#: ../../dev/analysis/features/styles/index.rst:123
+msgid "Related MS API *(partial)*"
+msgstr "相关 MS API *（部分）*"
+
+#: ../../dev/analysis/features/styles/index.rst:125
+msgid "Document.Styles"
+msgstr "Document.Styles"
+
+#: ../../dev/analysis/features/styles/index.rst:126
+msgid "Styles.Add, .Item, .Count, access by name, e.g. Styles(\"Foobar\")"
+msgstr "Styles.Add、.Item、.Count，以及按名称访问，例如 Styles(\"Foobar\")"
+
+#: ../../dev/analysis/features/styles/index.rst:127
+msgid "Style.BaseStyle"
+msgstr "Style.BaseStyle"
+
+#: ../../dev/analysis/features/styles/index.rst:128
+msgid "Style.Builtin"
+msgstr "Style.Builtin"
+
+#: ../../dev/analysis/features/styles/index.rst:129
+msgid "Style.Delete()"
+msgstr "Style.Delete()"
+
+#: ../../dev/analysis/features/styles/index.rst:130
+msgid "Style.Description"
+msgstr "Style.Description"
+
+#: ../../dev/analysis/features/styles/index.rst:131
+msgid "Style.Font"
+msgstr "Style.Font"
+
+#: ../../dev/analysis/features/styles/index.rst:132
+msgid "Style.Linked"
+msgstr "Style.Linked"
+
+#: ../../dev/analysis/features/styles/index.rst:133
+msgid "Style.LinkStyle"
+msgstr "Style.LinkStyle"
+
+#: ../../dev/analysis/features/styles/index.rst:134
+msgid "Style.LinkToListTemplate()"
+msgstr "Style.LinkToListTemplate()"
+
+#: ../../dev/analysis/features/styles/index.rst:135
+msgid "Style.ListLevelNumber"
+msgstr "Style.ListLevelNumber"
+
+#: ../../dev/analysis/features/styles/index.rst:136
+msgid "Style.ListTemplate"
+msgstr "Style.ListTemplate"
+
+#: ../../dev/analysis/features/styles/index.rst:137
+msgid "Style.Locked"
+msgstr "Style.Locked"
+
+#: ../../dev/analysis/features/styles/index.rst:138
+msgid "Style.NameLocal"
+msgstr "Style.NameLocal"
+
+#: ../../dev/analysis/features/styles/index.rst:139
+msgid "Style.NameParagraphStyle"
+msgstr "Style.NameParagraphStyle"
+
+#: ../../dev/analysis/features/styles/index.rst:140
+msgid "Style.NoSpaceBetweenParagraphsOfSameStyle"
+msgstr "Style.NoSpaceBetweenParagraphsOfSameStyle"
+
+#: ../../dev/analysis/features/styles/index.rst:141
+msgid "Style.ParagraphFormat"
+msgstr "Style.ParagraphFormat"
+
+#: ../../dev/analysis/features/styles/index.rst:142
+msgid "Style.Priority"
+msgstr "Style.Priority"
+
+#: ../../dev/analysis/features/styles/index.rst:143
+msgid "Style.QuickStyle"
+msgstr "Style.QuickStyle"
+
+#: ../../dev/analysis/features/styles/index.rst:144
+msgid "Style.Shading"
+msgstr "Style.Shading"
+
+#: ../../dev/analysis/features/styles/index.rst:145
+msgid "Style.Table(Style)"
+msgstr "Style.Table(Style)"
+
+#: ../../dev/analysis/features/styles/index.rst:146
+msgid "Style.Type"
+msgstr "Style.Type"
+
+#: ../../dev/analysis/features/styles/index.rst:147
+msgid "Style.UnhideWhenUsed"
+msgstr "Style.UnhideWhenUsed"
+
+#: ../../dev/analysis/features/styles/index.rst:148
+msgid "Style.Visibility"
+msgstr "Style.Visibility"
+
+#: ../../dev/analysis/features/styles/index.rst:152
+msgid "Enumerations"
+msgstr "枚举"
+
+#: ../../dev/analysis/features/styles/index.rst:154
+msgid "WdBuiltinStyle"
+msgstr "WdBuiltinStyle"
+
+#: ../../dev/analysis/features/styles/index.rst:158
+msgid "Example XML"
+msgstr "示例 XML"
+
+#: ../../dev/analysis/features/styles/index.rst:233
+msgid "Schema excerpt"
+msgstr "Schema 摘录"

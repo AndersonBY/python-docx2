@@ -1,0 +1,69 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/text/underline.rst:3
+msgid "Underline"
+msgstr "下划线"
+
+#: ../../dev/analysis/features/text/underline.rst:5
+msgid "Text in a Word document can be underlined in a variety of styles."
+msgstr "Word 文档中的文本可以使用多种样式添加下划线。"
+
+#: ../../dev/analysis/features/text/underline.rst:9
+msgid "Protocol"
+msgstr "调用协议"
+
+#: ../../dev/analysis/features/text/underline.rst:11
+msgid "The call protocol for underline is overloaded such that it works like ``.bold`` and ``.italic`` for single underline, but also allows an enumerated value to be assigned to specify more sophisticated underlining such as dashed, wavy, and double-underline::"
+msgstr "下划线的调用协议采用了重载设计：设置单下划线时用法与 ``.bold`` 和 ``.italic`` 一致，同时也支持赋值枚举成员来指定虚线、波浪线、双下划线等更丰富的下划线样式： ::"
+
+#: ../../dev/analysis/features/text/underline.rst:40
+msgid "Enumerations"
+msgstr "枚举"
+
+#: ../../dev/analysis/features/text/underline.rst:42
+msgid "`WdUnderline Enumeration on MSDN`_"
+msgstr "`WdUnderline Enumeration on MSDN`_"
+
+#: ../../dev/analysis/features/text/underline.rst:49
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/text/underline.rst:53
+msgid "Baseline run::"
+msgstr "基准文本片段： ::"
+
+#: ../../dev/analysis/features/text/underline.rst:59
+msgid "Single underline::"
+msgstr "单下划线： ::"
+
+#: ../../dev/analysis/features/text/underline.rst:68
+msgid "Double underline::"
+msgstr "双下划线： ::"
+
+#: ../../dev/analysis/features/text/underline.rst:77
+msgid "Directly-applied no-underline, overrides inherited value::"
+msgstr "直接应用的无下划线设置（覆盖继承值）： ::"
+
+#: ../../dev/analysis/features/text/underline.rst:88
+msgid "Schema excerpt"
+msgstr "Schema 摘录"
+
+#: ../../dev/analysis/features/text/underline.rst:90
+msgid "Note that the ``w:val`` attribute on ``CT_Underline`` is optional. When it is not present no underline appears on the run."
+msgstr "注意 ``CT_Underline`` 上的 ``w:val`` 属性是可选的；当该属性不存在时，文本片段不显示下划线。"

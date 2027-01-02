@@ -12,6 +12,7 @@
 # All configuration values have a default; values that are commented out
 # serve to show the default.
 
+import os
 import sys
 from pathlib import Path
 
@@ -32,14 +33,19 @@ from docx import __version__  # noqa
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom ones.
 extensions = [
     "sphinx.ext.autodoc",
+    "sphinx.ext.githubpages",
     "sphinx.ext.intersphinx",
     "sphinx.ext.todo",
     "sphinx.ext.coverage",
     "sphinx.ext.viewcode",
+    "sphinx_copybutton",
 ]
 
+copybutton_prompt_text = r">>> |\.\.\. |\$ "
+copybutton_prompt_is_regexp = True
+
 # Add any paths that contain templates here, relative to this directory.
-templates_path = ["_templates"]
+templates_path = []
 
 # The suffix of source filenames.
 source_suffix = ".rst"
@@ -49,10 +55,14 @@ source_suffix = ".rst"
 
 # The master toctree document.
 master_doc = "index"
+toc_object_entries_show_parents = "hide"
+locale_dirs = ["locale"]
+gettext_compact = False
+gettext_auto_build = True
 
 # General information about the project.
 project = "python-docx2"
-copyright = "2013, Steve Canny"
+copyright = "2013, Steve Canny; python-docx2 contributors"
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -74,6 +84,8 @@ rst_epilog = """
 .. |BaseStyle| replace:: :class:`.BaseStyle`
 
 .. |BlockItemContainer| replace:: :class:`.BlockItemContainer`
+
+.. |BulkDocumentBuilder| replace:: :class:`~docx.bulk.BulkDocumentBuilder`
 
 .. |_Body| replace:: :class:`._Body`
 
@@ -103,7 +115,7 @@ rst_epilog = """
 
 .. |DocumentPart| replace:: :class:`.DocumentPart`
 
-.. |docx| replace:: ``python-docx``
+.. |docx| replace:: ``python-docx2``
 
 .. |Emu| replace:: :class:`.Emu`
 
@@ -222,23 +234,48 @@ exclude_patterns = ["_build"]
 # output. They are ignored by default.
 # show_authors = False
 
-# The name of the Pygments (syntax highlighting) style to use.
-pygments_style = "sphinx"
-
-# A list of ignored prefixes for module index sorting.
-# modindex_common_prefix = []
-
-
-# -- Options for HTML output ------------------------------------------------
-
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
-html_theme = "sphinx_rtd_theme"
+html_theme = "shibuya"
 
-# Theme options are theme-specific and customize the look and feel of a theme
-# further.  For a list of options available for each theme, see the
-# documentation.
-# html_theme_options = {}
+_docs_base_path = os.environ.get("DOCS_BASE_PATH", "").rstrip("/")
+
+html_context = {
+    "source_type": "github",
+    "source_user": "AndersonBY",
+    "source_repo": "python-docx2",
+    "source_version": "master",
+    "source_docs_path": "/docs/",
+    "languages": [
+        ("English", f"{_docs_base_path}/%s.html"),
+        ("简体中文", f"{_docs_base_path}/zh/%s.html"),
+    ],
+}
+
+html_theme_options = {
+    "accent_color": "blue",
+    "github_url": "https://github.com/AndersonBY/python-docx2",
+    "nav_links": [
+        {
+            "title": "User Guide",
+            "url": "user/quickstart",
+        },
+        {
+            "title": "API Reference",
+            "url": "api/document",
+        },
+        {
+            "title": "PyPI",
+            "url": "https://pypi.org/project/python-docx2/",
+            "external": True,
+        },
+        {
+            "title": "Changelog",
+            "url": "https://github.com/AndersonBY/python-docx2/blob/master/HISTORY.rst",
+            "external": True,
+        },
+    ],
+}
 
 # Add any paths that contain custom themes here, relative to this directory.
 
@@ -273,7 +310,6 @@ html_static_path = ["_static"]
 
 # Custom sidebar templates, maps document names to template names.
 # html_sidebars = {}
-html_sidebars = {"**": ["localtoc.html", "relations.html", "sidebarlinks.html", "searchbox.html"]}
 
 # Additional templates that should be rendered to pages, maps page names to
 # template names.
@@ -369,11 +405,11 @@ man_pages = [("index", "python-docx2", "python-docx2 Documentation", ["Steve Can
 texinfo_documents = [
     (
         "index",
-        "python-docx",
-        "python-docx Documentation",
+        "python-docx2",
+        "python-docx2 Documentation",
         "Steve Canny",
-        "python-docx",
-        "One line description of project.",
+        "python-docx2",
+        "Create, read, and update Microsoft Word .docx files.",
         "Miscellaneous",
     ),
 ]
@@ -390,3 +426,34 @@ texinfo_documents = [
 
 # Example configuration for intersphinx: refer to the Python standard library.
 intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
+
+
+def _configure_i18n(app, config):
+    if config.language == "zh_CN":
+        config.html_theme_options = {
+            **config.html_theme_options,
+            "nav_links": [
+                {
+                    "title": "快速开始",
+                    "url": "user/quickstart",
+                },
+                {
+                    "title": "API 参考",
+                    "url": "api/document",
+                },
+                {
+                    "title": "PyPI",
+                    "url": "https://pypi.org/project/python-docx2/",
+                    "external": True,
+                },
+                {
+                    "title": "更新日志",
+                    "url": "https://github.com/AndersonBY/python-docx2/blob/master/HISTORY.rst",
+                    "external": True,
+                },
+            ],
+        }
+
+
+def setup(app):
+    app.connect("config-inited", _configure_i18n)

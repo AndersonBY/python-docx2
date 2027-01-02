@@ -1,0 +1,249 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/styles/style.rst:3
+msgid "Style objects"
+msgstr "样式对象"
+
+#: ../../dev/analysis/features/styles/style.rst:5
+msgid "A style is one of four types; character, paragraph, table, or numbering. All style objects have behavioral properties and formatting properties. The set of formatting properties varies depending on the style type. In general, formatting properties are inherited along this hierarchy: character -> paragraph -> table. A numbering style has no formatting properties and does not inherit."
+msgstr "样式分为四种类型：字符样式、段落样式、表格样式或编号样式。所有样式对象都具有行为属性和格式属性，其中格式属性集合因样式类型而异。总体而言，格式属性沿“字符 -> 段落 -> 表格”这一层级链继承。编号样式没有格式属性，也不参与继承。"
+
+#: ../../dev/analysis/features/styles/style.rst:13
+msgid "Behavioral properties"
+msgstr "行为属性"
+
+#: ../../dev/analysis/features/styles/style.rst:15
+msgid "There are six behavior properties:"
+msgstr "共有六个行为属性："
+
+#: ../../dev/analysis/features/styles/style.rst:17
+#: ../../dev/analysis/features/styles/style.rst:43
+msgid "hidden"
+msgstr "hidden"
+
+#: ../../dev/analysis/features/styles/style.rst:18
+msgid "Style operates to assign formatting properties, but does not appear in the UI under any circumstances. Used for `internal` styles assigned by an application that should not be under the control of an end-user."
+msgstr "样式可正常赋予格式属性，但在任何情况下都不会显示在用户界面中。用于由应用程序分配、不应交由终端用户控制的 `internal` （内部）样式。"
+
+#: ../../dev/analysis/features/styles/style.rst:22
+#: ../../dev/analysis/features/styles/style.rst:66
+msgid "priority"
+msgstr "priority"
+
+#: ../../dev/analysis/features/styles/style.rst:23
+msgid "Determines the sort order of the style in sequences presented by the UI."
+msgstr "决定样式在用户界面所展示序列中的排序位置。"
+
+#: ../../dev/analysis/features/styles/style.rst:25
+#: ../../dev/analysis/features/styles/style.rst:98
+msgid "semi-hidden"
+msgstr "semi-hidden"
+
+#: ../../dev/analysis/features/styles/style.rst:26
+msgid "The style is hidden from the so-called \"main\" user interface. In Word this means the *recommended list* and the style gallery. The style still appears in the *all styles* list."
+msgstr "将样式从所谓的“主”用户界面中隐藏。在 Word 中即不在 *推荐列表* 和样式库中显示，但仍会出现在 *所有样式* 列表中。"
+
+#: ../../dev/analysis/features/styles/style.rst:30
+msgid "unhide_when_used"
+msgstr "unhide_when_used"
+
+#: ../../dev/analysis/features/styles/style.rst:31
+msgid "Flag to the application to set semi-hidden False when the style is next used."
+msgstr "指示应用程序在下次使用该样式时将半隐藏（semi-hidden）状态设为 False 的标志。"
+
+#: ../../dev/analysis/features/styles/style.rst:34
+msgid "quick_style"
+msgstr "quick_style"
+
+#: ../../dev/analysis/features/styles/style.rst:35
+msgid "Show the style in the style gallery when it is not hidden."
+msgstr "当样式未隐藏时，将其显示在快速样式库中。"
+
+#: ../../dev/analysis/features/styles/style.rst:37
+#: ../../dev/analysis/features/styles/style.rst:292
+msgid "locked"
+msgstr "locked"
+
+#: ../../dev/analysis/features/styles/style.rst:38
+msgid "Style is hidden and cannot be applied when document formatting protection is active."
+msgstr "启用文档格式保护时隐藏该样式并禁止将其应用于内容。"
+
+#: ../../dev/analysis/features/styles/style.rst:45
+msgid "The `hidden` attribute doesn't work on built-in styles and its behavior on custom styles is spotty. Skipping this attribute for now. Will reconsider if someone requests it and can provide a specific use case."
+msgstr "`hidden` 属性对内置样式无效，在自定义样式上的表现也不稳定。目前暂不实现此属性；若日后有用户提出需求并能给出明确用例，再重新考虑。"
+
+#: ../../dev/analysis/features/styles/style.rst:50
+#: ../../dev/analysis/features/styles/style.rst:74
+#: ../../dev/analysis/features/styles/style.rst:107
+#: ../../dev/analysis/features/styles/style.rst:168
+#: ../../dev/analysis/features/styles/style.rst:237
+#: ../../dev/analysis/features/styles/style.rst:299
+msgid "Behavior"
+msgstr "行为规范"
+
+#: ../../dev/analysis/features/styles/style.rst:52
+msgid "**Scope.** `hidden` doesn't work at all on 'Normal' or 'Heading 1' style. It doesn't work on Salutation either. There is no `w:defHidden` attribute on `w:latentStyles`, lending credence to the hypothesis it is not enabled for built-in styles. *Hypothesis:* Doesn't work on built-in styles."
+msgstr "**作用范围。** `hidden` 对“Normal”或“Heading 1”样式完全无效，对“Salutation”也同样无效。 `w:latentStyles` 上也没有 `w:defHidden` 属性，进一步印证了它未对内置样式启用的判断。 *推论：* 对内置样式无效。"
+
+#: ../../dev/analysis/features/styles/style.rst:57
+msgid "**UI behavior.** A custom style having `w:hidden` set |True| is hidden from the gallery and all styles pane lists. It does however appear in the \"Current style of selected text\" box in the styles pane when the cursor is on a paragraph of that style. The style can be modified by the user from this current style UI element. The user can assign a new style to a paragraph having a hidden style."
+msgstr "**界面行为。** 将 `w:hidden` 设为 |True| 的自定义样式会从样式库及样式窗格的所有列表中隐藏。但当光标位于应用了该样式的段落上时，它仍会显示在样式窗格的“所选文本的当前样式”框中；用户可以通过该界面控件修改该样式，也可以为应用了隐藏样式的段落重新指定新样式。"
+
+#: ../../dev/analysis/features/styles/style.rst:68
+msgid "The `priority` attribute is the integer primary sort key determining the position of a style in a UI list. The secondary sort is alphabetical by name. Negative values are valid, although not assigned by Word itself and appear to be treated as 0."
+msgstr "`priority` 属性是决定样式在界面列表中排列位置的整型主排序键，次排序键为按名称字母顺序。负数值在语法上合法，虽然 Word 自身不会分配负数，且似乎会将其视同 0 处理。"
+
+#: ../../dev/analysis/features/styles/style.rst:76
+msgid "**Default.** Word behavior appears to default priority to 0 for custom styles. The spec indicates the effective default value is conceptually infinity, such that the style appears at the end of the styles list, presumably alphabetically among other styles having no priority assigned."
+msgstr "**默认值。** Word 的实际行为似乎会将自定义样式的优先级默认视为 0。而规范指出其概念上的有效默认值为无穷大，即排在样式列表末尾，并在同样未指定优先级的样式之间按字母顺序排列。"
+
+#: ../../dev/analysis/features/styles/style.rst:82
+#: ../../dev/analysis/features/styles/style.rst:118
+#: ../../dev/analysis/features/styles/style.rst:183
+#: ../../dev/analysis/features/styles/style.rst:246
+#: ../../dev/analysis/features/styles/style.rst:305
+msgid "Candidate protocol"
+msgstr "候选协议"
+
+#: ../../dev/analysis/features/styles/style.rst:100
+msgid "The `w:semiHidden` element specifies visibility of the style in the so-called `main` user interface. For Word, this means the style gallery and the recommended, styles-in-use, and in-current-document lists. The all-styles list and current-style dropdown in the styles pane would then be considered part of an `advanced` user interface."
+msgstr "`w:semiHidden` 元素指定样式在所谓 `main` （主）用户界面中的可见性。对 Word 而言，主界面是指样式库以及“推荐”、“正在使用的样式”和“在当前文档中”列表；而样式窗格中的“所有样式”列表和当前样式下拉框则可视为 `advanced` （高级）用户界面的一部分。"
+
+#: ../../dev/analysis/features/styles/style.rst:109
+msgid "**Default.** If the `w:semiHidden` element is omitted, its effective value is |False|. There is no inheritance of this value."
+msgstr "**默认值。** 若省略 `w:semiHidden` 元素，其有效值为 |False| 。该值不存在继承关系。"
+
+#: ../../dev/analysis/features/styles/style.rst:112
+msgid "**Scope.** Works on both built-in and custom styles."
+msgstr "**作用范围。** 对内置样式和自定义样式均有效。"
+
+#: ../../dev/analysis/features/styles/style.rst:114
+msgid "**Word behavior.** Word does not use the `@w:val` attribute. It writes `<w:semiHidden/>` for |True| and omits the element for |False|."
+msgstr "**Word 行为。** Word 不使用 `@w:val` 属性，而是对 |True| 写入 `<w:semiHidden/>` ，对 |False| 直接省略该元素。"
+
+#: ../../dev/analysis/features/styles/style.rst:130
+#: ../../dev/analysis/features/styles/style.rst:197
+#: ../../dev/analysis/features/styles/style.rst:260
+#: ../../dev/analysis/features/styles/style.rst:319
+#: ../../dev/analysis/features/styles/style.rst:388
+msgid "Example XML"
+msgstr "示例 XML"
+
+#: ../../dev/analysis/features/styles/style.rst:134
+msgid "style.hidden = True::"
+msgstr "style.hidden = True::"
+
+#: ../../dev/analysis/features/styles/style.rst:141
+msgid "style.hidden = False::"
+msgstr "style.hidden = False::"
+
+#: ../../dev/analysis/features/styles/style.rst:147
+#: ../../dev/analysis/features/styles/style.rst:215
+#: ../../dev/analysis/features/styles/style.rst:277
+#: ../../dev/analysis/features/styles/style.rst:336
+msgid "Alternate constructions should also report the proper value but not be used when writing XML::"
+msgstr "其他等价 XML 写法在读取时也应返回正确的属性值，但在写出 XML 时不采用这些写法： ::"
+
+#: ../../dev/analysis/features/styles/style.rst:162
+msgid "unhide-when-used"
+msgstr "unhide-when-used"
+
+#: ../../dev/analysis/features/styles/style.rst:164
+msgid "The `w:unhideWhenUsed` element signals an application that this style should be made visibile the next time it is used."
+msgstr "`w:unhideWhenUsed` 元素用于通知应用程序在下次使用该样式时将其设为可见。"
+
+#: ../../dev/analysis/features/styles/style.rst:170
+msgid "**Default.** If the `w:unhideWhenUsed` element is omitted, its effective value is |False|. There is no inheritance of this value."
+msgstr "**默认值。** 若省略 `w:unhideWhenUsed` 元素，其有效值为 |False| 。该值不存在继承关系。"
+
+#: ../../dev/analysis/features/styles/style.rst:173
+msgid "**Word behavior.** The `w:unhideWhenUsed` element is not changed or removed when the style is next used. Only the `w:semiHidden` element is affected, if present. Presumably this is so a style can be re-hidden, to be unhidden on the subsequent use."
+msgstr "**Word 行为。** 下次使用该样式时不会修改或移除 `w:unhideWhenUsed` 元素，只会影响 `w:semiHidden` 元素（若存在）。推测这样做是为了在样式被再次隐藏后，下一次使用时仍能自动取消隐藏。"
+
+#: ../../dev/analysis/features/styles/style.rst:178
+msgid "Note that this behavior in Word is only triggered by a user actually applying a style. Merely loading a document having the style applied somewhere in its contents does not cause the `w:semiHidden` element to be removed."
+msgstr "注意，Word 中的这一行为仅在用户实际执行应用样式操作时触发；仅仅加载一份内容中已应用该样式的文档，并不会导致 `w:semiHidden` 元素被移除。"
+
+#: ../../dev/analysis/features/styles/style.rst:201
+msgid "style.unhide_when_used = True::"
+msgstr "style.unhide_when_used = True::"
+
+#: ../../dev/analysis/features/styles/style.rst:209
+msgid "style.unhide_when_used = False::"
+msgstr "style.unhide_when_used = False::"
+
+#: ../../dev/analysis/features/styles/style.rst:230
+msgid "quick-style"
+msgstr "quick-style"
+
+#: ../../dev/analysis/features/styles/style.rst:232
+msgid "The `w:qFormat` element specifies whether Word should display this style in the style gallery. In order to appear in the gallery, this attribute must be |True| and `hidden` must be |False|."
+msgstr "`w:qFormat` 元素指定 Word 是否应在样式库中显示该样式。要在样式库中显示，此属性必须为 |True| 且 `hidden` 必须为 |False| 。"
+
+#: ../../dev/analysis/features/styles/style.rst:239
+msgid "**Default.** If the `w:qFormat` element is omitted, its effective value is |False|. There is no inheritance of this value."
+msgstr "**默认值。** 若省略 `w:qFormat` 元素，其有效值为 |False| 。该值不存在继承关系。"
+
+#: ../../dev/analysis/features/styles/style.rst:242
+msgid "**Word behavior.** If `w:qFormat` is |True| and the style is not hidden, it will appear in the gallery in the order specified by `w:uiPriority`."
+msgstr "**Word 行为。** 若 `w:qFormat` 为 |True| 且样式未隐藏，它将按 `w:uiPriority` 指定的顺序显示在样式库中。"
+
+#: ../../dev/analysis/features/styles/style.rst:264
+msgid "style.quick_style = True::"
+msgstr "style.quick_style = True::"
+
+#: ../../dev/analysis/features/styles/style.rst:271
+msgid "style.quick_style = False::"
+msgstr "style.quick_style = False::"
+
+#: ../../dev/analysis/features/styles/style.rst:294
+msgid "The `w:locked` element specifies whether Word should prevent this style from being applied to content. This behavior is only active if formatting protection is turned on."
+msgstr "`w:locked` 元素指定 Word 是否应禁止将该样式应用于内容。该行为仅在开启格式保护时生效。"
+
+#: ../../dev/analysis/features/styles/style.rst:301
+msgid "**Default.** If the `w:locked` element is omitted, its effective value is |False|. There is no inheritance of this value."
+msgstr "**默认值。** 若省略 `w:locked` 元素，其有效值为 |False| 。该值不存在继承关系。"
+
+#: ../../dev/analysis/features/styles/style.rst:323
+msgid "style.locked = True::"
+msgstr "style.locked = True::"
+
+#: ../../dev/analysis/features/styles/style.rst:330
+msgid "style.locked = False::"
+msgstr "style.locked = False::"
+
+#: ../../dev/analysis/features/styles/style.rst:351
+msgid "Candidate protocols"
+msgstr "候选协议"
+
+#: ../../dev/analysis/features/styles/style.rst:355
+msgid "Identification::"
+msgstr "标识属性： ::"
+
+#: ../../dev/analysis/features/styles/style.rst:365
+msgid "`delete()`::"
+msgstr "`delete()` ::"
+
+#: ../../dev/analysis/features/styles/style.rst:375
+msgid "Style.base_style::"
+msgstr "Style.base_style::"
+
+#: ../../dev/analysis/features/styles/style.rst:440
+msgid "Schema excerpt"
+msgstr "Schema 摘录"

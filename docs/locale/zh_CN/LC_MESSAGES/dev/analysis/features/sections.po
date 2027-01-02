@@ -1,0 +1,169 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/sections.rst:3
+msgid "Sections"
+msgstr "节"
+
+#: ../../dev/analysis/features/sections.rst:5
+msgid "Word supports the notion of a `section`, having distinct page layout settings. This is how, for example, a document can contain some pages in portrait layout and others in landscape. Section breaks are implemented completely differently from line, page, and column breaks. The former adds a ``<w:pPr><w:sectPr>`` element to the last paragraph in the new section. The latter inserts a ``<w:br>`` element in a run."
+msgstr "Word 支持 `section` （节）的概念，每一节都拥有独立的页面布局设置。例如，文档正是借此实现部分页面纵向排版、其余页面横向排版。分节符的实现方式与换行符、分页符和分栏符截然不同：前者向新节的最后一个段落中添加 ``<w:pPr><w:sectPr>`` 元素，而后者则是在文本片段中插入 ``<w:br>`` 元素。"
+
+#: ../../dev/analysis/features/sections.rst:12
+msgid "The last section in a document is specified by a ``<w:sectPr>`` element appearing as the last child of the ``<w:body>`` element. While this element is optional, it appears that Word creates it for all files. Since most files have only a single section, the most common case is where this is the only ``<w:sectPr>`` element."
+msgstr "文档的最后一节由作为 ``<w:body>`` 最后一个子元素出现的 ``<w:sectPr>`` 元素指定。虽然规范中该元素是可选的，但 Word 似乎会为所有文件创建它。由于大多数文件只有一节，最常见的情况就是整个文档中只有这一个 ``<w:sectPr>`` 元素。"
+
+#: ../../dev/analysis/features/sections.rst:18
+msgid "Additional sections are specified by a ``w:p/w:pPr/w:sectPr`` element in the last paragraph of the section. Any content in that paragraph is part of the section defined by its ``<w:sectPr>`` element. The subsequent section begins with the following paragraph."
+msgstr "其余各节由该节最后一个段落中的 ``w:p/w:pPr/w:sectPr`` 元素指定。该段落内的所有内容都属于其自身 ``<w:sectPr>`` 元素所定义的这一节，下一节则从紧随其后的段落开始。"
+
+#: ../../dev/analysis/features/sections.rst:23
+msgid "When a section break is inserted using the Word UI, the following steps occur:"
+msgstr "通过 Word 界面插入分节符时，会依次发生以下步骤："
+
+#: ../../dev/analysis/features/sections.rst:26
+msgid "The next-occurring ``<w:sectPr>`` element is copied and added to the current paragraph. (It would be interesting to see what happens when that paragraph already has a ``<w:sectPr>`` element.)"
+msgstr "复制文档中向后出现的下一个 ``<w:sectPr>`` 元素并将其添加到当前段落中。（如果当前段落本身已经有 ``<w:sectPr>`` 元素会发生什么，值得进一步观察。）"
+
+#: ../../dev/analysis/features/sections.rst:29
+msgid "A new paragraph is inserted after the current paragraph. The text occuring after the cursor position is moved to the new paragraph."
+msgstr "在当前段落之后插入一个新段落，并将光标位置之后的文本移入该新段落。"
+
+#: ../../dev/analysis/features/sections.rst:31
+msgid "The start-type (e.g. next page) of the next-occuring ``<w:sectPr>`` element is changed to reflect the type chosen by the user from the UI."
+msgstr "将向后出现的下一个 ``<w:sectPr>`` 元素的起始类型（例如“下一页”）修改为用户在界面上所选的分节类型。"
+
+#: ../../dev/analysis/features/sections.rst:36
+msgid "Word behavior"
+msgstr "Word 行为"
+
+#: ../../dev/analysis/features/sections.rst:38
+msgid "A paragraph containing a section break (<w:sectPr> element) does not produce a ¶ glyph in the Word UI."
+msgstr "包含分节符（<w:sectPr> 元素）的段落在 Word 界面中不会显示 ¶ 段落标记字形。"
+
+#: ../../dev/analysis/features/sections.rst:40
+msgid "The section break indicator/double-line appears directly after the text of the paragraph in which the <w:sectPr> appears. If the section break paragraph has no text, the indicator line appears immediately after the paragraph mark of the prior paragraph."
+msgstr "分节符指示双线直接显示在包含 <w:sectPr> 的段落文本之后。如果分节符所在段落没有文本，该指示线会紧接在前一个段落的段落标记之后显示。"
+
+#: ../../dev/analysis/features/sections.rst:47
+msgid "Before and after analysis"
+msgstr "操作前后对比分析"
+
+#: ../../dev/analysis/features/sections.rst:51
+msgid "Baseline document containing two paragraphs::"
+msgstr "包含两个段落的基准文档： ::"
+
+#: ../../dev/analysis/features/sections.rst:74
+msgid "Odd-page section inserted before paragraph mark in Paragraph 1::"
+msgstr "在段落 1 的段落标记之前插入奇数页分节符： ::"
+
+#: ../../dev/analysis/features/sections.rst:107
+msgid "UI shows empty ¶ mark in first position of new next page. Section break indicator appears directly after Paragraph 1 text, with no intervening ¶ mark."
+msgstr "界面在新页面的起始位置显示一个空的 ¶ 标记；分节符指示线直接出现在段落 1 文本之后，中间没有 ¶ 标记。"
+
+#: ../../dev/analysis/features/sections.rst:112
+msgid "Even-page section break inserted before first character in Paragraph 2::"
+msgstr "在段落 2 的第一个字符之前插入偶数页分节符： ::"
+
+#: ../../dev/analysis/features/sections.rst:150
+msgid "Enumerations"
+msgstr "枚举"
+
+#: ../../dev/analysis/features/sections.rst:153
+msgid "WD_SECTION_START"
+msgstr "WD_SECTION_START"
+
+#: ../../dev/analysis/features/sections.rst:155
+msgid "alias: **WD_SECTION**"
+msgstr "别名： **WD_SECTION**"
+
+#: ../../dev/analysis/features/sections.rst:157
+msgid "`WdSectionStart Enumeration on MSDN`_"
+msgstr "`WdSectionStart Enumeration on MSDN`_"
+
+#: ../../dev/analysis/features/sections.rst:162
+msgid "CONTINUOUS (0)"
+msgstr "CONTINUOUS (0)"
+
+#: ../../dev/analysis/features/sections.rst:163
+msgid "Continuous section break."
+msgstr "连续分节符。"
+
+#: ../../dev/analysis/features/sections.rst:165
+msgid "NEW_COLUMN (1)"
+msgstr "NEW_COLUMN (1)"
+
+#: ../../dev/analysis/features/sections.rst:166
+msgid "New column section break."
+msgstr "新建栏分节符。"
+
+#: ../../dev/analysis/features/sections.rst:168
+msgid "NEW_PAGE (2)"
+msgstr "NEW_PAGE (2)"
+
+#: ../../dev/analysis/features/sections.rst:169
+msgid "New page section break."
+msgstr "下一页分节符。"
+
+#: ../../dev/analysis/features/sections.rst:171
+msgid "EVEN_PAGE (3)"
+msgstr "EVEN_PAGE (3)"
+
+#: ../../dev/analysis/features/sections.rst:172
+msgid "Even pages section break."
+msgstr "偶数页分节符。"
+
+#: ../../dev/analysis/features/sections.rst:174
+msgid "ODD_PAGE (4)"
+msgstr "ODD_PAGE (4)"
+
+#: ../../dev/analysis/features/sections.rst:175
+msgid "Odd pages section break."
+msgstr "奇数页分节符。"
+
+#: ../../dev/analysis/features/sections.rst:179
+msgid "WD_ORIENTATION"
+msgstr "WD_ORIENTATION"
+
+#: ../../dev/analysis/features/sections.rst:181
+msgid "alias: **WD_ORIENT**"
+msgstr "别名： **WD_ORIENT**"
+
+#: ../../dev/analysis/features/sections.rst:183
+msgid "`WdOrientation Enumeration on MSDN`_"
+msgstr "`WdOrientation Enumeration on MSDN`_"
+
+#: ../../dev/analysis/features/sections.rst:188
+msgid "LANDSCAPE (1)"
+msgstr "LANDSCAPE (1)"
+
+#: ../../dev/analysis/features/sections.rst:189
+msgid "Landscape orientation."
+msgstr "横向页面方向。"
+
+#: ../../dev/analysis/features/sections.rst:191
+msgid "PORTRAIT (0)"
+msgstr "PORTRAIT (0)"
+
+#: ../../dev/analysis/features/sections.rst:192
+msgid "Portrait orientation."
+msgstr "纵向页面方向。"
+
+#: ../../dev/analysis/features/sections.rst:196
+msgid "Schema excerpt"
+msgstr "Schema 摘录"

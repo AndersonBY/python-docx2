@@ -1,0 +1,257 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../user/quickstart.rst:4
+msgid "Quickstart"
+msgstr "快速上手"
+
+#: ../../user/quickstart.rst:6
+msgid "Getting started with |docx| is easy. Let's walk through the basics."
+msgstr "上手 |docx| 非常简单，下面带你快速了解基本用法。"
+
+#: ../../user/quickstart.rst:10
+msgid "Opening a document"
+msgstr "打开文档"
+
+#: ../../user/quickstart.rst:12
+msgid "First thing you'll need is a document to work on. The easiest way is this::"
+msgstr "首先需要准备一份用于操作的文档，最简单的方式如下： ::"
+
+#: ../../user/quickstart.rst:18
+msgid "This opens up a blank document based on the default \"template\", pretty much what you get when you start a new document in Word using the built-in defaults. You can open and work on an existing Word document using |docx|, but we'll keep things simple for the moment."
+msgstr "这会基于默认“模板”打开一份空白文档，基本等同于在 Word 中使用内置默认设置新建的空白文档。你也可以使用 |docx| 打开并编辑现有的 Word 文档，不过这里我们先从最简单的场景讲起。"
+
+#: ../../user/quickstart.rst:25
+msgid "Adding a paragraph"
+msgstr "添加段落"
+
+#: ../../user/quickstart.rst:27
+msgid "Paragraphs are fundamental in Word. They're used for body text, but also for headings and list items like bullets."
+msgstr "段落是 Word 文档的基本构成单元，不仅用于正文文本，也用于标题以及项目符号等列表项。"
+
+#: ../../user/quickstart.rst:30
+msgid "Here's the simplest way to add one::"
+msgstr "添加段落最简单的方式如下： ::"
+
+#: ../../user/quickstart.rst:34
+msgid "This method returns a reference to a paragraph, newly added paragraph at the end of the document. The new paragraph reference is assigned to ``paragraph`` in this case, but I'll be leaving that out in the following examples unless I have a need for it. In your code, often times you won't be doing anything with the item after you've added it, so there's not a lot of sense in keep a reference to it hanging around."
+msgstr "该方法会在文档末尾追加一个新段落，并返回该段落的引用。此处将新段落的引用赋给了 ``paragraph`` 变量；在后续示例中，除非需要继续操作该段落，否则将省略赋值。在实际代码中，很多时候添加完元素后无需再做后续操作，因此不必特意保留它的引用。"
+
+#: ../../user/quickstart.rst:41
+msgid "It's also possible to use one paragraph as a \"cursor\" and insert a new paragraph directly above it::"
+msgstr "你也可以将某个现有段落当作“游标”，直接在它的上方插入一个新段落： ::"
+
+#: ../../user/quickstart.rst:46
+msgid "This allows a paragraph to be inserted in the middle of a document, something that's often important when modifying an existing document rather than generating one from scratch."
+msgstr "这样就能在文档中间插入段落，在修改现有文档而非从零生成文档时尤为实用。"
+
+#: ../../user/quickstart.rst:52
+msgid "Adding a heading"
+msgstr "添加标题"
+
+#: ../../user/quickstart.rst:54
+msgid "In anything but the shortest document, body text is divided into sections, each of which starts with a heading. Here's how to add one::"
+msgstr "除了极短的文档外，正文通常都会划分为若干章节，并以标题开头。添加标题的方式如下： ::"
+
+#: ../../user/quickstart.rst:59
+msgid "By default, this adds a top-level heading, what appears in Word as 'Heading 1'. When you want a heading for a sub-section, just specify the level you want as an integer between 1 and 9::"
+msgstr "默认情况下，这会添加一级标题（在英文 Word 中对应 ``Heading 1``\\ ，中文界面显示为“标题 1”）。如果需要子章节标题，只需将级别指定为 1 到 9 之间的整数： ::"
+
+#: ../../user/quickstart.rst:65
+msgid "If you specify a level of 0, a \"Title\" paragraph is added. This can be handy to start a relatively short document that doesn't have a separate title page."
+msgstr "如果将级别指定为 0，则会添加一个应用了 ``Title``\\ （封面标题）样式的段落，适合用作不设独立封面页的较短文档的文档主标题。"
+
+#: ../../user/quickstart.rst:70
+msgid "Adding a page break"
+msgstr "添加分页符"
+
+#: ../../user/quickstart.rst:72
+msgid "Every once in a while you want the text that comes next to go on a separate page, even if the one you're on isn't full. A \"hard\" page break gets this done::"
+msgstr "有时即使当前页尚未排满，你也希望后续内容另起一页。“硬”分页符可以实现这一效果： ::"
+
+#: ../../user/quickstart.rst:78
+msgid "If you find yourself using this very often, it's probably a sign you could benefit by better understanding paragraph styles. One paragraph style property you can set is to break a page immediately before each paragraph having that style. So you might set your headings of a certain level to always start a new page. More on styles later. They turn out to be critically important for really getting the most out of Word."
+msgstr "如果你发现自己频繁使用硬分页符，往往说明可以通过段落样式更优雅地解决问题。段落样式支持设置“段前分页”属性，使应用了该样式的每个段落自动从新的一页开始——例如让某一级别的标题始终另起一页。关于样式后文会详细介绍，它是充分发挥 Word 排版能力的关键。"
+
+#: ../../user/quickstart.rst:87
+msgid "Adding a table"
+msgstr "添加表格"
+
+#: ../../user/quickstart.rst:89
+msgid "One frequently encounters content that lends itself to tabular presentation, lined up in neat rows and columns. Word does a pretty good job at this. Here's how to add a table::"
+msgstr "许多内容天然适合按整齐的行列以表格形式呈现，Word 对此提供了良好的支持。添加表格的方式如下： ::"
+
+#: ../../user/quickstart.rst:95
+msgid "Tables have several properties and methods you'll need in order to populate them. Accessing individual cells is probably a good place to start. As a baseline, you can always access a cell by its row and column indicies::"
+msgstr "填充表格需要用到表格对象的若干属性和方法，不妨先从访问单个单元格开始。最基础的方式是通过行索引和列索引获取单元格： ::"
+
+#: ../../user/quickstart.rst:101
+msgid "This gives you the right-hand cell in the top row of the table we just created. Note that row and column indicies are zero-based, just like in list access."
+msgstr "这会返回刚才创建的表格第一行最右侧的单元格。注意，行索引和列索引都从 0 开始，与 Python 列表索引一致。"
+
+#: ../../user/quickstart.rst:104
+msgid "Once you have a cell, you can put something in it::"
+msgstr "获取单元格后，就可以向其中写入内容： ::"
+
+#: ../../user/quickstart.rst:108
+msgid "Frequently it's easier to access a row of cells at a time, for example when populating a table of variable length from a data source. The ``.rows`` property of a table provides access to individual rows, each of which has a ``.cells`` property.  The ``.cells`` property on both ``Row`` and ``Column`` supports indexed access, like a list::"
+msgstr "在从数据源填充行数不固定的表格时，一次访问整行单元格往往更方便。表格的 ``.rows`` 属性可用于访问各行，每一行都带有 ``.cells`` 属性；\\ ``Row`` 和 ``Column`` 上的 ``.cells`` 属性都像列表一样支持按索引访问： ::"
+
+#: ../../user/quickstart.rst:118
+msgid "The ``.rows`` and ``.columns`` collections on a table are iterable, so you can use them directly in a ``for`` loop. Same with the ``.cells`` sequences on a row or column::"
+msgstr "表格上的 ``.rows`` 和 ``.columns`` 集合都是可迭代对象，可以直接用于 ``for`` 循环；行或列上的 ``.cells`` 序列同样如此： ::"
+
+#: ../../user/quickstart.rst:126
+msgid "If you want a count of the rows or columns in the table, just use ``len()`` on the sequence::"
+msgstr "如果需要获取表格的行数或列数，直接对相应序列调用 ``len()`` 即可： ::"
+
+#: ../../user/quickstart.rst:132
+msgid "You can also add rows to a table incrementally like so::"
+msgstr "你也可以像下面这样向表格逐行追加新行： ::"
+
+#: ../../user/quickstart.rst:136
+msgid "This can be very handy for the variable length table scenario we mentioned above::"
+msgstr "这在前面提到的动态行数表格场景中非常顺手： ::"
+
+#: ../../user/quickstart.rst:163
+msgid "The same works for columns, although I've yet to see a use case for it."
+msgstr "列也支持类似操作，不过实际场景中很少需要动态追加列。"
+
+#: ../../user/quickstart.rst:165
+msgid "Word has a set of pre-formatted table styles you can pick from its table style gallery. You can apply one of those to the table like this::"
+msgstr "Word 的表格样式库中预置了一组设计好的表格样式，你可以按如下方式将其应用到表格上： ::"
+
+#: ../../user/quickstart.rst:170
+msgid "The style name is formed by removing all the spaces from the table style name. You can find the table style name by hovering your mouse over its thumbnail in Word's table style gallery."
+msgstr "请注意，在 Word 的表格样式库中将鼠标悬停在缩略图上即可查看表格样式名称（在代码中需使用对应的英文内置样式名，如 ``LightShading-Accent1`` 或 ``Light Shading Accent 1``\\ ）。"
+
+#: ../../user/quickstart.rst:176
+msgid "Adding a picture"
+msgstr "添加图片"
+
+#: ../../user/quickstart.rst:178
+msgid "Word lets you place an image in a document using the ``Insert > Photo > Picture from file...`` menu item. Here's how to do it in |docx|::"
+msgstr "在 Word 中可以通过菜单项 ``插入 > 图片 > 来自文件...`` 向文档插入图片；在 |docx| 中对应的写法如下： ::"
+
+#: ../../user/quickstart.rst:183
+msgid "This example uses a path, which loads the image file from the local filesystem. You can also use a *file-like object*, essentially any object that acts like an open file. This might be handy if you're retrieving your image from a database or over a network and don't want to get the filesystem involved."
+msgstr "该示例传入了文件路径，从本地文件系统加载图片文件。你也可以传入一个 *类文件对象*\\ （即任何行为类似于已打开文件的流对象），当图片来自数据库或网络请求、无需落盘到本地文件系统时会很方便。"
+
+#: ../../user/quickstart.rst:190
+msgid "Image size"
+msgstr "图片尺寸"
+
+#: ../../user/quickstart.rst:192
+msgid "By default, the added image appears at `native` size. This is often bigger than you want. Native size is calculated as ``pixels / dpi``. So a 300x300 pixel image having 300 dpi resolution appears in a one inch square. The problem is most images don't contain a dpi property and it defaults to 72 dpi. This would make the same image appear 4.167 inches on a side, somewhere around half the page."
+msgstr "默认情况下，插入的图片按 *原始尺寸* 显示，这往往比预期的要大。原始尺寸按 ``像素 / dpi`` 计算，因此一张分辨率为 300 dpi 的 300x300 像素图片会显示为 1 英寸见方。问题在于大多数图片并未内嵌 dpi 元数据，此时默认按 72 dpi 计算，同一张图片就会变成边长 4.167 英寸，大约占去半页宽度。"
+
+#: ../../user/quickstart.rst:199
+msgid "To get the image the size you want, you can specify either its width or height in convenient units, like inches or centimeters::"
+msgstr "要将图片控制为所需大小，可以使用英寸或厘米等常用单位指定其宽度或高度： ::"
+
+#: ../../user/quickstart.rst:206
+msgid "You're free to specify both width and height, but usually you wouldn't want to. If you specify only one, |docx| uses it to calculate the properly scaled value of the other. This way the *aspect ratio* is preserved and your picture doesn't look stretched."
+msgstr "你可以同时指定宽度和高度，但通常并不建议这样做。只指定其中一个维度时，\\ |docx| 会自动按比例计算另一个维度，从而保持图片的 *宽高比*\\ ，避免画面拉伸变形。"
+
+#: ../../user/quickstart.rst:211
+msgid "The ``Inches`` and ``Cm`` classes are provided to let you specify measurements in handy units. Internally, |docx| uses English Metric Units, 914400 to the inch. So if you forget and just put something like ``width=2`` you'll get an extremely small image :). You'll need to import them from the ``docx.shared`` sub-package. You can use them in arithmetic just like they were an integer, which in fact they are. So an expression like ``width = Inches(3) / thing_count`` works just fine."
+msgstr "``Inches`` 和 ``Cm`` 类可用于以直观的单位指定长度。\\ |docx| 内部采用英制公制单位（EMU，1 英寸等于 914400 EMU），因此如果忘了使用单位包装类而直接写成 ``width=2``\\ ，得到的图片将会极其微小。这些单位类可从 ``docx.shared`` 子包导入；它们的底层本身就是整数子类，因此可以直接参与算术运算，例如 ``width = Inches(3) / thing_count`` 完全合法。"
+
+#: ../../user/quickstart.rst:221
+msgid "Applying a paragraph style"
+msgstr "应用段落样式"
+
+#: ../../user/quickstart.rst:223
+msgid "If you don't know what a Word paragraph style is you should definitely check it out. Basically it allows you to apply a whole set of formatting options to a paragraph at once. It's a lot like CSS styles if you know what those are."
+msgstr "如果你还不熟悉 Word 的段落样式，强烈建议先了解一下。简单来说，段落样式可以一次性为段落应用整套格式设置，作用很像网页开发中的 CSS 样式。"
+
+#: ../../user/quickstart.rst:227
+msgid "You can apply a paragraph style right when you create a paragraph::"
+msgstr "可以在创建段落的同时直接指定段落样式： ::"
+
+#: ../../user/quickstart.rst:231
+msgid "This particular style causes the paragraph to appear as a bullet, a very handy thing. You can also apply a style afterward. These two lines are equivalent to the one above::"
+msgstr "这个 ``List Bullet`` 样式会让段落显示为项目符号列表项。你也可以在创建段落之后再指定样式，下面两行代码与上面一行等价： ::"
+
+#: ../../user/quickstart.rst:238
+msgid "The style is specified using its style name, 'List Bullet' in this example. Generally, the style name is exactly as it appears in the Word user interface (UI)."
+msgstr "样式通过样式名称指定（本例中为 ``'List Bullet'``\\ ）。对于英文版 Word 或自定义样式，样式名称与 Word 用户界面中显示的名称一致（内置样式需使用其英文名称）。"
+
+#: ../../user/quickstart.rst:244
+msgid "Applying bold and italic"
+msgstr "设置粗体与斜体"
+
+#: ../../user/quickstart.rst:246
+msgid "In order to understand how bold and italic work, you need to understand a little about what goes on inside a paragraph. The short version is this:"
+msgstr "要理解粗体和斜体的设置方式，需要先了解段落内部的组织结构。简而言之："
+
+#: ../../user/quickstart.rst:249
+msgid "A paragraph holds all the *block-level* formatting, like indentation, line height, tabs, and so forth."
+msgstr "段落承载所有的 *块级* 格式设置，例如缩进、行高、制表位等。"
+
+#: ../../user/quickstart.rst:252
+msgid "Character-level formatting, such as bold and italic, are applied at the `run` level. All content within a paragraph must be within a run, but there can be more than one. So a paragraph with a bold word in the middle would need three runs, a normal one, a bold one containing the word, and another normal one for the text after."
+msgstr "粗体、斜体等字符级格式都是在 *文本片段*\\ （run）级别上应用的。段落内的所有内容都必须位于文本片段中，且一个段落可以包含多个文本片段。因此，如果一段话中间有一个加粗的词，就需要三个文本片段：前半段普通文本、中间加粗的词，以及后半段普通文本。"
+
+#: ../../user/quickstart.rst:258
+msgid "When you add a paragraph by providing text to the ``.add_paragraph()`` method, it gets put into a single run. You can add more using the ``.add_run()`` method on the paragraph::"
+msgstr "调用 ``.add_paragraph()`` 并传入文本时，这段文本会被放入单个文本片段中。你可以调用段落对象上的 ``.add_run()`` 方法继续追加文本片段： ::"
+
+#: ../../user/quickstart.rst:265
+msgid "This produces a paragraph that looks just like one created from a single string. It's not apparent where paragraph text is broken into runs unless you look at the XML. Note the trailing space at the end of the first string. You need to be explicit about where spaces appear at the beginning and end of a run. They're not automatically inserted between runs. Expect to be caught by that one a few times :)."
+msgstr "这会生成一个外观上与直接传入单个字符串毫无区别的段落；除非查看底层 XML，否则看不出段落文本在何处被切分成了多个文本片段。请注意第一个字符串末尾的空格：相邻文本片段之间不会自动插入空格，因此必须在文本片段的开头或末尾显式保留所需的空格，初学时很容易忽略这一点。"
+
+#: ../../user/quickstart.rst:272
+msgid "|Run| objects have both a ``.bold`` and ``.italic`` property that allows you to set their value for a run::"
+msgstr "|Run| 对象同时提供了 ``.bold`` 和 ``.italic`` 属性，用于为该文本片段设置粗体与斜体： ::"
+
+#: ../../user/quickstart.rst:280
+msgid "which produces text that looks like this: 'Lorem ipsum **dolor** sit amet.'"
+msgstr "生成的文本效果如下：‘Lorem ipsum **dolor** sit amet.’"
+
+#: ../../user/quickstart.rst:282
+msgid "Note that you can set bold or italic right on the result of ``.add_run()`` if you don't need it for anything else::"
+msgstr "如果后续不再需要引用该文本片段对象，也可以直接在 ``.add_run()`` 的返回值上设置粗体或斜体： ::"
+
+#: ../../user/quickstart.rst:295
+msgid "It's not necessary to provide text to the ``.add_paragraph()`` method. This can make your code simpler if you're building the paragraph up from runs anyway::"
+msgstr "调用 ``.add_paragraph()`` 时不必非得传入初始文本；如果你本来就打算通过多个文本片段逐步拼装段落，不传初始文本会让代码更清晰： ::"
+
+#: ../../user/quickstart.rst:305
+msgid "Applying a character style"
+msgstr "应用字符样式"
+
+#: ../../user/quickstart.rst:307
+msgid "In addition to paragraph styles, which specify a group of paragraph-level settings, Word has *character styles* which specify a group of run-level settings. In general you can think of a character style as specifying a font, including its typeface, size, color, bold, italic, etc."
+msgstr "除了用于定义一组段落级格式设置的段落样式外，Word 还提供了用于定义一组文本片段级格式设置的 *字符样式*\\ 。通常可以把字符样式理解为一套完整的字体设置，涵盖字体名称、字号、颜色、粗体、斜体等。"
+
+#: ../../user/quickstart.rst:312
+msgid "Like paragraph styles, a character style must already be defined in the document you open with the ``Document()`` call (`see` :ref:`understanding_styles`)."
+msgstr "与段落样式一样，所使用的字符样式必须已经在通过 ``Document()`` 打开的文档中存在定义（参见 :ref:`理解样式 <understanding_styles>`\\ ）。"
+
+#: ../../user/quickstart.rst:316
+msgid "A character style can be specified when adding a new run::"
+msgstr "可以在添加新文本片段时直接指定字符样式： ::"
+
+#: ../../user/quickstart.rst:321
+msgid "You can also apply a style to a run after it is created. This code produces the same result as the lines above::"
+msgstr "也可以在文本片段创建之后再为其应用样式，下面的代码与上面的写法效果相同： ::"
+
+#: ../../user/quickstart.rst:328
+msgid "As with a paragraph style, the style name is as it appears in the Word UI."
+msgstr "与段落样式相同，此处使用对应的样式名称（内置样式使用其英文名称，自定义样式使用在 Word 界面中定义的名称）。"

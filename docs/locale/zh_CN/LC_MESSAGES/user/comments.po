@@ -1,0 +1,137 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../user/comments.rst:4
+msgid "Working with Comments"
+msgstr "使用批注"
+
+#: ../../user/comments.rst:6
+msgid "Word allows *comments* to be added to a document. This is an aspect of the *reviewing* feature-set and is typically used by a second party to provide feedback to the author without changing the document itself."
+msgstr "Word 允许在文档中添加 *批注*\\ 。这是 *审阅* 功能集的一部分，通常由审阅者用来向作者提供反馈，而无需改动文档正文。"
+
+#: ../../user/comments.rst:10
+msgid "The procedure is simple:"
+msgstr "操作步骤很简单："
+
+#: ../../user/comments.rst:12
+msgid "You select some range of text with the mouse or Shift+Arrow keys"
+msgstr "使用鼠标或 Shift+方向键选中一段文本范围"
+
+#: ../../user/comments.rst:13
+msgid "You press the *New Comment* button (Review toolbar)"
+msgstr "点击 *新建批注* 按钮（位于“审阅”工具栏）"
+
+#: ../../user/comments.rst:14
+msgid "You type or paste in your comment"
+msgstr "输入或粘贴批注内容"
+
+#: ../../user/comments.rst:18
+msgid "A comment can only be added to the main document. A comment cannot be added in a header, a footer, or within a comment. A comment _can_ be added to a footnote or endnote, but those are not yet supported by *python-docx*."
+msgstr "批注只能添加到主文档正文中，不能添加到页眉、页脚或另一条批注内部。Word 本身允许在脚注或尾注中添加批注，但 *python-docx* 目前尚不支持脚注与尾注。"
+
+#: ../../user/comments.rst:22
+msgid "**Comment Anatomy.** Each comment has two parts, the *comment-reference* and the *comment-content*:"
+msgstr "**批注结构。** 每条批注都由两部分组成：\\ *批注引用* 和 *批注内容*\\ ："
+
+#: ../../user/comments.rst:25
+msgid "The **comment-refererence**, sometimes *comment-anchor*, is the text in the main document you selected before pressing the *New Comment* button. It is a so-called *range* in the main document that starts at the first selected character and ends after the last one."
+msgstr "**批注引用**\\ （有时也称为 *批注锚点*\\ ）是点击 *新建批注* 按钮前在主文档中选中的那段文本。它是主文档中的一个 *范围*\\ （range），从选中的第一个字符开始，到最后一个字符之后结束。"
+
+#: ../../user/comments.rst:30
+msgid "The **comment-content**, sometimes just *comment*, is whatever content you typed or pasted in. The content for each comment is stored in a separate comment object, and these comment objects are stored in a separate *comments-part* (part-name ``word/comments.xml``), not in the main document. Each comment is assigned a unique id when it is created, allowing the comment reference to be associated with its content and vice versa."
+msgstr "**批注内容**\\ （有时简称 *批注*\\ ）是你输入或粘贴的具体内容。每条批注的内容都存储在独立的批注对象中，而这些批注对象统一存放在单独的 *批注部件*\\ （部件名为 ``word/comments.xml``\\ ）里，并不在主文档部件中。每条批注在创建时都会分配一个唯一 ID，从而将批注引用与批注内容双向关联起来。"
+
+#: ../../user/comments.rst:37
+msgid "**Comment Reference.** The comment-reference is a *range*. A range must both start and end at an even *run* boundary. Intuitively, a range corresponds to a *selection* of text in the Word UI, one formed by dragging with the mouse or using the *Shift-Arrow* keys."
+msgstr "**批注引用。** 批注引用是一个 *范围*\\ 。该范围的起点和终点都必须对齐完整的 *文本片段*\\ （run）边界。直观来看，一个范围对应于在 Word 界面中通过拖动鼠标或按 *Shift+方向键* 所选中的文本。"
+
+#: ../../user/comments.rst:41
+msgid "In the XML, this range is delimited by a start marker `<w:commentRangeStart/>` and an end marker `<w:commentRangeEnd/>`, both of which contain the *id* of the comment they delimit. The start marker appears before the run starting with the first character of the range and the end marker appears immediately after the run ending with the last character of the range. Adding a comment that references an arbitrary range of text in an existing document may require splitting runs on the desired character boundaries."
+msgstr "在 XML 中，该范围由起始标记 ``<w:commentRangeStart/>`` 和结束标记 ``<w:commentRangeEnd/>`` 界定，两者都记录了所界定批注的 *id*\\ 。起始标记出现在以该范围首字符开头的文本片段之前，结束标记紧跟在以该范围末字符结尾的文本片段之后。若要在现有文档中针对任意字符范围添加批注，可能需要先在目标字符边界处拆分文本片段。"
+
+#: ../../user/comments.rst:48
+msgid "In general a range can span paragraphs, such that the range begins in one paragraph and ends in a later paragraph. However, a range must enclose *contiguous* runs, such that a range that contains only two vertically adjacent cells in a multi-column table is not possible (even though Word allows such a selection with the mouse)."
+msgstr "通常，一个范围可以跨越多个段落，即从某一段开始并在后面的段落结束。但该范围必须包含在文档流中 *连续* 的文本片段；因此，在多列表格中仅包含上下相邻两个单元格的范围是无法表示的（尽管 Word 界面允许用鼠标做出这样的框选）。"
+
+#: ../../user/comments.rst:53
+msgid "**Comment Content.** Interestingly, although commonly used to contain a single line of plain text, the comment-content can contain essentially any content that can appear in the document body. This includes rich text with emphasis, runs with a different typeface and size, both paragraph and character styles, hyperlinks, images, and tables. Note that tables do not appear in the comment as displayed in the *comment-sidebar* although they do apper in the *reviewing-pane*."
+msgstr "**批注内容。** 尽管批注通常只用来存放单行纯文本，但实际上批注内容几乎可以容纳文档正文中能出现的任何内容，包括带强调格式的富文本、不同字体和字号的文本片段、段落样式与字符样式、超链接、图片以及表格。注意，表格不会在 *批注侧边栏* 的批注卡片中显示，但会在 *审阅窗格* 中显示出来。"
+
+#: ../../user/comments.rst:60
+msgid "**Comment Metadata.** Each comment can be assigned *author*, *initals*, and *date* metadata. In Word, these fields are assigned automatically based on values in ``Settings > User`` of the installed Word application. These might be configured automatically in an enterprise installation, based on the user account, but by default they are empty."
+msgstr "**批注元数据。** 每条批注都可以设置 *author*\\ （作者）、\\ *initials*\\ （姓名缩写）和 *date*\\ （日期）元数据。在 Word 中，这些字段会根据当前 Word 应用程序 ``设置 > 用户`` 中的信息自动填充。在企业部署环境中，这些信息可能会根据用户账户自动配置，但默认情况下为空。"
+
+#: ../../user/comments.rst:65
+msgid "*author* metadata is required, although silently assigned the empty string by Word if the user name is not configured. *initials* is optional, but always set by Word, to the empty string if not configured. *date* is also optional, but always set by Word to the UTC date and time the comment was added, with seconds resolution (no milliseconds or microseconds)."
+msgstr "*author* 元数据为必填项；如果未配置用户名，Word 会静默将其设为空字符串。\\ *initials* 为可选项，但 Word 总是会写入该属性（未配置时设为空字符串）。\\ *date* 同样为可选项，但 Word 总是会将其设为添加批注时的 UTC 日期和时间，精度到秒（不含毫秒或微秒）。"
+
+#: ../../user/comments.rst:71
+msgid "**Additional Features.** Later versions of Word allow a comment to be *resolved*. A comment in this state will appear grayed-out in the Word UI. Later versions of Word also allow a comment to be *replied to*, forming a *comment thread*. Neither of these features is supported by the initial implementation of comments in *python-docx*."
+msgstr "**其他特性。** 较新版本的 Word 允许将批注标记为 *已解决*\\ ，处于该状态的批注在 Word 界面中会呈灰色显示。较新版本的 Word 还允许对批注进行 *回复*\\ ，从而形成 *批注讨论串*\\ 。\\ *python-docx* 当前的批注实现暂不支持这两项特性。"
+
+#: ../../user/comments.rst:76
+msgid "**Applicability.** Note that comments cannot be added to a header or footer and cannot be nested inside a comment itself. In general the *python-docx* API will not allow these operations but if you outsmart it then the resulting comment will either be silently removed or trigger a repair error when the document is loaded by Word."
+msgstr "**适用范围。** 请注意，批注不能添加到页眉或页脚中，也不能嵌套在另一条批注内部。通常 *python-docx* 的 API 会阻止这类操作；如果你绕过 API 限制强行写入，生成的批注在用 Word 打开文档时要么会被静默移除，要么会触发文档修复错误。"
+
+#: ../../user/comments.rst:83
+msgid "Adding a Comment"
+msgstr "添加批注"
+
+#: ../../user/comments.rst:85
+msgid "A simple example is adding a comment to a paragraph::"
+msgstr "下面是一个向段落添加批注的简单示例： ::"
+
+#: ../../user/comments.rst:110
+msgid "The API documentation for :meth:`.Document.add_comment` provides further details."
+msgstr "更多细节请参阅 :meth:`.Document.add_comment` 的 API 文档。"
+
+#: ../../user/comments.rst:114
+msgid "Accessing and using the Comments collection"
+msgstr "访问与使用批注集合"
+
+#: ../../user/comments.rst:116
+msgid "The comments collection is accessed via the :attr:`.Document.comments` property::"
+msgstr "可通过 :attr:`.Document.comments` 属性访问批注集合： ::"
+
+#: ../../user/comments.rst:124
+msgid "The comments collection supports random access to a comment by its id::"
+msgstr "批注集合支持按批注 ID 随机访问单条批注： ::"
+
+#: ../../user/comments.rst:132
+msgid "Adding rich content to a comment"
+msgstr "向批注添加富文本内容"
+
+#: ../../user/comments.rst:134
+msgid "A comment is a *block-item container*, just like the document body or a table cell, so it can contain any content that can appear in those places. It does not contain page-layout sections and cannot contain a comment reference, but it can contain multiple paragraphs and/or tables, and runs within paragraphs can have emphasis such as bold or italic, and have images or hyperlinks."
+msgstr "批注与文档正文或表格单元格一样，都是 *块级项容器*\\ ，因此它可以包含这些位置所能容纳的各类内容。批注内部不包含页面布局意义上的节，也不能再包含批注引用，但它可以包含多个段落或表格，且段落中的文本片段可以设置粗体、斜体等强调格式，也可以包含图片或超链接。"
+
+#: ../../user/comments.rst:140
+msgid "A comment created with `text=\"\"` will contain a single paragraph with a single empty run containing the so-called *annotation reference* but no text. It's probably best to leave this run as it is but you can freely add additional runs to the paragraph that contain whatever content you like."
+msgstr "使用 ``text=\"\"`` 创建的批注会包含一个段落，其中只有一个承载所谓 *批注标记引用*\\ （annotation reference）但不含文本的空文本片段。最好原样保留这个初始文本片段，同时你可以自由地向该段落追加任意包含所需内容的新文本片段。"
+
+#: ../../user/comments.rst:145
+msgid "The methods for adding this content are the same as those used for the document and table cells::"
+msgstr "向批注添加此类内容的方法与在文档正文及表格单元格中使用的方法完全相同： ::"
+
+#: ../../user/comments.rst:159
+msgid "Updating comment metadata"
+msgstr "更新批注元数据"
+
+#: ../../user/comments.rst:161
+msgid "The author and initials metadata can be updated as desired::"
+msgstr "可以根据需要更新作者（author）和姓名缩写（initials）元数据： ::"

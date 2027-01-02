@@ -1,0 +1,237 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/comments.rst:3
+msgid "Comments"
+msgstr "批注"
+
+#: ../../dev/analysis/features/comments.rst:5
+msgid "Word allows *comments* to be added to a document. This is an aspect of the *reviewing* feature-set and is typically used by a second party to provide feedback to the author without changing the document itself."
+msgstr "Word 允许向文档中添加 *批注* 。这是 *审阅* 功能集的组成部分，通常供他人向作者提供反馈，而无需改动文档本身。"
+
+#: ../../dev/analysis/features/comments.rst:9
+msgid "The procedure is simple:"
+msgstr "操作步骤很简单："
+
+#: ../../dev/analysis/features/comments.rst:11
+msgid "You select some range of text with the mouse or Shift+Arrow keys"
+msgstr "使用鼠标或 Shift+方向键选中一段文本范围"
+
+#: ../../dev/analysis/features/comments.rst:12
+msgid "You press the *New Comment* button (Review toolbar)"
+msgstr "点击 *新建批注* 按钮（“审阅”工具栏）"
+
+#: ../../dev/analysis/features/comments.rst:13
+msgid "You type or paste in your comment"
+msgstr "输入或粘贴批注内容"
+
+#: ../../dev/analysis/features/comments.rst:17
+msgid "**Comment Anatomy.** Each comment has two parts, the *comment-reference* and the *comment-content*:"
+msgstr "**批注结构。** 每条批注由两部分组成： *批注引用* 与 *批注内容* ："
+
+#: ../../dev/analysis/features/comments.rst:20
+msgid "The *comment-refererence*, sometimes *comment-anchor*, is the text you selected before pressing the *New Comment* button. It is a *range* in the document content delimited by a start marker and an end marker, and containing the *id* of the comment that refers to it."
+msgstr "*批注引用* （有时也称 *批注锚点* ）是在点击 *新建批注* 按钮前选中的文本。它是文档内容中的一个 *范围* ，由起始标记和结束标记界定，并包含指向它的批注 *id* 。"
+
+#: ../../dev/analysis/features/comments.rst:25
+msgid "The *comment-content* is whatever content you typed or pasted in. The content for each comment is stored in the separate *comments-part* (part-name ``word/comments.xml``) as a distinct comment object. Each comment has a unique id, allowing a comment reference to be associated with its content and vice versa."
+msgstr "*批注内容* 是所输入或粘贴的内容。每条批注的内容都作为独立的批注对象存储在专门的 *批注部件* （部件名称为 ``word/comments.xml`` ）中。每条批注都具有唯一 id，用于将批注引用与其内容双向关联。"
+
+#: ../../dev/analysis/features/comments.rst:30
+msgid "**Comment Reference.** The comment-reference is a *range*. A range must both start and end at an even *run* boundary. Intuitively, a range corresponds to a *selection* of text in the Word UI, one formed by dragging with the mouse or using the *Shift-Arrow* keys."
+msgstr "**批注引用。** 批注引用是一个 *范围* 。范围的起止位置都必须落在完整的 *文本片段* 边界上。直观来看，范围对应于 Word 界面中通过鼠标拖拽或 *Shift-方向键* 形成的文本 *选区* 。"
+
+#: ../../dev/analysis/features/comments.rst:34
+msgid "In general a range can span \"run containers\", such as paragraphs, such that the range begins in one paragraph and ends in a later paragraph. However, a range must enclose *contiguous* runs, such that a range that contains only two vertically adjacent cells in a multi-column table is not possible (even though such a selection with the mouse is possible)."
+msgstr "一般而言，范围可以跨越“文本片段容器”（如段落），即从一个段落开始并在后续段落结束。但范围必须包含 *连续* 的文本片段，因此在多列表格中无法构造仅包含纵向相邻两个单元格的范围（尽管可以用鼠标做出这样的选区）。"
+
+#: ../../dev/analysis/features/comments.rst:40
+msgid "**Comment Content.** Interestingly, although commonly used to contain a single line of plain text, the comment-content can contain essentially any content that can appear in the document body. This includes rich text with emphasis, runs with a different typeface and size, both paragraph and character styles, hyperlinks, images, and tables. Note that tables do not appear in the comment as displayed in the *comment-sidebar* although they do apper in the *reviewing-pane*."
+msgstr "**批注内容。** 尽管批注通常只用于存放单行纯文本，但批注内容实际上几乎可以容纳文档正文中能出现的任何内容，包括带强调格式的富文本、具有不同字体和字号的文本片段、段落样式与字符样式、超链接、图像以及表格。注意：表格不会显示在 *批注侧边栏* 的批注视图中，但会显示在 *审阅窗格* 中。"
+
+#: ../../dev/analysis/features/comments.rst:47
+msgid "**Comment Metadata.** Each comment can be assigned *author*, *initals*, and *date* metadata. In Word, these fields are assigned automatically based on values in ``Settings > User`` of the installed Word application. These may be configured automatically in an enterprise installation, based on the user account, but by default they are empty."
+msgstr "**批注元数据。** 每条批注都可以指定 *author* （作者）、 *initials* （缩写）和 *date* （日期）元数据。在 Word 中，这些字段会根据所安装 Word 应用程序的 ``Settings > User`` 设置自动填充。在企业部署环境中可能会根据用户账户自动配置这些信息，但默认情况下它们为空。"
+
+#: ../../dev/analysis/features/comments.rst:52
+msgid "*author* metadata is required, although silently assigned the empty string by Word if the user name is not configured. *initials* is optional, but always set by Word, to the empty string if not configured. *date* is also optional, but always set by Word to the date and time the comment was added (seconds resolution, UTC)."
+msgstr "*author* 元数据是必填项，不过如果未配置用户名，Word 会静默将其设为空字符串。 *initials* 是可选项，但 Word 总会写入该属性（未配置时设为空字符串）。 *date* 同样是可选项，但 Word 总会将其设为添加批注时的日期和时间（精度到秒，UTC 时间）。"
+
+#: ../../dev/analysis/features/comments.rst:57
+msgid "**Additional Features.** Later versions of Word allow a comment to be *resolved*. A comment in this state will appear grayed-out in the Word UI. Later versions of Word also allow a comment to be *replied to*, forming a *comment thread*. Neither of these features is supported by the initial implementation of comments in *python-docx*."
+msgstr "**附加功能。** 较新版本的 Word 允许将批注标记为 *已解决* ，处于该状态的批注在 Word 界面中会呈置灰显示。较新版本的 Word 还支持 *回复* 批注，从而形成 *批注线索* 。 *python-docx* 的初始批注实现暂不支持这两项功能。"
+
+#: ../../dev/analysis/features/comments.rst:62
+msgid "The resolved-status and replies features are implemented as *extensions* and involve two additional comment-related parts:"
+msgstr "已解决状态与回复功能是作为 *扩展* 实现的，涉及另外两个与批注相关的部件："
+
+#: ../../dev/analysis/features/comments.rst:65
+msgid "`commentsExtended.xml` - contains completion (resolved) status and parent-id for threading comment responses; keys to `w15:paraId` of comment paragraph in `comments.xml`"
+msgstr "`commentsExtended.xml` —— 包含完成（已解决）状态以及用于组织批注回复线索的父级 id；通过 `comments.xml` 中批注段落的 `w15:paraId` 进行关联"
+
+#: ../../dev/analysis/features/comments.rst:68
+msgid "`commentsIds.xml` - maps `w16cid:paraId` to `w16cid:durableId`, not sure what that is exactly."
+msgstr "`commentsIds.xml` —— 将 `w16cid:paraId` 映射到 `w16cid:durableId` ，具体用途尚不明确。"
+
+#: ../../dev/analysis/features/comments.rst:71
+msgid "**Applicability.** Note that comments cannot be added to a header or footer and cannot be nested inside a comment itself. In general the *python-docx* API will not allow these operations but if you outsmart it then the resulting comment will either be silently removed or trigger a repair error when the document is loaded by Word."
+msgstr "**适用范围。** 注意，批注不能添加到页眉或页脚中，也不能嵌套在批注内部。通常 *python-docx* API 不会允许这类操作；但如果绕过限制强行写入，生成的批注在 Word 加载文档时要么会被静默移除，要么会触发文档修复错误。"
+
+#: ../../dev/analysis/features/comments.rst:78
+msgid "Word Behavior"
+msgstr "Word 行为"
+
+#: ../../dev/analysis/features/comments.rst:80
+msgid "A DOCX package does not contain a ``comments.xml`` part by default. It is added to the package when the first comment is added to the document."
+msgstr "DOCX 包默认不包含 ``comments.xml`` 部件，该部件会在向文档添加第一条批注时加入包中。"
+
+#: ../../dev/analysis/features/comments.rst:83
+msgid "A newly-created comment contains a single paragraph"
+msgstr "新建的批注包含单个段落"
+
+#: ../../dev/analysis/features/comments.rst:85
+msgid "Word starts `w:id` at 0 and increments from there. It appears to use a `max(comment_ids) + 1` algorithm rather than aggressively filling in id numbering gaps."
+msgstr "Word 的 `w:id` 从 0 开始递增，看起来采用的是 `max(comment_ids) + 1` 算法，而不会主动回填编号空缺。"
+
+#: ../../dev/analysis/features/comments.rst:89
+msgid "Word-behavior: looks like Word doesn't allow a \"zero-length\" comment reference; if you insert a comment when no text is selected, the word prior to the insertion-point is selected."
+msgstr "Word 行为：Word 似乎不允许“零长度”的批注引用；如果在未选中文本时插入批注，系统会自动选中插入点前方的词。"
+
+#: ../../dev/analysis/features/comments.rst:93
+msgid "Word allows a comment to be applied to a range that starts before any character and ends after any later character. However, the XML range-markers can only be placed between runs. Word accommodates this be breaking runs as necessary to start and stop at the desired character positions."
+msgstr "Word 允许对起始于任意字符之前、结束于后续任意字符之后的范围添加批注。然而 XML 范围标记只能放置在文本片段之间，Word 会按需拆分文本片段，使其在目标字符位置处起始和结束。"
+
+#: ../../dev/analysis/features/comments.rst:100
+msgid "MS API"
+msgstr "MS API"
+
+#: ../../dev/analysis/features/comments.rst:104
+msgid "**Document**::"
+msgstr "**Document** ::"
+
+#: ../../dev/analysis/features/comments.rst:108
+msgid "**Comments**"
+msgstr "**Comments**"
+
+#: ../../dev/analysis/features/comments.rst:110
+msgid "https://learn.microsoft.com/en-us/office/vba/api/word.comments::"
+msgstr "https://learn.microsoft.com/en-us/office/vba/api/word.comments::"
+
+#: ../../dev/analysis/features/comments.rst:122
+msgid "**Comment**"
+msgstr "**Comment**"
+
+#: ../../dev/analysis/features/comments.rst:124
+msgid "https://learn.microsoft.com/en-us/office/vba/api/word.comment::"
+msgstr "https://learn.microsoft.com/en-us/office/vba/api/word.comment::"
+
+#: ../../dev/analysis/features/comments.rst:155
+msgid "Candidate Protocol"
+msgstr "候选协议"
+
+#: ../../dev/analysis/features/comments.rst:159
+msgid "The critical required reference for adding a comment is the *range* referred to by the comment; i.e. the \"selection\" of text that is being commented on. Because this range must start and end at an even run boundary, it is enough to specify the first and last run in the range, where a single run can be both the start and end run::"
+msgstr "添加批注时最关键的必填引用是该批注所指向的 *范围* ，即被批注的文本“选区”。由于该范围必须起止于完整的文本片段边界，因此只需指定范围内的首尾文本片段即可（单个文本片段可以同时作为起始和结束文本片段）： ::"
+
+#: ../../dev/analysis/features/comments.rst:173
+msgid "A single run can be provided when that is more convenient::"
+msgstr "为方便起见，也可以直接传入单个文本片段： ::"
+
+#: ../../dev/analysis/features/comments.rst:182
+msgid "Note that `author` and `initials` are optional parameters; both default to the empty string."
+msgstr "注意 `author` 和 `initials` 是可选参数，两者默认均为空字符串。"
+
+#: ../../dev/analysis/features/comments.rst:185
+msgid "`text` is also an optional parameter and also defaults to the empty string. Omitting a `text` argument (or passing `text=\"\"`) produces a comment containing a single paragraph you can immediately add runs to and add additional paragraphs after:"
+msgstr "`text` 也是可选参数，默认同样为空字符串。省略 `text` 参数（或传入 `text=\"\"` ）会生成一条包含单个段落的批注，可以立即向其中添加文本片段，并在其后追加更多段落："
+
+#: ../../dev/analysis/features/comments.rst:199
+msgid "A method directly on |Run| may also be convenient, since you will always have the first run of the range in hand when adding a comment but may not have ready access to the ``document`` object::"
+msgstr "直接在 |Run| 上提供方法也会很方便，因为添加批注时手头总会有范围的第一个文本片段，但未必能直接拿到 ``document`` 对象： ::"
+
+#: ../../dev/analysis/features/comments.rst:210
+msgid "However, in this situation we would need to qualify the runs as being inside the document part and not in a header or footer or comment, and perhaps other invalid comment locations. I believe comments can be applied to footnotes and endnotes though."
+msgstr "不过在这种情况下，我们需要校验这些文本片段确实位于主文档部件内，而非位于页眉、页脚、批注或其他不允许添加批注的位置。但我认为脚注和尾注是可以添加批注的。"
+
+#: ../../dev/analysis/features/comments.rst:216
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/comments.rst:220
+msgid "``comments.xml`` (namespace declarations may vary)::"
+msgstr "``comments.xml`` （命名空间声明可能有所不同）： ::"
+
+#: ../../dev/analysis/features/comments.rst:245
+msgid "Comment reference in document body::"
+msgstr "文档正文中的批注引用： ::"
+
+#: ../../dev/analysis/features/comments.rst:262
+msgid "**Notes**"
+msgstr "**说明**"
+
+#: ../../dev/analysis/features/comments.rst:264
+msgid "`w:comment` is a *block-item* container, and can contain any content that can appear in a document body or table cell, including both paragraphs and tables (and whatever can go inside those, like images, hyperlinks, etc."
+msgstr "`w:comment` 是一个 *块级项* 容器，可以包含文档正文或表格单元格中能出现的任何内容，包括段落和表格（以及它们内部可容纳的图像、超链接等内容）。"
+
+#: ../../dev/analysis/features/comments.rst:268
+msgid "Word places the `w:annotationRef`-containing run as the first run in the first paragraph of the comment. I haven't been able to detect any behavior change caused by leaving this out or placing it elsewhere in the comment content."
+msgstr "Word 会将包含 `w:annotationRef` 的文本片段放在批注首段的第一个文本片段位置。目前尚未观察到省略该元素或将其放在批注内容其他位置会引起任何行为变化。"
+
+#: ../../dev/analysis/features/comments.rst:272
+msgid "Relationships referenced from within `w:comment` content are relationships *from the comments part* to the image part, hyperlink, etc."
+msgstr "`w:comment` 内容中所引用的关系是 *从批注部件出发* 指向图像部件、超链接等目标的关系。"
+
+#: ../../dev/analysis/features/comments.rst:275
+msgid "`w:commentRangeStart` and `w:commentRangeEnd` elements are *optional*. The authoritative position of the comment is the required `w:commentReference` element. This means the *ending* location of a comment anchor can be efficiently found using XPath."
+msgstr "`w:commentRangeStart` 和 `w:commentRangeEnd` 元素是 *可选的* 。批注的权威位置由必需的 `w:commentReference` 元素决定，这意味着可以通过 XPath 高效定位批注锚点的 *结束* 位置。"
+
+#: ../../dev/analysis/features/comments.rst:282
+msgid "Schema Excerpt"
+msgstr "Schema 摘录"
+
+#: ../../dev/analysis/features/comments.rst:284
+msgid "**Notes:**"
+msgstr "**说明：**"
+
+#: ../../dev/analysis/features/comments.rst:286
+msgid "`commentRangeStart` and `commentRangeEnd` are both type `CT_MarkupRange` and both belong to `EG_RunLevelElts` (peers of `w:r`) which gives them their positioning in the document structure."
+msgstr "`commentRangeStart` 和 `commentRangeEnd` 的类型均为 `CT_MarkupRange` ，且都属于 `EG_RunLevelElts` （与 `w:r` 同级），这决定了它们在文档结构中的位置。"
+
+#: ../../dev/analysis/features/comments.rst:290
+msgid "These two markers can occur at the *block* level, at the *run* level, or at the *table row* or *cell* level. However Word only seems to use them as peers of `w:r`. These can occur as a sibling to:"
+msgstr "这两个标记可以出现在 *块* 级、 *文本片段* 级，或 *表格行* 与 *单元格* 级；不过 Word 似乎只将它们用作 `w:r` 的同级元素。它们可以作为以下元素的同级节点出现："
+
+#: ../../dev/analysis/features/comments.rst:294
+msgid "a *paragraph* (`w:p`)"
+msgstr "*段落* （ `w:p` ）"
+
+#: ../../dev/analysis/features/comments.rst:295
+msgid "a *table* (`w:tbl`)"
+msgstr "*表格* （ `w:tbl` ）"
+
+#: ../../dev/analysis/features/comments.rst:296
+msgid "a *run* (`w:r`)"
+msgstr "*文本片段* （ `w:r` ）"
+
+#: ../../dev/analysis/features/comments.rst:297
+msgid "a *table row* (`w:tr`)"
+msgstr "*表格行* （ `w:tr` ）"
+
+#: ../../dev/analysis/features/comments.rst:298
+msgid "a *table cell* (`w:tc`)"
+msgstr "*表格单元格* （ `w:tc` ）"

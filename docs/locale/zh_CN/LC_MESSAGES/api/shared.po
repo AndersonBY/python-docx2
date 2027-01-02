@@ -1,0 +1,109 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: 2027-01-03 00:35+0800\n"
+"Last-Translator: python-docx2 contributors\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../api/shared.rst:5
+msgid "Shared classes"
+msgstr "共享类"
+
+#: ../../api/shared.rst:11
+msgid "Length objects"
+msgstr "长度对象"
+
+#: ../../api/shared.rst:13
+msgid "Length values in |docx| are expressed as a standardized |Length| value object. |Length| is a subclass of |int|, having all the behavior of an |int|. In addition, it has built-in units conversion properties, e.g.::"
+msgstr "|docx| 中的长度值均表示为标准化的 |Length| 值对象。 |Length| 是 |int| 的子类，具备 |int| 的全部行为，同时内置了单位换算属性，例如： ::"
+
+#: ../../api/shared.rst:22
+msgid "Length objects are constructed using a selection of convenience constructors, allowing values to be expressed in the units most appropriate to the context."
+msgstr "长度对象可通过一系列便捷构造函数创建，从而以最契合当前上下文的单位来表达长度值。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Length:1
+msgid "Base class for length constructor classes Inches, Cm, Mm, Px, and Emu."
+msgstr "长度构造类 Inches、Cm、Mm、Px 和 Emu 的基类。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Length:3
+msgid "Behaves as an int count of English Metric Units, 914,400 to the inch, 36,000 to the mm. Provides convenience unit conversion methods in the form of read-only properties. Immutable."
+msgstr "行为等同于表示英制公制单位（EMU）数量的整数（1 英寸等于 914,400 EMU，1 毫米等于 36,000 EMU）。以只读属性的形式提供便捷的单位换算方法。不可变对象。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Length.cm:1
+msgid "The equivalent length expressed in centimeters (float)."
+msgstr "以厘米为单位表示的等效长度（浮点数）。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Length.emu:1
+msgid "The equivalent length expressed in English Metric Units (int)."
+msgstr "以英制公制单位（EMU）表示的等效长度（整数）。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Length.inches:1
+msgid "The equivalent length expressed in inches (float)."
+msgstr "以英寸为单位表示的等效长度（浮点数）。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Length.mm:1
+msgid "The equivalent length expressed in millimeters (float)."
+msgstr "以毫米为单位表示的等效长度（浮点数）。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Length.pt:1
+msgid "Floating point length in points."
+msgstr "以磅（pt）为单位的浮点长度值。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Length.twips:1
+msgid "The equivalent length expressed in twips (int)."
+msgstr "以缇（twip）为单位表示的等效长度（整数）。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Inches:1
+msgid "Convenience constructor for length in inches, e.g. ``width = Inches(0.5)``."
+msgstr "以英寸为单位创建长度值的便捷构造函数，例如 ``width = Inches(0.5)`` 。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Cm:1
+msgid "Convenience constructor for length in centimeters, e.g. ``height = Cm(12)``."
+msgstr "以厘米为单位创建长度值的便捷构造函数，例如 ``height = Cm(12)`` 。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Mm:1
+msgid "Convenience constructor for length in millimeters, e.g. ``width = Mm(240.5)``."
+msgstr "以毫米为单位创建长度值的便捷构造函数，例如 ``width = Mm(240.5)`` 。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Pt:1
+msgid "Convenience value class for specifying a length in points."
+msgstr "用于以磅（pt）为单位指定长度的便捷值类。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Twips:1
+msgid "Convenience constructor for length in twips, e.g. ``width = Twips(42)``."
+msgstr "以缇（twip）为单位创建长度值的便捷构造函数，例如 ``width = Twips(42)`` 。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Twips:3
+msgid "A twip is a twentieth of a point, 635 EMU."
+msgstr "1 缇（twip）等于二十分之一磅，即 635 EMU。"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.Emu:1
+msgid "Convenience constructor for length in English Metric Units, e.g. ``width = Emu(457200)``."
+msgstr "以英制公制单位（EMU）创建长度值的便捷构造函数，例如 ``width = Emu(457200)`` 。"
+
+#: ../../api/shared.rst:49
+msgid "|RGBColor| objects"
+msgstr "|RGBColor| 对象"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.RGBColor:1
+msgid "Immutable value object defining a particular RGB color."
+msgstr "定义特定 RGB 颜色的不可变值对象。"
+
+#: ../../api/shared.rst:55
+msgid "`r`, `g`, and `b` are each an integer in the range 0-255 inclusive. Using the hexidecimal integer notation, e.g. `0x42` may enhance readability where hex RGB values are in use::"
+msgstr "`r` 、 `g` 和 `b` 均为 0 到 255（含）之间的整数。在使用十六进制 RGB 值时，采用十六进制整数字面量写法（如 `0x42` ）有助于提升可读性： ::"
+
+#: ../../../src/docx/shared.py:docstring of docx.shared.RGBColor.from_string:1
+msgid "Return a new instance from a 3- or 6-digit RGB hex string."
+msgstr "根据 3 位或 6 位 RGB 十六进制字符串创建并返回一个新实例。"

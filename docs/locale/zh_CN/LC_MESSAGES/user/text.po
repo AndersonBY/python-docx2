@@ -1,0 +1,253 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../user/text.rst:3
+msgid "Working with Text"
+msgstr "使用文本"
+
+#: ../../user/text.rst:5
+msgid "To work effectively with text, it's important to first understand a little about block-level elements like paragraphs and inline-level objects like runs."
+msgstr "要高效地处理文本，首先需要了解段落等块级元素与文本片段（run）等行内对象之间的区别。"
+
+#: ../../user/text.rst:11
+msgid "Block-level vs. inline text objects"
+msgstr "块级文本对象与行内文本对象"
+
+#: ../../user/text.rst:13
+msgid "The paragraph is the primary block-level object in Word."
+msgstr "段落是 Word 中最主要的块级对象。"
+
+#: ../../user/text.rst:15
+msgid "A block-level item flows the text it contains between its left and right edges, adding an additional line each time the text extends beyond its right boundary. For a paragraph, the boundaries are generally the page margins, but they can also be column boundaries if the page is laid out in columns, or cell boundaries if the paragraph occurs inside a table cell."
+msgstr "块级元素会在其左右边界之间流式排布所含文本，每当文本超出右边界时便自动换入新的一行。对于段落而言，左右边界通常是页面页边距；如果页面采用了分栏布局，边界则是栏边界；如果段落位于表格单元格内部，边界则是单元格边界。"
+
+#: ../../user/text.rst:21
+msgid "A table is also a block-level object."
+msgstr "表格同样属于块级对象。"
+
+#: ../../user/text.rst:23
+msgid "An inline object is a portion of the content that occurs inside a block-level item. An example would be a word that appears in bold or a sentence in all-caps. The most common inline object is a `run`. All content within a block container is inside of an inline object. Typically, a paragraph contains one or more runs, each of which contain some part of the paragraph's text."
+msgstr "行内对象是位于块级元素内部的一部分内容，例如一个加粗的单词或一句全部大写的文本。最常见的行内对象是 *文本片段*\\ （run）。块级容器中的所有内容都承载于行内对象之内；通常，一个段落包含一个或多个文本片段，每个文本片段保存该段落的一部分文本。"
+
+#: ../../user/text.rst:30
+msgid "The attributes of a block-level item specify its placement on the page, such items as indentation and space before and after a paragraph. The attributes of an inline item generally specify the font in which the content appears, things like typeface, font size, bold, and italic."
+msgstr "块级元素的属性决定它在页面上的排布位置，例如缩进以及段前、段后间距；行内元素的属性则通常决定内容的字体外观，例如字体名称、字号、粗体和斜体。"
+
+#: ../../user/text.rst:37
+msgid "Hyperlinks"
+msgstr "超链接"
+
+#: ../../user/text.rst:39
+msgid "Create a hyperlink with one or more formatted runs using :meth:`~docx.text.paragraph.Paragraph.add_hyperlink` and :meth:`~docx.text.hyperlink.Hyperlink.add_run`::"
+msgstr "使用 :meth:`~docx.text.paragraph.Paragraph.add_hyperlink` 和 :meth:`~docx.text.hyperlink.Hyperlink.add_run` 创建包含一个或多个带格式文本片段的超链接： ::"
+
+#: ../../user/text.rst:47
+msgid "The hyperlink ``text`` and external ``address`` can be updated after creation."
+msgstr "超链接创建后，仍可更新其 ``text`` 和外部链接地址 ``address``\\ 。"
+
+#: ../../user/text.rst:51
+msgid "Paragraph properties"
+msgstr "段落属性"
+
+#: ../../user/text.rst:53
+msgid "A paragraph has a variety of properties that specify its placement within its container (typically a page) and the way it divides its content into separate lines."
+msgstr "段落拥有多种属性，用于指定它在容器（通常是页面）中的位置，以及将内容划分为多行的方式。"
+
+#: ../../user/text.rst:57
+msgid "In general, it's best to define a *paragraph style* collecting these attributes into a meaningful group and apply the appropriate style to each paragraph, rather than repeatedly apply those properties directly to each paragraph. This is analogous to how Cascading Style Sheets (CSS) work with HTML. All the paragraph properties described here can be set using a style as well as applied directly to a paragraph."
+msgstr "一般而言，最佳做法是定义一个 *段落样式*\\ ，将这些属性归组为有意义的样式定义，再把相应样式应用到各个段落上，而不是在每个段落上重复直接设置这些属性。这与 HTML 中使用层叠样式表（CSS）的思路一致。此处介绍的所有段落属性既可以通过样式统一配置，也可以直接应用在单个段落上。"
+
+#: ../../user/text.rst:64
+msgid "The formatting properties of a paragraph are accessed using the |ParagraphFormat| object available using the paragraph's :attr:`~.Paragraph.paragraph_format` property."
+msgstr "可通过段落的 :attr:`~.Paragraph.paragraph_format` 属性获取 |ParagraphFormat| 对象，进而访问段落的各项格式属性。"
+
+#: ../../user/text.rst:70
+msgid "Horizontal alignment (justification)"
+msgstr "水平对齐（两端对齐）"
+
+#: ../../user/text.rst:72
+msgid "Also known as `justification`, the horizontal alignment of a paragraph can be set to left, centered, right, or fully justified (aligned on both the left and right sides) using values from the enumeration :ref:`WdParagraphAlignment`::"
+msgstr "段落的水平对齐方式（英文中也常称 *justification*\\ ）可通过 :ref:`WdParagraphAlignment` 枚举值设为左对齐、居中对齐、右对齐或两端对齐（左右两侧同时对齐）： ::"
+
+#: ../../user/text.rst:90
+msgid "Indentation"
+msgstr "缩进"
+
+#: ../../user/text.rst:92
+msgid "Indentation is the horizontal space between a paragraph and edge of its container, typically the page margin. A paragraph can be indented separately on the left and right side. The first line can also have a different indentation than the rest of the paragraph. A first line indented further than the rest of the paragraph has *first line indent*. A first line indented less has a *hanging indent*."
+msgstr "缩进是段落与其容器边缘（通常是页面页边距）之间的水平空白距离。段落的左侧和右侧可以分别设置缩进；首行也可以采用与段落其余行不同的缩进量。首行比其余行向内缩进更多时称为 *首行缩进*\\ ，首行缩进少于其余行时称为 *悬挂缩进*\\ 。"
+
+#: ../../user/text.rst:99
+msgid "Indentation is specified using a |Length| value, such as |Inches|, |Pt|, or |Cm|. Negative values are valid and cause the paragraph to overlap the margin by the specified amount. A value of |None| indicates the indentation value is inherited from the style hierarchy. Assigning |None| to an indentation property removes any directly-applied indentation setting and restores inheritance from the style hierarchy::"
+msgstr "缩进量使用 |Length| 值（例如 |Inches|\\ 、\\ |Pt| 或 |Cm|\\ ）指定。负值也是合法的，它会使段落向页边距区域内探出指定距离。值为 |None| 表示缩进量继承自样式层次结构；将缩进属性赋值为 |None| 会移除直接应用的缩进设置，恢复从样式层次结构继承： ::"
+
+#: ../../user/text.rst:119
+msgid "Right-side indent works in a similar way::"
+msgstr "右缩进的设置方式类似： ::"
+
+#: ../../user/text.rst:133
+msgid "First-line indent is specified using the :attr:`~.ParagraphFormat.first_line_indent` property and is interpreted relative to the left indent. A negative value indicates a hanging indent::"
+msgstr "首行缩进通过 :attr:`~.ParagraphFormat.first_line_indent` 属性指定，其数值相对于左缩进计算；负值表示悬挂缩进： ::"
+
+#: ../../user/text.rst:147
+msgid "Tab stops"
+msgstr "制表位"
+
+#: ../../user/text.rst:149
+msgid "A tab stop determines the rendering of a tab character in the text of a paragraph. In particular, it specifies the position where the text following the tab character will start, how it will be aligned to that position, and an optional leader character that will fill the horizontal space spanned by the tab."
+msgstr "制表位决定了段落文本中制表符的渲染效果。具体而言，它指定了制表符之后的文本从哪个水平位置开始排布、在该位置上采用何种对齐方式，以及可选的用于填充制表符所跨水平空白区域的前导符。"
+
+#: ../../user/text.rst:155
+msgid "The tab stops for a paragraph or style are contained in a |TabStops| object accessed using the :attr:`~.ParagraphFormat.tab_stops` property on |ParagraphFormat|::"
+msgstr "段落或样式的制表位保存在 |TabStops| 对象中，可通过 |ParagraphFormat| 上的 :attr:`~.ParagraphFormat.tab_stops` 属性访问： ::"
+
+#: ../../user/text.rst:163
+msgid "A new tab stop is added using the :meth:`~.TabStops.add_tab_stop` method::"
+msgstr "使用 :meth:`~.TabStops.add_tab_stop` 方法添加新的制表位： ::"
+
+#: ../../user/text.rst:171
+msgid "Alignment defaults to left, but may be specified by providing a member of the :ref:`WdTabAlignment` enumeration. The leader character defaults to spaces, but may be specified by providing a member of the :ref:`WdTabLeader` enumeration::"
+msgstr "制表位对齐方式默认为左对齐，也可传入 :ref:`WdTabAlignment` 枚举成员加以指定；前导符默认为空格，也可传入 :ref:`WdTabLeader` 枚举成员加以指定： ::"
+
+#: ../../user/text.rst:183
+msgid "Existing tab stops are accessed using sequence semantics on |TabStops|::"
+msgstr "可通过 |TabStops| 上的序列索引方式访问已有的制表位： ::"
+
+#: ../../user/text.rst:188
+msgid "More details are available in the |TabStops| and |TabStop| API documentation"
+msgstr "更多细节请参阅 |TabStops| 与 |TabStop| 的 API 文档。"
+
+#: ../../user/text.rst:192
+msgid "Paragraph spacing"
+msgstr "段落间距"
+
+#: ../../user/text.rst:194
+msgid "The :attr:`~.ParagraphFormat.space_before` and :attr:`~.ParagraphFormat.space_after` properties control the spacing between subsequent paragraphs, controlling the spacing before and after a paragraph, respectively. Inter-paragraph spacing is `collapsed` during page layout, meaning the spacing between two paragraphs is the maximum of the `space_after` for the first paragraph and the `space_before` of the second paragraph. Paragraph spacing is specified as a |Length| value, often using |Pt|::"
+msgstr ":attr:`~.ParagraphFormat.space_before` 和 :attr:`~.ParagraphFormat.space_after` 属性分别控制段落的段前间距与段后间距，从而调节相邻段落之间的距离。页面排版时，段间空白会发生 *折叠*\\ （collapse），即相邻两段之间的实际间距取前一段的 ``space_after`` 与后一段的 ``space_before`` 两者中的较大值。段落间距以 |Length| 值指定，通常使用 |Pt|\\ ： ::"
+
+#: ../../user/text.rst:216
+msgid "Line spacing"
+msgstr "行距"
+
+#: ../../user/text.rst:218
+msgid "Line spacing is the distance between subsequent baselines in the lines of a paragraph. Line spacing can be specified either as an absolute distance or relative to the line height (essentially the point size of the font used). A typical absolute measure would be 18 points. A typical relative measure would be double-spaced (2.0 line heights). The default line spacing is single-spaced (1.0 line heights)."
+msgstr "行距是段落内相邻两行基线之间的距离。行距既可以指定为绝对长度，也可以指定为相对于单倍行高（基本对应所用字体的磅值）的倍数。典型的绝对行距如 18 磅，典型的相对行距如双倍行距（2.0 倍行高）；默认行距为单倍行距（1.0 倍行高）。"
+
+#: ../../user/text.rst:225
+msgid "Line spacing is controlled by the interaction of the :attr:`~.ParagraphFormat.line_spacing` and :attr:`~.ParagraphFormat.line_spacing_rule` properties. :attr:`~.ParagraphFormat.line_spacing` is either a |Length| value, a (small-ish) |float|, or None. A |Length| value indicates an absolute distance. A |float| indicates a number of line heights. |None| indicates line spacing is inherited. :attr:`~.ParagraphFormat.line_spacing_rule` is a member of the :ref:`WdLineSpacing` enumeration or |None|::"
+msgstr "行距由 :attr:`~.ParagraphFormat.line_spacing` 和 :attr:`~.ParagraphFormat.line_spacing_rule` 两个属性共同控制。\\ :attr:`~.ParagraphFormat.line_spacing` 可以是 |Length| 值、较小的 |float| 浮点数或 ``None``\\ ：\\ |Length| 值表示绝对距离，\\ |float| 表示行高倍数，\\ |None| 表示继承行距。\\ :attr:`~.ParagraphFormat.line_spacing_rule` 则是 :ref:`WdLineSpacing` 枚举成员或 |None|\\ ： ::"
+
+#: ../../user/text.rst:256
+msgid "Pagination properties"
+msgstr "分页控制属性"
+
+#: ../../user/text.rst:258
+msgid "Four paragraph properties, :attr:`~.ParagraphFormat.keep_together`, :attr:`~.ParagraphFormat.keep_with_next`, :attr:`~.ParagraphFormat.page_break_before`, and :attr:`~.ParagraphFormat.widow_control` control aspects of how the paragraph behaves near page boundaries."
+msgstr ":attr:`~.ParagraphFormat.keep_together`\\ 、\\ :attr:`~.ParagraphFormat.keep_with_next`\\ 、\\ :attr:`~.ParagraphFormat.page_break_before` 和 :attr:`~.ParagraphFormat.widow_control` 这四个段落属性控制段落在靠近页面边界时的分页行为。"
+
+#: ../../user/text.rst:264
+msgid ":attr:`~.ParagraphFormat.keep_together` causes the entire paragraph to appear on the same page, issuing a page break before the paragraph if it would otherwise be broken across two pages."
+msgstr ":attr:`~.ParagraphFormat.keep_together`\\ （段中不分页）使整个段落保持在同一页上；如果该段落原本会被拆分到两页，则会在段前自动插入分页。"
+
+#: ../../user/text.rst:268
+msgid ":attr:`~.ParagraphFormat.keep_with_next` keeps a paragraph on the same page as the subsequent paragraph. This can be used, for example, to keep a section heading on the same page as the first paragraph of the section."
+msgstr ":attr:`~.ParagraphFormat.keep_with_next`\\ （与下段同页）使当前段落与紧随其后的下一段保持在同一页上。例如可用于确保章节标题与该节的第一段正文不会分处两页。"
+
+#: ../../user/text.rst:272
+msgid ":attr:`~.ParagraphFormat.page_break_before` causes a paragraph to be placed at the top of a new page. This could be used on a chapter heading to ensure chapters start on a new page."
+msgstr ":attr:`~.ParagraphFormat.page_break_before`\\ （段前分页）使段落始终置于新页面的顶部。例如可用于章标题，确保每一章都从新的一页开始。"
+
+#: ../../user/text.rst:276
+msgid ":attr:`~.ParagraphFormat.widow_control` breaks a page to avoid placing the first or last line of the paragraph on a separate page from the rest of the paragraph."
+msgstr ":attr:`~.ParagraphFormat.widow_control`\\ （孤行控制）通过调整分页位置，避免将段落的第一行或最后一行孤立地留在与其余行不同的页面上。"
+
+#: ../../user/text.rst:280
+msgid "All four of these properties are *tri-state*, meaning they can take the value |True|, |False|, or |None|. |None| indicates the property value is inherited from the style hierarchy. |True| means \"on\" and |False| means \"off\"::"
+msgstr "这四个属性均为 *三态* 属性，可以取值为 |True|\\ 、\\ |False| 或 |None|\\ 。\\ |None| 表示从样式层次结构继承该属性值，\\ |True| 表示“开启”，\\ |False| 表示“关闭”： ::"
+
+#: ../../user/text.rst:295
+msgid "Apply character formatting"
+msgstr "应用字符格式"
+
+#: ../../user/text.rst:297
+msgid "Character formatting is applied at the Run level. Examples include font typeface and size, bold, italic, and underline."
+msgstr "字符格式在文本片段（Run）级别上应用，包括字体名称、字号、粗体、斜体和下划线等。"
+
+#: ../../user/text.rst:300
+msgid "A |Run| object has a read-only :attr:`~.Run.font` property providing access to a |Font| object. A run's |Font| object provides properties for getting and setting the character formatting for that run."
+msgstr "|Run| 对象带有一个只读的 :attr:`~.Run.font` 属性，用于访问 |Font| 对象。文本片段的 |Font| 对象提供了读取和设置该文本片段字符格式的各项属性。"
+
+#: ../../user/text.rst:304
+msgid "Several examples are provided here. For a complete set of the available properties, see the |Font| API documentation."
+msgstr "下面给出几个常见示例；完整的可用属性列表请参阅 |Font| 的 API 文档。"
+
+#: ../../user/text.rst:307
+msgid "The font for a run can be accessed like this::"
+msgstr "可以按如下方式访问文本片段的字体对象： ::"
+
+#: ../../user/text.rst:314
+msgid "Typeface and size are set like this::"
+msgstr "按如下方式设置字体名称和字号： ::"
+
+#: ../../user/text.rst:320
+msgid "Many font properties are *tri-state*, meaning they can take the values |True|, |False|, and |None|. |True| means the property is \"on\", |False| means it is \"off\". Conceptually, the |None| value means \"inherit\". A run exists in the style inheritance hierarchy and by default inherits its character formatting from that hierarchy. Any character formatting directly applied using the |Font| object overrides the inherited values."
+msgstr "许多字体属性都是 *三态* 属性，即可以取值为 |True|\\ 、\\ |False| 或 |None|\\ 。\\ |True| 表示“开启”该属性，\\ |False| 表示“关闭”该属性，而 |None| 在概念上表示“继承”。文本片段处于样式继承层次结构中，默认从该层次结构继承字符格式；通过 |Font| 对象直接设置的任何字符格式都会覆盖继承而来的值。"
+
+#: ../../user/text.rst:327
+msgid "Bold and italic are tri-state properties, as are all-caps, strikethrough, superscript, and many others. See the |Font| API documentation for a full list::"
+msgstr "粗体和斜体都是三态属性，全部大写、删除线、上标等众多属性同样如此。完整列表请参阅 |Font| 的 API 文档： ::"
+
+#: ../../user/text.rst:343
+msgid "Underline is a bit of a special case. It is a hybrid of a tri-state property and an enumerated value property. |True| means single underline, by far the most common. |False| means no underline, but more often |None| is the right choice if no underlining is wanted. The other forms of underlining, such as double or dashed, are specified with a member of the :ref:`WdUnderline` enumeration::"
+msgstr "下划线是一个比较特殊的属性，它结合了三态属性与枚举值属性。\\ |True| 表示最常用的单下划线；\\ |False| 表示无下划线，不过如果不需要下划线，通常更适合设为 |None|\\ 。双下划线、虚线下划线等其他下划线形式，可通过 :ref:`WdUnderline` 枚举成员来指定： ::"
+
+#: ../../user/text.rst:357
+msgid "Font color"
+msgstr "字体颜色"
+
+#: ../../user/text.rst:359
+msgid "Each |Font| object has a |ColorFormat| object that provides access to its color, accessed via its read-only :attr:`~.Font.color` property."
+msgstr "每个 |Font| 对象都包含一个 |ColorFormat| 对象，可通过只读属性 :attr:`~.Font.color` 访问以读取或设置字体颜色。"
+
+#: ../../user/text.rst:362
+msgid "Apply a specific RGB color to a font::"
+msgstr "为字体应用指定的 RGB 颜色： ::"
+
+#: ../../user/text.rst:367
+msgid "A font can also be set to a theme color by assigning a member of the :ref:`MsoThemeColorIndex` enumeration::"
+msgstr "也可以通过赋值为 :ref:`MsoThemeColorIndex` 枚举成员，将字体设为文档主题色： ::"
+
+#: ../../user/text.rst:373
+msgid "A font's color can be restored to its default (inherited) value by assigning |None| to either the :attr:`~.ColorFormat.rgb` or :attr:`~.ColorFormat.theme_color` attribute of |ColorFormat|::"
+msgstr "将 |ColorFormat| 的 :attr:`~.ColorFormat.rgb` 或 :attr:`~.ColorFormat.theme_color` 属性赋值为 |None|\\ ，即可将字体颜色恢复为默认（继承）值： ::"
+
+#: ../../user/text.rst:379
+msgid "Determining the color of a font begins with determining its color type::"
+msgstr "读取字体颜色时，首先应判断其颜色类型： ::"
+
+#: ../../user/text.rst:384
+msgid "The value of the :attr:`~.ColorFormat.type` property can be a member of the :ref:`MsoColorType` enumeration or None. `MSO_COLOR_TYPE.RGB` indicates it is an RGB color. `MSO_COLOR_TYPE.THEME` indicates a theme color. `MSO_COLOR_TYPE.AUTO` indicates its value is determined automatically by the application, usually set to black. (This value is relatively rare.) |None| indicates no color is applied and the color is inherited from the style hierarchy; this is the most common case."
+msgstr ":attr:`~.ColorFormat.type` 属性的值可以是 :ref:`MsoColorType` 枚举成员或 ``None``\\ 。\\ ``MSO_COLOR_TYPE.RGB`` 表示 RGB 颜色；\\ ``MSO_COLOR_TYPE.THEME`` 表示主题色；\\ ``MSO_COLOR_TYPE.AUTO`` 表示由应用程序自动决定颜色（通常为黑色，该取值相对少见）；\\ |None| 表示未直接指定颜色，而是从样式层次结构继承，这是最常见的情况。"
+
+#: ../../user/text.rst:392
+msgid "When the color type is `MSO_COLOR_TYPE.RGB`, the :attr:`~.ColorFormat.rgb` property will be an |RGBColor| value indicating the RGB color::"
+msgstr "当颜色类型为 ``MSO_COLOR_TYPE.RGB`` 时，\\ :attr:`~.ColorFormat.rgb` 属性将返回表示该 RGB 颜色的 |RGBColor| 值： ::"
+
+#: ../../user/text.rst:398
+msgid "When the color type is `MSO_COLOR_TYPE.THEME`, the :attr:`~.ColorFormat.theme_color` property will be a member of :ref:`MsoThemeColorIndex` indicating the theme color::"
+msgstr "当颜色类型为 ``MSO_COLOR_TYPE.THEME`` 时，\\ :attr:`~.ColorFormat.theme_color` 属性将返回表示该主题色的 :ref:`MsoThemeColorIndex` 枚举成员： ::"

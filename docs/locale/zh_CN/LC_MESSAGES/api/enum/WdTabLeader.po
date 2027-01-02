@@ -1,0 +1,76 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../api/enum/WdTabLeader.rst:4
+msgid "``WD_TAB_LEADER``"
+msgstr "``WD_TAB_LEADER``"
+
+#: ../../api/enum/WdTabLeader.rst:6
+msgid "Specifies the character to use as the leader with formatted tabs."
+msgstr "指定格式化制表位所使用的前导符字符。"
+
+#: ../../api/enum/WdTabLeader.rst:10
+msgid "SPACES"
+msgstr "SPACES"
+
+#: ../../api/enum/WdTabLeader.rst:11
+msgid "Spaces. Default."
+msgstr "空格。默认值。"
+
+#: ../../api/enum/WdTabLeader.rst:13
+msgid "DOTS"
+msgstr "DOTS"
+
+#: ../../api/enum/WdTabLeader.rst:14
+msgid "Dots."
+msgstr "圆点。"
+
+#: ../../api/enum/WdTabLeader.rst:16
+msgid "DASHES"
+msgstr "DASHES"
+
+#: ../../api/enum/WdTabLeader.rst:17
+msgid "Dashes."
+msgstr "短划线。"
+
+#: ../../api/enum/WdTabLeader.rst:19
+msgid "LINES"
+msgstr "LINES"
+
+#: ../../api/enum/WdTabLeader.rst:20
+msgid "Double lines."
+msgstr "双线。"
+
+#: ../../api/enum/WdTabLeader.rst:22
+msgid "HEAVY"
+msgstr "HEAVY"
+
+#: ../../api/enum/WdTabLeader.rst:23
+msgid "A heavy line."
+msgstr "粗实线。"
+
+#: ../../api/enum/WdTabLeader.rst:25
+msgid "MIDDLE_DOT"
+msgstr "MIDDLE_DOT"
+
+#: ../../api/enum/WdTabLeader.rst:26
+msgid "A vertically-centered dot."
+msgstr "垂直居中的圆点。"
+

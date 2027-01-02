@@ -66,6 +66,3 @@ TEXT_1
 
 TEXT_2
     Specifies the Text 2 theme color.
-
-MIXED
-    Indicates multiple theme colors are used.

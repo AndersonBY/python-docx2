@@ -1,0 +1,97 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../user/sections.rst:4
+msgid "Working with Sections"
+msgstr "使用节"
+
+#: ../../user/sections.rst:6
+msgid "Word supports the notion of a `section`, a division of a document having the same page layout settings, such as margins and page orientation. This is how, for example, a document can contain some pages in portrait layout and others in landscape. Each section also defines the headers and footers that apply to the pages of that section."
+msgstr "Word 支持 *节*\\ （section）的概念，即将文档划分为具有相同页面布局设置（如页边距和纸张方向）的片段。例如，同一份文档中之所以能让部分页面采用纵向布局、另一些页面采用横向布局，正是通过分节实现的。此外，每一节还定义了应用于该节各页面的页眉和页脚。"
+
+#: ../../user/sections.rst:11
+msgid "Most Word documents have only the single section that comes by default and further, most of those have no reason to change the default margins or other page layout. But when you `do` need to change the page layout, you'll need to understand sections to get it done."
+msgstr "大多数 Word 文档只包含默认自带的单个节，而且通常也无需更改默认页边距或其他页面布局。但当你 *确实* 需要调整页面布局时，就必须了解节的工作方式。"
+
+#: ../../user/sections.rst:17
+msgid "Accessing sections"
+msgstr "访问节"
+
+#: ../../user/sections.rst:19
+msgid "Access to document sections is provided by the ``sections`` property on the |Document| object::"
+msgstr "可以通过 |Document| 对象上的 ``sections`` 属性访问文档中的各个节： ::"
+
+#: ../../user/sections.rst:38
+msgid "It's theoretically possible for a document not to have any explicit sections, although I've yet to see this occur in the wild. If you're accessing an unpredictable population of .docx files you may want to provide for that possibility using a ``len()`` check or ``try`` block to avoid an uncaught ``IndexError`` exception stopping your program."
+msgstr "理论上文档可能不包含任何显式定义的节，不过在实际应用中几乎见不到这种情况。如果你需要处理来源不可控的大批 ``.docx`` 文件，可以通过 ``len()`` 检查或 ``try`` 语句块加以防范，以免未捕获的 ``IndexError`` 异常导致程序中断。"
+
+#: ../../user/sections.rst:46
+msgid "Adding a new section"
+msgstr "添加新节"
+
+#: ../../user/sections.rst:50
+msgid "The :meth:`Document.add_section` method allows a new section to be started at the end of the document. Paragraphs and tables added after calling this method will appear in the new section::"
+msgstr ":meth:`Document.add_section` 方法可以在文档末尾开启一个新节。调用该方法之后添加的段落和表格都会出现在这个新节中： ::"
+
+#: ../../user/sections.rst:63
+msgid "Section properties"
+msgstr "节属性"
+
+#: ../../user/sections.rst:67
+msgid "The |Section| object has properties that allow page layout settings to be discovered and specified."
+msgstr "|Section| 对象提供了用于读取和设置页面布局的属性。"
+
+#: ../../user/sections.rst:72
+msgid "Section start type"
+msgstr "分节符类型"
+
+#: ../../user/sections.rst:74
+msgid ":attr:`Section.start_type` describes the type of break that precedes the section::"
+msgstr ":attr:`Section.start_type` 描述了位于该节之前的分节符类型： ::"
+
+#: ../../user/sections.rst:83
+msgid "Values of ``start_type`` are members of the :ref:`WdSectionStart` enumeration."
+msgstr "``start_type`` 的取值为 :ref:`WdSectionStart` 枚举的成员。"
+
+#: ../../user/sections.rst:87
+msgid "Page dimensions and orientation"
+msgstr "页面尺寸与方向"
+
+#: ../../user/sections.rst:89
+msgid "Three properties on |Section| describe page dimensions and orientation. Together these can be used, for example, to change the orientation of a section from portrait to landscape::"
+msgstr "|Section| 上的三个属性共同描述了页面尺寸与纸张方向。例如，可以配合使用它们将某一节的纸张方向从纵向改为横向： ::"
+
+#: ../../user/sections.rst:104
+msgid "Page margins"
+msgstr "页边距"
+
+#: ../../user/sections.rst:106
+msgid "Seven properties on |Section| together specify the various edge spacings that determine where text appears on the page::"
+msgstr "|Section| 上的七个属性共同指定了各边缘间距，从而决定文本在页面上的排版区域： ::"
+
+#: ../../user/sections.rst:125
+msgid "Text columns"
+msgstr "文本分栏"
+
+#: ../../user/sections.rst:127
+msgid "Text can flow through multiple columns within a section. The number of columns, the space between them, and the separator line can be configured independently::"
+msgstr "同一节内的文本可以按多栏流式排布。栏数、栏间距以及分隔线均可独立配置： ::"
+
+#: ../../user/sections.rst:134
+msgid "``column_count`` must be at least 1. ``column_spacing`` is a |Length| value or ``None`` when no spacing is specified. ``column_separator`` is a boolean."
+msgstr "``column_count`` 必须至少为 1。\\ ``column_spacing`` 为 |Length| 值，未指定间距时为 ``None``\\ 。\\ ``column_separator`` 为布尔值。"

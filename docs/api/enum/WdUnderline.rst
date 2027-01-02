@@ -7,6 +7,9 @@ Specifies the style of underline applied to a run of characters.
 
 ----
 
+INHERITED
+    Inherit underline setting from containing paragraph.
+
 NONE
     No underline. This setting overrides any inherited underline value, so can
     be used to remove underline from a run that inherits underlining from its

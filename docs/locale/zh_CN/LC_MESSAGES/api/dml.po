@@ -1,0 +1,65 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: 2027-01-03 00:35+0800\n"
+"Last-Translator: python-docx2 contributors\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../api/dml.rst:5
+msgid "DrawingML objects"
+msgstr "DrawingML 对象"
+
+#: ../../api/dml.rst:7
+msgid "Low-level drawing elements like color that appear in various document contexts."
+msgstr "出现在文档各类上下文中的底层绘图元素（例如颜色）。"
+
+#: ../../api/dml.rst:12
+msgid "|ColorFormat| objects"
+msgstr "|ColorFormat| 对象"
+
+#: ../../../src/docx/dml/color.py:docstring of docx.dml.color.ColorFormat:1
+msgid "Provides access to color settings like RGB color, theme color, and luminance adjustments."
+msgstr "提供对 RGB 颜色、主题颜色及亮度调整等颜色设置的访问。"
+
+#: ../../../src/docx/dml/color.py:docstring of docx.dml.color.ColorFormat.rgb:1
+msgid "An |RGBColor| value or |None| if no RGB color is specified."
+msgstr "返回一个 |RGBColor| 值；若未指定 RGB 颜色，则返回 |None| 。"
+
+#: ../../../src/docx/dml/color.py:docstring of docx.dml.color.ColorFormat.rgb:3
+msgid "When :attr:`type` is `MSO_COLOR_TYPE.RGB`, the value of this property will always be an |RGBColor| value. It may also be an |RGBColor| value if :attr:`type` is `MSO_COLOR_TYPE.THEME`, as Word writes the current value of a theme color when one is assigned. In that case, the RGB value should be interpreted as no more than a good guess however, as the theme color takes precedence at rendering time. Its value is |None| whenever :attr:`type` is either |None| or `MSO_COLOR_TYPE.AUTO`."
+msgstr "当 :attr:`type` 为 `MSO_COLOR_TYPE.RGB` 时，此属性的值始终是一个 |RGBColor| 对象。如果 :attr:`type` 为 `MSO_COLOR_TYPE.THEME` ，此属性也可能返回 |RGBColor| 值，因为 Word 在设置主题颜色时会一并写入其当时的实际 RGB 值；但在这种情况下，渲染时以主题颜色为准，该 RGB 值仅供参考。每当 :attr:`type` 为 |None| 或 `MSO_COLOR_TYPE.AUTO` 时，此属性的值均为 |None| 。"
+
+#: ../../../src/docx/dml/color.py:docstring of docx.dml.color.ColorFormat.rgb:10
+msgid "Assigning an |RGBColor| value causes :attr:`type` to become `MSO_COLOR_TYPE.RGB` and any theme color is removed. Assigning |None| causes any color to be removed such that the effective color is inherited from the style hierarchy."
+msgstr "赋值为 |RGBColor| 会使 :attr:`type` 变为 `MSO_COLOR_TYPE.RGB` 并移除原有的主题颜色。赋值为 |None| 会移除当前层级的颜色设置，使实际生效的颜色从样式层级中继承。"
+
+#: ../../../src/docx/dml/color.py:docstring of docx.dml.color.ColorFormat.theme_color:1
+msgid "Member of :ref:`MsoThemeColorIndex` or |None| if no theme color is specified."
+msgstr "返回 :ref:`MsoThemeColorIndex` 的枚举成员；若未指定主题颜色，则返回 |None| 。"
+
+#: ../../../src/docx/dml/color.py:docstring of docx.dml.color.ColorFormat.theme_color:3
+msgid "When :attr:`type` is `MSO_COLOR_TYPE.THEME`, the value of this property will always be a member of :ref:`MsoThemeColorIndex`. When :attr:`type` has any other value, the value of this property is |None|."
+msgstr "当 :attr:`type` 为 `MSO_COLOR_TYPE.THEME` 时，此属性的值始终为 :ref:`MsoThemeColorIndex` 的成员；当 :attr:`type` 为其他任何值时，此属性的值为 |None| 。"
+
+#: ../../../src/docx/dml/color.py:docstring of docx.dml.color.ColorFormat.theme_color:7
+msgid "Assigning a member of :ref:`MsoThemeColorIndex` causes :attr:`type` to become `MSO_COLOR_TYPE.THEME`. Any existing RGB value is retained but ignored by Word. Assigning |None| causes any color specification to be removed such that the effective color is inherited from the style hierarchy."
+msgstr "赋值为 :ref:`MsoThemeColorIndex` 的成员会使 :attr:`type` 变为 `MSO_COLOR_TYPE.THEME` ，已有的 RGB 值会被保留但会被 Word 忽略。赋值为 |None| 会移除所有颜色定义，使实际生效的颜色从样式层级中继承。"
+
+#: ../../../src/docx/dml/color.py:docstring of docx.dml.color.ColorFormat.type:1
+msgid "Read-only."
+msgstr "只读。"
+
+#: ../../../src/docx/dml/color.py:docstring of docx.dml.color.ColorFormat.type:3
+msgid "A member of :ref:`MsoColorType`, one of RGB, THEME, or AUTO, corresponding to the way this color is defined. Its value is |None| if no color is applied at this level, which causes the effective color to be inherited from the style hierarchy."
+msgstr ":ref:`MsoColorType` 的成员（RGB、THEME 或 AUTO 之一），对应此颜色的定义方式。若当前层级未设置颜色，则其值为 |None| ，此时实际生效的颜色从样式层级中继承。"

@@ -1,0 +1,325 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:3
+msgid "Table - Merge Cells"
+msgstr "表格 —— 合并单元格"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:5
+msgid "Word allows contiguous table cells to be merged, such that two or more cells appear to be a single cell. Cells can be merged horizontally (spanning multple columns) or vertically (spanning multiple rows). Cells can also be merged both horizontally and vertically at the same time, producing a cell that spans both rows and columns. Only rectangular ranges of cells can be merged."
+msgstr "Word 允许合并相邻的表格单元格，使两个或多个单元格在视觉上合为一个单元格。单元格可以水平合并（跨越多列），也可以垂直合并（跨越多行），还可以同时进行水平与垂直合并，从而形成既跨行又跨列的单元格。只有矩形范围内的单元格才能合并。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:14
+msgid "Table diagrams"
+msgstr "表格示意图说明"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:16
+msgid "Diagrams like the one below are used to depict tables in this analysis. Horizontal spans are depicted as a continuous horizontal cell without vertical dividers within the span. Vertical spans are depicted as a vertical sequence of cells of the same width where continuation cells are separated by a dashed top border and contain a caret ('^') to symbolize the continuation of the cell above. Cell 'addresses' are depicted at the column and row grid lines. This is conceptually convenient as it reuses the notion of list indices (and slices) and makes certain operations more intuitive to specify. The merged cell `A` below has top, left, bottom, and right values of 0, 0, 2, and 2 respectively::"
+msgstr "本分析采用如下所示的字符示意图来描绘表格。水平跨区表示为跨区内没有竖向分隔线的连续横向单元格；垂直跨区表示为一组等宽纵向排列的单元格序列，其中延续单元格以虚线顶边框分隔，并标有插入符（'^'）以表示对上方单元格的延续。单元格“坐标地址”标注在列与行的网格线位置上；这种标法借用了列表索引（及切片）的概念，便于直观表达各类操作。下图中合并单元格 `A` 的上、左、下、右边界值分别为 0、0、2、2： ::"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:38
+msgid "Basic cell access protocol"
+msgstr "基本单元格访问协议"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:40
+msgid "There are three ways to access a table cell:"
+msgstr "访问表格单元格共有三种方式："
+
+#: ../../dev/analysis/features/table/cell-merge.rst:42
+msgid "``Table.cell(row_idx, col_idx)``"
+msgstr "``Table.cell(row_idx, col_idx)``"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:43
+msgid "``Row.cells[col_idx]``"
+msgstr "``Row.cells[col_idx]``"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:44
+msgid "``Column.cells[col_idx]``"
+msgstr "``Column.cells[col_idx]``"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:47
+msgid "Accessing the middle cell of a 3 x 3 table::"
+msgstr "访问 3 x 3 表格正中间的单元格： ::"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:58
+msgid "Basic merge protocol"
+msgstr "基本合并协议"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:60
+msgid "A merge is specified using two diagonal cells::"
+msgstr "通过指定对角线上的两个单元格来执行合并： ::"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:80
+msgid "Accessing a merged cell"
+msgstr "访问合并后的单元格"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:82
+msgid "A cell is accessed by its \"layout grid\" position regardless of any spans that may be present. A grid address that falls in a span returns the top-leftmost cell in that span. This means a span has as many addresses as layout grid cells it spans. For example, the merged cell `A` above can be addressed as (0, 0), (0, 1), (1, 0), or (1, 1). This addressing scheme leads to desirable access behaviors when spans are present in the table."
+msgstr "无论表格中是否存在合并跨区，单元格始终按其“布局网格”位置进行访问。落在某个跨区内的任意网格坐标都会返回该跨区最左上角的起始单元格。这意味着一个跨区跨越了多少个布局网格单元，就拥有多少个可访问坐标。例如上文中的合并单元格 `A` 可通过 (0, 0)、(0, 1)、(1, 0) 或 (1, 1) 访问。这种寻址方案在表格包含跨区时能够提供非常自然一致的访问行为。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:89
+msgid "The length of Row.cells is always equal to the number of grid columns, regardless of any spans that are present. Likewise, the length of Column.cells is always equal to the number of table rows, regardless of any spans."
+msgstr "无论是否存在任何跨区，Row.cells 的长度始终等于网格列数；同样地，Column.cells 的长度始终等于表格行数。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:122
+msgid "Cell content behavior on merge"
+msgstr "合并时的单元格内容处理"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:124
+msgid "When two or more cells are merged, any existing content is concatenated and placed in the resulting merged cell. Content from each original cell is separated from that in the prior original cell by a paragraph mark. An original cell having no content is skipped in the contatenation process. In Python, the procedure would look roughly like this::"
+msgstr "合并两个或多个单元格时，原有的全部内容会依次拼接并放入合并后的单元格中。每个原单元格的内容与前一个原单元格的内容之间以段落标记分隔；没有内容的原单元格在拼接过程中会被跳过。用 Python 表示，其处理逻辑大致如下： ::"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:134
+msgid "Merging four cells with content ``'a'``, ``'b'``, ``''``, and ``'d'`` respectively results in a merged cell having text ``'a\\nb\\nd'``."
+msgstr "合并内容分别为 ``'a'`` 、 ``'b'`` 、 ``''`` 和 ``'d'`` 的四个单元格，得到的合并单元格文本为 ``'a\\nb\\nd'`` 。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:139
+msgid "Cell size behavior on merge"
+msgstr "合并时的单元格尺寸处理"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:141
+msgid "Cell width and height, if present, are added when cells are merged::"
+msgstr "合并单元格时，若单元格指定了宽度和高度，则会将对应宽高累加： ::"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:152
+msgid "Removing a redundant row or column"
+msgstr "消除冗余行或列"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:154
+msgid "**Collapsing a column.** When all cells in a grid column share the same ``w:gridSpan`` specification, the spanned columns can be collapsed into a single column by removing the ``w:gridSpan`` attributes."
+msgstr "**折叠列。** 当某一网格列中的所有单元格都具有完全相同的 ``w:gridSpan`` 跨列设置时，可以通过移除 ``w:gridSpan`` 属性将这些被跨越的列折叠合并为单列。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:160
+msgid "Word behavior"
+msgstr "Word 行为"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:162
+msgid "Row and Column access in the MS API just plain breaks when the table is not uniform. `Table.Rows(n)` and `Cell.Row` raise `EnvironmentError` when a table contains a vertical span, and `Table.Columns(n)` and `Cell.Column` unconditionally raise `EnvironmentError` when the table contains a horizontal span. We can do better."
+msgstr "在非规整表格上，MS API 的行与列访问会直接失效：当表格包含垂直跨区时， `Table.Rows(n)` 和 `Cell.Row` 会抛出 `EnvironmentError` ；当表格包含水平跨区时， `Table.Columns(n)` 和 `Cell.Column` 也会无条件抛出 `EnvironmentError` 。我们可以做得更好。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:168
+msgid "`Table.Cell(n, m)` works on any non-uniform table, although it uses a *visual grid* that greatly complicates access. It raises an error for `n` or `m` out of visual range, and provides no way other than try/except to determine what that visual range is, since `Row.Count` and `Column.Count` are unavailable."
+msgstr "`Table.Cell(n, m)` 虽然可在任意非规整表格上工作，但它使用的是 *视觉网格* ，使访问逻辑变得极为复杂。当 `n` 或 `m` 超出视觉范围时它会报错，而且由于 `Row.Count` 和 `Column.Count` 不可用，除了靠 try/except 试错之外根本无法得知视觉范围的边界。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:174
+msgid "In a merge operation, the text of the continuation cells is appended to that of the origin cell as separate paragraph(s)."
+msgstr "在合并操作中，各延续单元格的文本会作为独立段落追加到起始单元格文本之后。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:177
+msgid "If a merge range contains previously merged cells, the range must completely enclose the merged cells."
+msgstr "如果合并范围包含此前已合并的单元格，则新合并范围必须完整包围已合并的单元格区域。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:180
+msgid "Word resizes a table (adds rows) when a cell is referenced by an out-of-bounds row index. If the column identifier is out of bounds, an exception is raised. This behavior will not be implemented in |docx|."
+msgstr "在 Word 中通过越界行索引引用单元格时会自动扩展表格（增加行），而列标识越界时则抛出异常。 |docx| 不会实现这种隐式扩表行为。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:186
+msgid "Glossary"
+msgstr "术语表"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:188
+msgid "layout grid"
+msgstr "布局网格（layout grid）"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:189
+msgid "The regular two-dimensional matrix of rows and columns that determines the layout of cells in the table. The grid is primarily defined by the `w:gridCol` elements that define the layout columns for the table. Each row essentially duplicates that layout for an additional row, although its height can differ from other rows. Every actual cell in the table must begin and end on a layout grid \"line\", whether the cell is merged or not."
+msgstr "决定表格中单元格布局的规则二维行列矩阵。网格主要由定义表格布局列的 `w:gridCol` 元素确定；每一行本质上都是将该列布局在纵向上复制一行（各行高度可以不同）。无论是否合并，表格中的每个实际单元格都必须起止于布局网格的“网格线”上。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:197
+msgid "span"
+msgstr "跨区（span）"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:198
+msgid "The single \"combined\" cell occupying the area of a set of merged cells."
+msgstr "占据一组被合并单元格区域的单个“组合”单元格。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:200
+msgid "skipped cell"
+msgstr "跳过单元格（skipped cell）"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:201
+msgid "The WordprocessingML (WML) spec allows for 'skipped' cells, where a layout cell location contains no actual cell. I can't find a way to make a table like this using the Word UI and haven't experimented yet to see whether Word will load one constructed by hand in the XML."
+msgstr "WordprocessingML（WML）规范允许存在“跳过的”单元格，即某个布局网格位置上不包含实际单元格。目前在 Word 界面中找不到创建此类表格的方法，也尚未测试 Word 能否加载手工构造出此类 XML 的表格。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:206
+msgid "uniform table"
+msgstr "规整表格（uniform table）"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:207
+msgid "A table in which each cell corresponds exactly to a layout cell. A uniform table contains no spans or skipped cells."
+msgstr "每个单元格都与布局网格单元一一对应的表格。规整表格不包含任何跨区或跳过单元格。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:210
+msgid "non-uniform table"
+msgstr "非规整表格（non-uniform table）"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:211
+msgid "A table that contains one or more spans, such that not every cell corresponds to a single layout cell. I suppose it would apply when there was one or more skipped cells too, but in this analysis the term is only used to indicate a table with one or more spans."
+msgstr "包含一个或多个跨区、因而并非每个单元格都对应单个布局网格单元的表格。按理说存在跳过单元格时也属于非规整表格，但在本分析中该术语仅用于指代包含至少一个跨区的表格。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:216
+msgid "uniform cell"
+msgstr "规整单元格（uniform cell）"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:217
+msgid "A cell not part of a span, occupying a single cell in the layout grid."
+msgstr "不属于任何跨区、在布局网格中仅占据单个网格单元的单元格。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:219
+msgid "origin cell"
+msgstr "起始单元格（origin cell）"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:220
+msgid "The top-leftmost cell in a span. Contrast with *continuation cell*."
+msgstr "跨区最左上角的单元格，与 *延续单元格* 相对。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:222
+msgid "continuation cell"
+msgstr "延续单元格（continuation cell）"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:223
+msgid "A layout cell that has been subsumed into a span. A continuation cell is mostly an abstract concept, although a actual `w:tc` element will always exist in the XML for each continuation cell in a vertical span."
+msgstr "已并入跨区中的布局网格单元。延续单元格主要是一个抽象概念，不过在垂直跨区的每一行延续位置上，XML 中始终会实际存在一个对应的 `w:tc` 元素。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:229
+msgid "Understanding merge XML intuitively"
+msgstr "直观理解合并单元格的 XML 结构"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:231
+msgid "A key insight is that merged cells always look like the diagram below. Horizontal spans are accomplished with a single `w:tc` element in each row, using the `gridSpan` attribute to span additional grid columns. Vertical spans are accomplished with an identical cell in each continuation row, having the same `gridSpan` value, and having vMerge set to `continue` (the default). These vertical continuation cells are depicted in the diagrams below with a dashed top border and a caret ('^') in the left-most grid column to symbolize the continuation of the cell above.::"
+msgstr "一个核心认识是：合并单元格在底层结构上始终如下图所示。水平跨区通过在所在行保留单个 `w:tc` 元素并用 `gridSpan` 属性跨越额外网格列来实现；垂直跨区则通过在每个延续行放置一个具有相同 `gridSpan` 值、且将 vMerge 设为 `continue` （默认值）的同宽单元格来实现。在下图中，这些垂直延续单元格用虚线顶边框并在最左侧网格列标以插入符（'^'）来表示对上方单元格的延续： ::"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:251
+msgid "The table depicted above corresponds to this XML (minimized for clarity)::"
+msgstr "上图所示的表格对应如下 XML（为清晰起见已作精简）： ::"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:286
+msgid "XML Semantics"
+msgstr "XML 语义"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:288
+msgid "In a horizontal merge, the ``<w:tc w:gridSpan=\"?\">`` attribute indicates the number of columns the cell should span. Only the leftmost cell is preserved; the remaining cells in the merge are deleted."
+msgstr "在水平合并中， ``<w:tc w:gridSpan=\"?\">`` 属性指明该单元格跨越的列数。仅保留最左侧的单元格，合并区域内的其余横向单元格均被删除。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:292
+msgid "For merging vertically, the ``w:vMerge`` table cell property of the uppermost cell of the column is set to the value \"restart\" of type ``w:ST_Merge``. The following, lower cells included in the vertical merge must have the ``w:vMerge`` element present in their cell property (``w:TcPr``) element. Its value should be set to \"continue\", although it is not necessary to explicitely define it, as it is the default value. A vertical merge ends as soon as a cell ``w:TcPr`` element lacks the ``w:vMerge`` element. Similarly to the ``w:gridSpan`` element, the ``w:vMerge`` elements are only required when the table's layout is not uniform across its different columns. In the case it is, only the topmost cell is kept; the other lower cells in the merged area are deleted along with their ``w:vMerge`` elements and the ``w:trHeight`` table row property is used to specify the combined height of the merged cells."
+msgstr "在垂直合并中，该列最上方起始单元格的 ``w:vMerge`` 单元格属性值设为 ``w:ST_Merge`` 类型的“restart”。下方纳入垂直合并的各单元格都必须在其单元格属性（ ``w:TcPr`` ）元素中包含 ``w:vMerge`` 元素，其值应为“continue”（由于“continue”是默认值，无需显式写出）。一旦后续某个单元格的 ``w:TcPr`` 中不再包含 ``w:vMerge`` 元素，本次垂直合并即告结束。与 ``w:gridSpan`` 类似，只有当表格各列的纵向布局不统一时才必须使用 ``w:vMerge`` 元素；若整行所有列同步合并，则只需保留最上方的一行单元格，删除下方各行及其 ``w:vMerge`` 元素，并用 ``w:trHeight`` 表格行属性指定合并后的总行高即可。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:308
+msgid "len() implementation for Row.cells and Column.cells"
+msgstr "Row.cells 与 Column.cells 的 len() 实现"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:310
+msgid "Each ``Row`` and ``Column`` object provides access to the collection of cells it contains. The length of these cell collections is unaffected by the presence of merged cells."
+msgstr "每个 ``Row`` 和 ``Column`` 对象都提供对其所含单元格集合的访问。这些单元格集合的长度不受合并单元格存在与否的影响。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:314
+msgid "`len()` always bases its count on the layout grid, as though there were no merged cells."
+msgstr "`len()` 始终以布局网格为基准计数，视同不存在任何合并单元格。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:317
+msgid "``len(Table.columns)`` is the number of `w:gridCol` elements, representing the number of grid columns, without regard to the presence of merged cells in the table."
+msgstr "``len(Table.columns)`` 等于 `w:gridCol` 元素的数量（即网格列数），与表格中是否存在合并单元格无关。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:321
+msgid "``len(Table.rows)`` is the number of `w:tr` elements, regardless of any merged cells that may be present in the table."
+msgstr "``len(Table.rows)`` 等于 `w:tr` 元素的数量，与表格中是否存在合并单元格无关。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:324
+msgid "``len(Row.cells)`` is the number of grid columns, regardless of whether any cells in the row are merged."
+msgstr "``len(Row.cells)`` 等于网格列数，无论该行中是否有单元格被合并。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:327
+msgid "``len(Column.cells)`` is the number of rows in the table, regardless of whether any cells in the column are merged."
+msgstr "``len(Column.cells)`` 等于表格总行数，无论该列中是否有单元格被合并。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:332
+msgid "Merging a cell already containing a span"
+msgstr "合并已包含跨区的单元格"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:334
+msgid "One or both of the \"diagonal corner\" cells in a merge operation may itself be a merged cell, as long as the specified region is rectangular."
+msgstr "合并操作所指定的两个“对角”单元格中的一个或两个本身也可以是已合并单元格，只要最终围成的区域仍是矩形即可。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:337
+msgid "For example::"
+msgstr "例如： ::"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:352
+msgid "or::"
+msgstr "或者： ::"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:368
+msgid "Conversely, either of these two merge operations would be illegal::"
+msgstr "反之，以下两种合并操作均不合法： ::"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:385
+msgid "General algorithm"
+msgstr "通用算法"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:387
+msgid "find top-left and target width, height"
+msgstr "确定左上角起始位置以及目标宽度和高度"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:388
+msgid "for each tr in target height, tc.grow_right(target_width)"
+msgstr "遍历目标高度范围内的每个 tr，执行 tc.grow_right(target_width)"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:392
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:396
+msgid "A 3 x 3 table where an area defined by the 2 x 2 topleft cells has been merged, demonstrating the combined use of the ``w:gridSpan`` as well as the ``w:vMerge`` elements, as produced by Word::"
+msgstr "由 Word 生成的 3 x 3 表格（左上角 2 x 2 单元格区域已合并），展示了 ``w:gridSpan`` 与 ``w:vMerge`` 元素的组合用法： ::"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:458
+msgid "Schema excerpt"
+msgstr "Schema 摘录"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:553
+msgid "Open Issues"
+msgstr "待解决问题"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:555
+msgid "Does Word allow \"skipped\" cells at the beginning of a row (`w:gridBefore` element)? These are described in the spec, but I don't see a way in the Word UI to create such a table."
+msgstr "Word 是否支持行首的“跳过”单元格（ `w:gridBefore` 元素）？规范中描述了这一元素，但在 Word 界面中未找到创建此类表格的途径。"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:561
+msgid "Ressources"
+msgstr "参考资料"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:563
+msgid "`Cell.Merge Method on MSDN`_"
+msgstr "`Cell.Merge Method on MSDN`_"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:569
+msgid "Relevant sections in the ISO Spec"
+msgstr "ISO 规范相关章节"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:570
+msgid "17.4.17 gridSpan (Grid Columns Spanned by Current Table Cell)"
+msgstr "17.4.17 gridSpan（当前表格单元格跨越的网格列数）"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:571
+msgid "17.4.84 vMerge (Vertically Merged Cell)"
+msgstr "17.4.84 vMerge（垂直合并单元格）"
+
+#: ../../dev/analysis/features/table/cell-merge.rst:572
+msgid "17.18.57 ST_Merge (Merged Cell Type)"
+msgstr "17.18.57 ST_Merge（合并单元格类型）"

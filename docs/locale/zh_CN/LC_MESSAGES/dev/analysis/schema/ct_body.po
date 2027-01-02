@@ -1,0 +1,88 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../dev/analysis/schema/ct_body.rst:3
+msgid "``CT_Body``"
+msgstr "``CT_Body``"
+
+#: ../../dev/analysis/schema/ct_body.rst:1
+msgid "Schema Name"
+msgstr "Schema 名称"
+
+#: ../../dev/analysis/schema/ct_body.rst:1
+msgid "CT_Body"
+msgstr "CT_Body"
+
+#: ../../dev/analysis/schema/ct_body.rst:1
+msgid "Spec Name"
+msgstr "规范名称"
+
+#: ../../dev/analysis/schema/ct_body.rst:1
+msgid "Document Body"
+msgstr "文档主体"
+
+#: ../../dev/analysis/schema/ct_body.rst:1
+msgid "Tag(s)"
+msgstr "标签"
+
+#: ../../dev/analysis/schema/ct_body.rst:1
+msgid "w:body"
+msgstr "w:body"
+
+#: ../../dev/analysis/schema/ct_body.rst:1
+msgid "Namespace"
+msgstr "命名空间"
+
+#: ../../dev/analysis/schema/ct_body.rst:1
+msgid "wordprocessingml (wml.xsd)"
+msgstr "wordprocessingml (wml.xsd)"
+
+#: ../../dev/analysis/schema/ct_body.rst:1
+msgid "Spec Section"
+msgstr "规范章节"
+
+#: ../../dev/analysis/schema/ct_body.rst:1
+msgid "17.2.2"
+msgstr "17.2.2"
+
+#: ../../dev/analysis/schema/ct_body.rst:20
+msgid "Spec text"
+msgstr "规范原文"
+
+#: ../../dev/analysis/schema/ct_body.rst:22
+msgid "This element specifies the contents of the body of the document -- the main document editing surface."
+msgstr "此元素指定文档主体的内容——即主文档编辑区域。"
+
+#: ../../dev/analysis/schema/ct_body.rst:25
+msgid "The document body contains what is referred to as *block-level markup* -- markup which can exist as a sibling element to paragraphs in a WordprocessingML document."
+msgstr "文档主体包含所谓的 *块级标记* ——即在 WordprocessingML 文档中可作为段落同级元素存在的标记。"
+
+#: ../../dev/analysis/schema/ct_body.rst:29
+msgid "Example: Consider a document with a single paragraph in the main document story. This document would require the following WordprocessingML in its main document part::"
+msgstr "示例：假设某个文档的主文档正文中仅包含一个段落，则该文档的主文档部件需要包含如下 WordprocessingML："
+
+#: ../../dev/analysis/schema/ct_body.rst:39
+msgid "The fact that the paragraph is inside the body element makes it part of the main document story."
+msgstr "该段落位于 body 元素内部，这使其成为主文档正文的一部分。"
+
+#: ../../dev/analysis/schema/ct_body.rst:44
+msgid "Schema excerpt"
+msgstr "Schema 摘录"
+

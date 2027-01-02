@@ -1,0 +1,109 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/text/font-color.rst:3
+msgid "Font Color"
+msgstr "字体颜色"
+
+#: ../../dev/analysis/features/text/font-color.rst:5
+msgid "Color, as a topic, extends beyond the |Font| object; font color is just the first place it's come up. Accordingly, it bears a little deeper thought than usual since we'll want to reuse the same objects and protocol to specify color in the other contexts; it makes sense to craft a general solution that will bear the expected reuse."
+msgstr "颜色这一主题并不局限于 |Font| 对象，字体颜色只是最先涉及它的地方。因此值得在此做更深入的考量：既然我们希望在其他场景中复用相同的颜色对象与调用协议，设计一套可复用的通用方案就尤为必要。"
+
+#: ../../dev/analysis/features/text/font-color.rst:11
+msgid "There are three historical sources to draw from for this API."
+msgstr "设计此 API 时可参考三个背景来源："
+
+#: ../../dev/analysis/features/text/font-color.rst:13
+msgid "The `w:rPr/w:color` element. This is used by default when applying color directly to text or when setting the text color of a style. This corresponds to the `Font.Color` property (undocumented, unfortunately). This element supports RGB colors, theme colors, and a tint or shade of a theme color."
+msgstr "`w:rPr/w:color` 元素。直接为文本设置颜色或设置样式的文本颜色时默认使用该元素，对应于 `Font.Color` 属性（遗憾的是官方未提供其文档）。该元素支持 RGB 颜色、主题颜色以及主题颜色的淡色（tint）或深色（shade）变体。"
+
+#: ../../dev/analysis/features/text/font-color.rst:19
+msgid "The `w:rPr/w14:textFill` element. This is used by Word for fancy text like gradient and shadow effects. This corresponds to the `Font.Fill` property."
+msgstr "`w:rPr/w14:textFill` 元素。Word 用它实现渐变、阴影等花式文本效果，对应于 `Font.Fill` 属性。"
+
+#: ../../dev/analysis/features/text/font-color.rst:22
+msgid "The PowerPoint font color UI. This seems like a reasonable compromise between the prior two, allowing direct-ish access to common color options while holding the door open for the `Font.fill` operations to be added later if required."
+msgstr "PowerPoint 字体颜色界面模型。它在前两者之间取得了合理折中，既能便捷地访问常用颜色选项，又为日后按需扩充 `Font.fill` 操作留出了空间。"
+
+#: ../../dev/analysis/features/text/font-color.rst:28
+msgid "Candidate Protocol"
+msgstr "候选协议"
+
+#: ../../dev/analysis/features/text/font-color.rst:30
+msgid ":class:`docx.text.run.Run` has a font property::"
+msgstr ":class:`docx.text.run.Run` 具有 font 属性： ::"
+
+#: ../../dev/analysis/features/text/font-color.rst:41
+msgid ":class:`docx.text.run.Font` has a read-only color property, returning a :class:`docx.dml.color.ColorFormat` object::"
+msgstr ":class:`docx.text.run.Font` 具有只读的 color 属性，返回一个 :class:`docx.dml.color.ColorFormat` 对象： ::"
+
+#: ../../dev/analysis/features/text/font-color.rst:52
+msgid ":class:`docx.dml.color.ColorFormat` has a read-only :attr:`type` property and read/write :attr:`rgb`, :attr:`theme_color`, and :attr:`brightness` properties."
+msgstr ":class:`docx.dml.color.ColorFormat` 具有只读属性 :attr:`type` ，以及可读写属性 :attr:`rgb` 、 :attr:`theme_color` 和 :attr:`brightness` 。"
+
+#: ../../dev/analysis/features/text/font-color.rst:56
+msgid ":attr:`ColorFormat.type` returns one of `MSO_COLOR_TYPE.RGB`, `MSO_COLOR_TYPE.THEME`, `MSO_COLOR_TYPE.AUTO`, or |None|, the latter indicating font has no directly-applied color::"
+msgstr ":attr:`ColorFormat.type` 返回 `MSO_COLOR_TYPE.RGB` 、 `MSO_COLOR_TYPE.THEME` 、 `MSO_COLOR_TYPE.AUTO` 或 |None| 之一，其中 |None| 表示字体没有直接应用的颜色： ::"
+
+#: ../../dev/analysis/features/text/font-color.rst:63
+msgid ":attr:`ColorFormat.rgb` returns an |RGBColor| object when `type` is `MSO_COLOR_TYPE.RGB`. It may also report an RGBColor value when `type` is `MSO_COLOR_TYPE.THEME`, since an RGB color may also be present in that case. According to the spec, the RGB color value is ignored when a theme color is specified, but Word writes the current RGB value of the theme color along with the theme color name (e.g. 'accent1') when assigning a theme color; perhaps as a convenient value for a file browser to use. The value of `.type` must be consulted to determine whether the RGB value is operative or a \"best-guess\"::"
+msgstr "当 `type` 为 `MSO_COLOR_TYPE.RGB` 时， :attr:`ColorFormat.rgb` 返回一个 |RGBColor| 对象。当 `type` 为 `MSO_COLOR_TYPE.THEME` 时，它也可能返回一个 RGBColor 值，因为此时 XML 中同样可能带有 RGB 颜色值。根据规范，指定主题颜色时会忽略 RGB 颜色值，但 Word 在分配主题颜色时会将该主题颜色当前的 RGB 值与主题颜色名称（如 'accent1'）一并写出（或许是为了方便文件预览工具直接读取）。因此必须结合 `.type` 的值来判断该 RGB 值是实际生效值还是仅供参考的“近似值”： ::"
+
+#: ../../dev/analysis/features/text/font-color.rst:78
+msgid "Assigning an |RGBColor| value to :attr:`ColorFormat.rgb` causes :attr:`ColorFormat.type` to become `MSO_COLOR_TYPE.RGB`::"
+msgstr "将 |RGBColor| 值赋给 :attr:`ColorFormat.rgb` 会使 :attr:`ColorFormat.type` 变为 `MSO_COLOR_TYPE.RGB` ： ::"
+
+#: ../../dev/analysis/features/text/font-color.rst:89
+msgid ":attr:`ColorFormat.theme_color` returns a member of :ref:`MsoThemeColorIndex` when `type` is `MSO_COLOR_TYPE.THEME`::"
+msgstr "当 `type` 为 `MSO_COLOR_TYPE.THEME` 时， :attr:`ColorFormat.theme_color` 返回 :ref:`MsoThemeColorIndex` 的一个枚举成员： ::"
+
+#: ../../dev/analysis/features/text/font-color.rst:97
+msgid "Assigning a member of :ref:`MsoThemeColorIndex` to :attr:`ColorFormat.theme_color` causes :attr:`ColorFormat.type` to become `MSO_COLOR_TYPE.THEME`::"
+msgstr "将 :ref:`MsoThemeColorIndex` 的成员赋给 :attr:`ColorFormat.theme_color` 会使 :attr:`ColorFormat.type` 变为 `MSO_COLOR_TYPE.THEME` ： ::"
+
+#: ../../dev/analysis/features/text/font-color.rst:109
+msgid "The :attr:`ColorFormat.brightness` attribute can be used to select a tint or shade of a theme color. Assigning the value 0.1 produces a color 10% brighter (a tint); assigning -0.1 produces a color 10% darker (a shade)::"
+msgstr ":attr:`ColorFormat.brightness` 属性可用于选择主题颜色的淡色或深色变体。赋值 0.1 会使颜色提亮 10%（淡色 tint），赋值 -0.1 会使颜色变暗 10%（深色 shade）： ::"
+
+#: ../../dev/analysis/features/text/font-color.rst:127
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/text/font-color.rst:131
+msgid "Baseline paragraph with no font color::"
+msgstr "未设置字体颜色的基准段落： ::"
+
+#: ../../dev/analysis/features/text/font-color.rst:139
+msgid "Paragraph with directly-applied RGB color::"
+msgstr "直接应用了 RGB 颜色的段落： ::"
+
+#: ../../dev/analysis/features/text/font-color.rst:155
+msgid "Run with directly-applied theme color::"
+msgstr "直接应用了主题颜色的文本片段： ::"
+
+#: ../../dev/analysis/features/text/font-color.rst:164
+msgid "Run with 40% tint of Text 2 theme color::"
+msgstr "应用了“文本 2”主题颜色 40% 淡色变体的文本片段： ::"
+
+#: ../../dev/analysis/features/text/font-color.rst:173
+msgid "Run with 25% shade of Accent 2 theme color::"
+msgstr "应用了“着色 2”主题颜色 25% 深色变体的文本片段： ::"
+
+#: ../../dev/analysis/features/text/font-color.rst:184
+msgid "Schema excerpt"
+msgstr "Schema 摘录"

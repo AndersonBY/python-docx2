@@ -1,0 +1,149 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/table/table-cell.rst:3
+msgid "Table Cell"
+msgstr "表格单元格"
+
+#: ../../dev/analysis/features/table/table-cell.rst:5
+msgid "All content in a table is contained in a cell. A cell also has several properties affecting its size, appearance, and how the content it contains is formatted."
+msgstr "表格中的所有内容都容纳在单元格内。单元格还具有若干控制其尺寸、外观以及内部内容排版格式的属性。"
+
+#: ../../dev/analysis/features/table/table-cell.rst:11
+msgid "Candidate protocol"
+msgstr "候选协议"
+
+#: ../../dev/analysis/features/table/table-cell.rst:13
+msgid "Cell.vertical_alignment::"
+msgstr "Cell.vertical_alignment::"
+
+#: ../../dev/analysis/features/table/table-cell.rst:27
+msgid "MS API - Partial Summary"
+msgstr "MS API —— 部分摘要"
+
+#: ../../dev/analysis/features/table/table-cell.rst:29
+msgid "Merge()"
+msgstr "Merge()"
+
+#: ../../dev/analysis/features/table/table-cell.rst:30
+msgid "Split()"
+msgstr "Split()"
+
+#: ../../dev/analysis/features/table/table-cell.rst:31
+msgid "Borders"
+msgstr "Borders"
+
+#: ../../dev/analysis/features/table/table-cell.rst:32
+msgid "BottomPadding (and Left, Right, Top)"
+msgstr "BottomPadding（以及 Left、Right、Top）"
+
+#: ../../dev/analysis/features/table/table-cell.rst:33
+msgid "Column"
+msgstr "Column"
+
+#: ../../dev/analysis/features/table/table-cell.rst:34
+msgid "ColumnIndex"
+msgstr "ColumnIndex"
+
+#: ../../dev/analysis/features/table/table-cell.rst:35
+msgid "FitText"
+msgstr "FitText"
+
+#: ../../dev/analysis/features/table/table-cell.rst:36
+msgid "Height"
+msgstr "Height"
+
+#: ../../dev/analysis/features/table/table-cell.rst:37
+msgid "HeightRule (one of WdRowHeightRule_ enumeration)"
+msgstr "HeightRule（ WdRowHeightRule_ 枚举成员之一）"
+
+#: ../../dev/analysis/features/table/table-cell.rst:38
+msgid "Preferred Width"
+msgstr "Preferred Width"
+
+#: ../../dev/analysis/features/table/table-cell.rst:39
+msgid "Row"
+msgstr "Row"
+
+#: ../../dev/analysis/features/table/table-cell.rst:40
+msgid "RowIndex"
+msgstr "RowIndex"
+
+#: ../../dev/analysis/features/table/table-cell.rst:41
+msgid "Shading"
+msgstr "Shading"
+
+#: ../../dev/analysis/features/table/table-cell.rst:42
+msgid "Tables"
+msgstr "Tables"
+
+#: ../../dev/analysis/features/table/table-cell.rst:43
+msgid "VerticalAlignment"
+msgstr "VerticalAlignment"
+
+#: ../../dev/analysis/features/table/table-cell.rst:44
+msgid "Width"
+msgstr "Width"
+
+#: ../../dev/analysis/features/table/table-cell.rst:45
+msgid "WordWrap"
+msgstr "WordWrap"
+
+#: ../../dev/analysis/features/table/table-cell.rst:49
+msgid "WD_ALIGN_VERTICAL Enumeration"
+msgstr "WD_ALIGN_VERTICAL 枚举"
+
+#: ../../dev/analysis/features/table/table-cell.rst:51
+msgid "wdAlignVerticalBoth (101)"
+msgstr "wdAlignVerticalBoth (101)"
+
+#: ../../dev/analysis/features/table/table-cell.rst:52
+msgid "This is an option in the OpenXml spec, but not in Word itself. It's not clear what Word behavior this setting produces. If you find out please let us know and we'll update the documentation. Otherwise, probably best to avoid this option."
+msgstr "这是 OpenXML 规范中定义的一个选项，但 Word 本身并未提供此选项。目前尚不清楚该设置在 Word 中会产生何种行为；如有所了解欢迎告知以便更新文档，否则建议避免使用此选项。"
+
+#: ../../dev/analysis/features/table/table-cell.rst:57
+msgid "wdAlignVerticalBottom (3)"
+msgstr "wdAlignVerticalBottom (3)"
+
+#: ../../dev/analysis/features/table/table-cell.rst:58
+msgid "Text is aligned to the bottom border of the cell."
+msgstr "文本向单元格底边框对齐。"
+
+#: ../../dev/analysis/features/table/table-cell.rst:60
+msgid "wdAlignVerticalCenter (1)"
+msgstr "wdAlignVerticalCenter (1)"
+
+#: ../../dev/analysis/features/table/table-cell.rst:61
+msgid "Text is aligned to the center of the cell."
+msgstr "文本在单元格中垂直居中对齐。"
+
+#: ../../dev/analysis/features/table/table-cell.rst:63
+msgid "wdAlignVerticalTop (0)"
+msgstr "wdAlignVerticalTop (0)"
+
+#: ../../dev/analysis/features/table/table-cell.rst:64
+msgid "Text is aligned to the top border of the cell."
+msgstr "文本向单元格顶边框对齐。"
+
+#: ../../dev/analysis/features/table/table-cell.rst:68
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/table/table-cell.rst:91
+msgid "Schema Definitions"
+msgstr "Schema 定义"

@@ -21,21 +21,29 @@ The main Document and related objects.
    :exclude-members: styles_part
 
 
+|BulkDocumentBuilder| objects
+-----------------------------
+
+.. autoclass:: docx.bulk.BulkDocumentBuilder
+   :members:
+
+
 |CoreProperties| objects
 -------------------------
 
 Each |Document| object provides access to its |CoreProperties| object via its
-:attr:`core_properties` attribute. A |CoreProperties| object provides
-read/write access to the so-called *core properties* for the document. The
-core properties are author, category, comments, content_status, created,
-identifier, keywords, language, last_modified_by, last_printed, modified,
-revision, subject, title, and version.
+:attr:`~docx.document.Document.core_properties` attribute. A |CoreProperties|
+object provides read/write access to the so-called *core properties* for the
+document. The core properties are author, category, comments, content_status,
+created, identifier, keywords, language, last_modified_by, last_printed,
+modified, revision, subject, title, and version.
 
 Each property is one of three types, |str|, |datetime|, or |int|. String
 properties are limited in length to 255 characters and return an empty string
-('') if not set. Date properties are assigned and returned as |datetime|
-objects without timezone, i.e. in UTC. Any timezone conversions are the
-responsibility of the client. Date properties return |None| if not set.
+('') if not set. Date properties are read back as UTC-aware |datetime| objects
+(``datetime.timezone.utc``); on assignment, values are formatted directly as
+``YYYY-MM-DDTHH:MM:SSZ`` without timezone conversion, so callers should convert
+datetimes to UTC before assigning. Date properties return |None| if not set.
 
 |docx| does not automatically set any of the document core properties other
 than to add a core properties part to a presentation that doesn't have one

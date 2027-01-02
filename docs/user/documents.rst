@@ -52,9 +52,8 @@ Things to note:
   and earlier won't work). While you might not be able to manipulate all the
   contents yet, whatever is already in there will load and save just fine. The
   feature set is still being built out, so you can't add or change things like
-  headers or footnotes yet, but if the document has them |docx| is polite
-  enough to leave them alone and smart enough to save them without actually
-  understanding what they are.
+  footnotes yet, but if the document has them |docx| leaves them intact when
+  saving.
 
 * If you use the same filename to open and save the file, |docx| will obediently
   overwrite the original file without a peep. You'll want to make sure that's
@@ -68,27 +67,45 @@ Opening a 'file-like' document
 save to a file-like object. This can be handy when you want to get the source
 or target document over a network connection or from a database and don't want
 to (or aren't allowed to) interact with the file system. In practice this means
-you can pass an open file or StringIO/BytesIO stream object to open or save
-a document like so::
+you can pass an open binary file or :class:`io.BytesIO` stream object to open
+or save a document like so::
 
-    f = open('foobar.docx', 'rb')
-    document = Document(f)
-    f.close()
-
-    # or
+    from io import BytesIO
 
     with open('foobar.docx', 'rb') as f:
-        source_stream = StringIO(f.read())
+        source_stream = BytesIO(f.read())
+
     document = Document(source_stream)
     source_stream.close()
     ...
-    target_stream = StringIO()
+    target_stream = BytesIO()
     document.save(target_stream)
 
-The ``'rb'`` file open mode parameter isn't required on all operating
-systems. It defaults to ``'r'`` which is enough sometimes, but the 'b'
-(selecting binary mode) is required on Windows and at least some versions of
-Linux to allow Zipfile to open the file.
+The ``'rb'`` binary file mode is required across platforms so the underlying
+ZIP archive can be read as raw bytes.
 
-Okay, so you've got a document open and are pretty sure you can save it
-somewhere later. Next step is to get some content in there ...
+
+Batch-building large plain-text documents
+-----------------------------------------
+
+When generating large documents with tens of thousands of plain-text
+paragraphs, |BulkDocumentBuilder| writes paragraph and run XML without
+per-paragraph proxy allocations (omit ``style`` when using the default
+paragraph style)::
+
+    from docx.bulk import BulkDocumentBuilder
+
+    builder = BulkDocumentBuilder.new()
+    builder.add_paragraphs(
+        (f"Paragraph {i}" for i in range(1, 50_001)),
+        style="Body Text",
+    )
+    builder.add_paragraph("Closing note")
+
+    document = builder.document
+    document.save("generated.docx")
+
+You can also wrap an existing template document via
+``BulkDocumentBuilder(Document("template.docx"))`` and continue editing
+``builder.document`` with regular table, section, header, or style APIs before
+saving.

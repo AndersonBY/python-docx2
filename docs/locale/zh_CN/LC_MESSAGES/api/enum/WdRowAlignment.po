@@ -1,0 +1,56 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../api/enum/WdRowAlignment.rst:4
+msgid "``WD_TABLE_ALIGNMENT``"
+msgstr "``WD_TABLE_ALIGNMENT``"
+
+#: ../../api/enum/WdRowAlignment.rst:6
+msgid "Specifies table justification type."
+msgstr "指定表格对齐方式。"
+
+#: ../../api/enum/WdRowAlignment.rst:8
+msgid "Example::"
+msgstr "示例："
+
+#: ../../api/enum/WdRowAlignment.rst:17
+msgid "LEFT"
+msgstr "LEFT"
+
+#: ../../api/enum/WdRowAlignment.rst:18
+msgid "Left-aligned"
+msgstr "左对齐。"
+
+#: ../../api/enum/WdRowAlignment.rst:20
+msgid "CENTER"
+msgstr "CENTER"
+
+#: ../../api/enum/WdRowAlignment.rst:21
+msgid "Center-aligned."
+msgstr "居中对齐。"
+
+#: ../../api/enum/WdRowAlignment.rst:23
+msgid "RIGHT"
+msgstr "RIGHT"
+
+#: ../../api/enum/WdRowAlignment.rst:24
+msgid "Right-aligned."
+msgstr "右对齐。"
+

@@ -1,0 +1,177 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/coreprops.rst:3
+msgid "Core Document Properties"
+msgstr "核心文档属性"
+
+#: ../../dev/analysis/features/coreprops.rst:5
+msgid "The Open XML format provides for a set of descriptive properties to be maintained with each document. One of these is the *core file properties*. The core properties are common to all Open XML formats and appear in document, presentation, and spreadsheet files. The 'Core' in core document properties refers to `Dublin Core`_, a metadata standard that defines a core set of elements to describe resources."
+msgstr "Open XML 格式支持随每个文档维护一组描述性属性，其中之一便是 *核心文件属性* 。核心属性通用于所有 Open XML 格式，出现在文档、演示文稿和电子表格文件中。核心文档属性中的“核心（Core）”源自 `Dublin Core`_ ，这是一项定义了用于描述资源的核心元素集合的元数据标准。"
+
+#: ../../dev/analysis/features/coreprops.rst:12
+msgid "The core properties are described in Part 2 of the ISO/IEC 29500 spec, in Section 11. The names of some core properties in |docx| are changed from those in the spec to conform to the MS API."
+msgstr "核心属性在 ISO/IEC 29500 规范第 2 部分第 11 节中定义。 |docx| 中部分核心属性的名称对规范原名做了调整，以便与 MS API 保持一致。"
+
+#: ../../dev/analysis/features/coreprops.rst:16
+msgid "Other properties such as company name are custom properties, held in ``app.xml``."
+msgstr "公司名称等其他属性属于扩展/自定义属性，保存在 ``app.xml`` 中。"
+
+#: ../../dev/analysis/features/coreprops.rst:21
+msgid "Candidate Protocol"
+msgstr "候选协议"
+
+#: ../../dev/analysis/features/coreprops.rst:35
+msgid "Properties"
+msgstr "属性列表"
+
+#: ../../dev/analysis/features/coreprops.rst:37
+msgid "15 properties are supported. All unicode values are limited to 255 characters (not bytes)."
+msgstr "共支持 15 个属性。所有 Unicode 字符串值均限制在 255 个字符以内（按字符数计，而非字节数）。"
+
+#: ../../dev/analysis/features/coreprops.rst:40
+msgid "author *(unicode)*"
+msgstr "author *(unicode)*"
+
+#: ../../dev/analysis/features/coreprops.rst:41
+msgid "Note: named 'creator' in spec. An entity primarily responsible for making the content of the resource. (Dublin Core)"
+msgstr "注：规范中名为“creator”。主要负责创建资源内容的实体。（都柏林核心）"
+
+#: ../../dev/analysis/features/coreprops.rst:44
+msgid "category *(unicode)*"
+msgstr "category *(unicode)*"
+
+#: ../../dev/analysis/features/coreprops.rst:45
+msgid "A categorization of the content of this package. Example values for this property might include: Resume, Letter, Financial Forecast, Proposal, Technical Presentation, and so on. (Open Packaging Conventions)"
+msgstr "此包内容的类别。该属性的示例值包括：简历（Resume）、信函（Letter）、财务预测（Financial Forecast）、提案（Proposal）、技术演示（Technical Presentation）等。（开放打包约定 OPC）"
+
+#: ../../dev/analysis/features/coreprops.rst:49
+msgid "comments *(unicode)*"
+msgstr "comments *(unicode)*"
+
+#: ../../dev/analysis/features/coreprops.rst:50
+msgid "Note: named 'description' in spec. An explanation of the content of the resource. Values might include an abstract, table of contents, reference to a graphical representation of content, and a free-text account of the content. (Dublin Core)"
+msgstr "注：规范中名为“description”。对资源内容的说明，取值可以是摘要、目录、对内容图形化表示的引用，或对内容的自由文本描述。（都柏林核心）"
+
+#: ../../dev/analysis/features/coreprops.rst:55
+msgid "content_status *(unicode)*"
+msgstr "content_status *(unicode)*"
+
+#: ../../dev/analysis/features/coreprops.rst:56
+msgid "The status of the content. Values might include “Draft”, “Reviewed”, and “Final”. (Open Packaging Conventions)"
+msgstr "内容的状态。取值示例包括“草稿（Draft）”、“已审阅（Reviewed）”和“定稿（Final）”。（开放打包约定 OPC）"
+
+#: ../../dev/analysis/features/coreprops.rst:59
+msgid "created *(datetime)*"
+msgstr "created *(datetime)*"
+
+#: ../../dev/analysis/features/coreprops.rst:60
+msgid "Date of creation of the resource. (Dublin Core)"
+msgstr "资源的创建日期。（都柏林核心）"
+
+#: ../../dev/analysis/features/coreprops.rst:62
+msgid "identifier *(unicode)*"
+msgstr "identifier *(unicode)*"
+
+#: ../../dev/analysis/features/coreprops.rst:63
+msgid "An unambiguous reference to the resource within a given context. (Dublin Core)"
+msgstr "特定上下文中对该资源的无歧义标识引用。（都柏林核心）"
+
+#: ../../dev/analysis/features/coreprops.rst:66
+msgid "keywords *(unicode)*"
+msgstr "keywords *(unicode)*"
+
+#: ../../dev/analysis/features/coreprops.rst:67
+msgid "A delimited set of keywords to support searching and indexing. This is typically a list of terms that are not available elsewhere in the properties. (Open Packaging Conventions)"
+msgstr "带分隔符的关键词集合，用于支持搜索与索引。通常为其他属性中未出现的词条列表。（开放打包约定 OPC）"
+
+#: ../../dev/analysis/features/coreprops.rst:71
+msgid "language *(unicode)*"
+msgstr "language *(unicode)*"
+
+#: ../../dev/analysis/features/coreprops.rst:72
+msgid "The language of the intellectual content of the resource. (Dublin Core)"
+msgstr "资源知识内容所使用的语言。（都柏林核心）"
+
+#: ../../dev/analysis/features/coreprops.rst:74
+msgid "last_modified_by *(unicode)*"
+msgstr "last_modified_by *(unicode)*"
+
+#: ../../dev/analysis/features/coreprops.rst:75
+msgid "The user who performed the last modification. The identification is environment-specific. Examples include a name, email address, or employee ID. It is recommended that this value be as concise as possible. (Open Packaging Conventions)"
+msgstr "执行最后一次修改的用户。标识方式取决于具体环境，例如姓名、电子邮件地址或员工编号。建议该值尽可能简明。（开放打包约定 OPC）"
+
+#: ../../dev/analysis/features/coreprops.rst:80
+msgid "last_printed *(datetime)*"
+msgstr "last_printed *(datetime)*"
+
+#: ../../dev/analysis/features/coreprops.rst:81
+msgid "The date and time of the last printing. (Open Packaging Conventions)"
+msgstr "最后一次打印的日期和时间。（开放打包约定 OPC）"
+
+#: ../../dev/analysis/features/coreprops.rst:83
+msgid "modified *(datetime)*"
+msgstr "modified *(datetime)*"
+
+#: ../../dev/analysis/features/coreprops.rst:84
+msgid "Date on which the resource was changed. (Dublin Core)"
+msgstr "资源发生更改的日期。（都柏林核心）"
+
+#: ../../dev/analysis/features/coreprops.rst:86
+msgid "revision *(int)*"
+msgstr "revision *(int)*"
+
+#: ../../dev/analysis/features/coreprops.rst:87
+msgid "The revision number. This value might indicate the number of saves or revisions, provided the application updates it after each revision. (Open Packaging Conventions)"
+msgstr "修订号。如果应用程序在每次修订后都更新该值，则它可以反映保存或修订的次数。（开放打包约定 OPC）"
+
+#: ../../dev/analysis/features/coreprops.rst:91
+msgid "subject *(unicode)*"
+msgstr "subject *(unicode)*"
+
+#: ../../dev/analysis/features/coreprops.rst:92
+msgid "The topic of the content of the resource. (Dublin Core)"
+msgstr "资源内容的主题。（都柏林核心）"
+
+#: ../../dev/analysis/features/coreprops.rst:94
+msgid "title *(unicode)*"
+msgstr "title *(unicode)*"
+
+#: ../../dev/analysis/features/coreprops.rst:95
+msgid "The name given to the resource. (Dublin Core)"
+msgstr "赋予资源的标题名称。（都柏林核心）"
+
+#: ../../dev/analysis/features/coreprops.rst:97
+msgid "version *(unicode)*"
+msgstr "version *(unicode)*"
+
+#: ../../dev/analysis/features/coreprops.rst:98
+msgid "The version designator. This value is set by the user or by the application. (Open Packaging Conventions)"
+msgstr "版本标识符，由用户或应用程序设置。（开放打包约定 OPC）"
+
+#: ../../dev/analysis/features/coreprops.rst:103
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/coreprops.rst:107
+msgid "core.xml produced by Microsoft Word::"
+msgstr "Microsoft Word 生成的 core.xml： ::"
+
+#: ../../dev/analysis/features/coreprops.rst:135
+msgid "Schema Excerpt"
+msgstr "Schema 摘录"

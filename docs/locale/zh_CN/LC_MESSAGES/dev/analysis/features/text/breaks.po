@@ -1,0 +1,161 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/text/breaks.rst:3
+msgid "Breaks"
+msgstr "分隔符"
+
+#: ../../dev/analysis/features/text/breaks.rst:5
+msgid "Word supports a variety of breaks that interrupt the flow of text in the document:"
+msgstr "Word 支持多种可打断文档正常文本流排版的分隔符："
+
+#: ../../dev/analysis/features/text/breaks.rst:8
+msgid "line break"
+msgstr "换行符"
+
+#: ../../dev/analysis/features/text/breaks.rst:9
+msgid "page break"
+msgstr "分页符"
+
+#: ../../dev/analysis/features/text/breaks.rst:10
+msgid "column break"
+msgstr "分栏符"
+
+#: ../../dev/analysis/features/text/breaks.rst:11
+msgid "section break (new page, even page, odd page)"
+msgstr "分节符（下一页、偶数页、奇数页）"
+
+#: ../../dev/analysis/features/text/breaks.rst:13
+msgid "In addition, a page break can be forced by formatting a paragraph with the \"page break before\" setting."
+msgstr "此外，还可以通过为段落设置“段前分页”格式来强制分页。"
+
+#: ../../dev/analysis/features/text/breaks.rst:16
+msgid "This analysis is limited to line, page, and column breaks. A section break is implemented using a completely different set of elements and is covered separately."
+msgstr "本篇分析仅涵盖换行符、分页符和分栏符。分节符使用完全不同的一组 XML 元素实现，另设专篇讨论。"
+
+#: ../../dev/analysis/features/text/breaks.rst:22
+msgid "Candidate protocol -- run.add_break()"
+msgstr "候选协议 —— run.add_break()"
+
+#: ../../dev/analysis/features/text/breaks.rst:24
+msgid "The following interactive session demonstrates the protocol for adding a page break::"
+msgstr "以下交互式会话演示了添加分页符的调用协议： ::"
+
+#: ../../dev/analysis/features/text/breaks.rst:49
+msgid "Enumeration -- WD_BREAK_TYPE"
+msgstr "枚举 —— WD_BREAK_TYPE"
+
+#: ../../dev/analysis/features/text/breaks.rst:51
+msgid "WD_BREAK.LINE"
+msgstr "WD_BREAK.LINE"
+
+#: ../../dev/analysis/features/text/breaks.rst:52
+msgid "WD_BREAK.LINE_CLEAR_LEFT"
+msgstr "WD_BREAK.LINE_CLEAR_LEFT"
+
+#: ../../dev/analysis/features/text/breaks.rst:53
+msgid "WD_BREAK.LINE_CLEAR_RIGHT"
+msgstr "WD_BREAK.LINE_CLEAR_RIGHT"
+
+#: ../../dev/analysis/features/text/breaks.rst:54
+msgid "WD_BREAK.TEXT_WRAPPING (e.g. LINE_CLEAR_ALL)"
+msgstr "WD_BREAK.TEXT_WRAPPING（即 LINE_CLEAR_ALL）"
+
+#: ../../dev/analysis/features/text/breaks.rst:56
+msgid "WD_BREAK.PAGE"
+msgstr "WD_BREAK.PAGE"
+
+#: ../../dev/analysis/features/text/breaks.rst:58
+msgid "WD_BREAK.COLUMN"
+msgstr "WD_BREAK.COLUMN"
+
+#: ../../dev/analysis/features/text/breaks.rst:60
+msgid "WD_BREAK.SECTION_NEXT_PAGE"
+msgstr "WD_BREAK.SECTION_NEXT_PAGE"
+
+#: ../../dev/analysis/features/text/breaks.rst:61
+msgid "WD_BREAK.SECTION_CONTINUOUS"
+msgstr "WD_BREAK.SECTION_CONTINUOUS"
+
+#: ../../dev/analysis/features/text/breaks.rst:62
+msgid "WD_BREAK.SECTION_EVEN_PAGE"
+msgstr "WD_BREAK.SECTION_EVEN_PAGE"
+
+#: ../../dev/analysis/features/text/breaks.rst:63
+msgid "WD_BREAK.SECTION_ODD_PAGE"
+msgstr "WD_BREAK.SECTION_ODD_PAGE"
+
+#: ../../dev/analysis/features/text/breaks.rst:67
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/text/breaks.rst:73
+msgid "Line break"
+msgstr "换行符"
+
+#: ../../dev/analysis/features/text/breaks.rst:75
+msgid "This XML is produced by Word after inserting a line feed with Shift-Enter::"
+msgstr "以下是通过 Shift-Enter 在 Word 中插入手动换行符后生成的 XML： ::"
+
+#: ../../dev/analysis/features/text/breaks.rst:87
+msgid "Word loads this more straightforward generation just fine, although it changes it back on next save. I'm not sure of the advantage in creating a fresh run such that the ``<w:br/>`` element is the first child::"
+msgstr "Word 也能正常加载下面这种更直观的生成形式，不过下次保存时仍会将其改回上面的结构。目前尚不清楚专门新建一个文本片段使 ``<w:br/>`` 作为其首个子元素有何特别用意： ::"
+
+#: ../../dev/analysis/features/text/breaks.rst:101
+msgid "Page break"
+msgstr "分页符"
+
+#: ../../dev/analysis/features/text/breaks.rst:103
+msgid "Starting with this XML ... ::"
+msgstr "以如下 XML 为起点…… ::"
+
+#: ../../dev/analysis/features/text/breaks.rst:117
+msgid "... this XML is produced by Word on inserting a hard page::"
+msgstr "……插入硬分页符后，Word 生成如下 XML： ::"
+
+#: ../../dev/analysis/features/text/breaks.rst:139
+msgid "Word loads the following simplified form fine ... ::"
+msgstr "Word 同样可以正常加载如下简化形式…… ::"
+
+#: ../../dev/analysis/features/text/breaks.rst:154
+msgid "... although on saving it converts it to this::"
+msgstr "……但在保存时会将其转换为如下形式： ::"
+
+#: ../../dev/analysis/features/text/breaks.rst:176
+msgid "Schema excerpt"
+msgstr "Schema 摘录"
+
+#: ../../dev/analysis/features/text/breaks.rst:254
+msgid "Resources"
+msgstr "参考资料"
+
+#: ../../dev/analysis/features/text/breaks.rst:256
+msgid "`WdBreakType Enumeration on MSDN`_"
+msgstr "`WdBreakType Enumeration on MSDN`_"
+
+#: ../../dev/analysis/features/text/breaks.rst:257
+msgid "`Range.InsertBreak Method (Word) on MSDN`_"
+msgstr "`Range.InsertBreak Method (Word) on MSDN`_"
+
+#: ../../dev/analysis/features/text/breaks.rst:267
+msgid "Relevant sections in the ISO Spec"
+msgstr "ISO 规范相关章节"
+
+#: ../../dev/analysis/features/text/breaks.rst:269
+msgid "17.18.3 ST_BrClear (Line Break Text Wrapping Restart Location)"
+msgstr "17.18.3 ST_BrClear（换行符文字环绕恢复起始位置）"

@@ -1,0 +1,68 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../api/enum/WdCellVerticalAlignment.rst:4
+msgid "``WD_CELL_VERTICAL_ALIGNMENT``"
+msgstr "``WD_CELL_VERTICAL_ALIGNMENT``"
+
+#: ../../api/enum/WdCellVerticalAlignment.rst:6
+msgid "alias: **WD_ALIGN_VERTICAL**"
+msgstr "别名： **WD_ALIGN_VERTICAL**"
+
+#: ../../api/enum/WdCellVerticalAlignment.rst:8
+msgid "Specifies the vertical alignment of text in one or more cells of a table."
+msgstr "指定表格中一个或多个单元格内文本的垂直对齐方式。"
+
+#: ../../api/enum/WdCellVerticalAlignment.rst:10
+msgid "Example::"
+msgstr "示例："
+
+#: ../../api/enum/WdCellVerticalAlignment.rst:19
+msgid "TOP"
+msgstr "TOP"
+
+#: ../../api/enum/WdCellVerticalAlignment.rst:20
+msgid "Text is aligned to the top border of the cell."
+msgstr "文本与单元格上边框对齐。"
+
+#: ../../api/enum/WdCellVerticalAlignment.rst:22
+msgid "CENTER"
+msgstr "CENTER"
+
+#: ../../api/enum/WdCellVerticalAlignment.rst:23
+msgid "Text is aligned to the center of the cell."
+msgstr "文本与单元格垂直中心对齐。"
+
+#: ../../api/enum/WdCellVerticalAlignment.rst:25
+msgid "BOTTOM"
+msgstr "BOTTOM"
+
+#: ../../api/enum/WdCellVerticalAlignment.rst:26
+msgid "Text is aligned to the bottom border of the cell."
+msgstr "文本与单元格下边框对齐。"
+
+#: ../../api/enum/WdCellVerticalAlignment.rst:28
+msgid "BOTH"
+msgstr "BOTH"
+
+#: ../../api/enum/WdCellVerticalAlignment.rst:29
+msgid "This is an option in the OpenXml spec, but not in Word itself. It's not clear what Word behavior this setting produces. If you find out please let us know and we'll update this documentation. Otherwise, probably best to avoid this option."
+msgstr "这是 OpenXml 规范中的一个选项，但 Word 本身并未提供该选项。目前尚不清楚此设置在 Word 中会产生何种行为。如果你弄清楚了具体表现，欢迎告知我们以便更新本文档；否则建议尽量避免使用此选项。"
+

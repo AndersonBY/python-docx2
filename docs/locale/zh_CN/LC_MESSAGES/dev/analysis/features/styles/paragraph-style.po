@@ -1,0 +1,113 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:3
+msgid "Paragraph Style"
+msgstr "段落样式"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:5
+msgid "A paragraph style provides character formatting (font) as well as paragraph formatting properties. Character formatting is inherited from |_CharacterStyle| and is predominantly embodied in the :attr:`font` property. Likewise, most paragraph-specific properties come from the |ParagraphFormat| object available on the :attr:`paragraph_format` property."
+msgstr "段落样式同时提供字符格式（字体）和段落格式属性。字符格式继承自 |_CharacterStyle| ，主要体现在 :attr:`font` 属性上；同样地，大多数段落专有属性来自 :attr:`paragraph_format` 属性所提供的 |ParagraphFormat| 对象。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:11
+msgid "A handful of other properties are specific to a paragraph style."
+msgstr "此外还有少数属性是段落样式所特有的。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:15
+msgid "next_paragraph_style"
+msgstr "next_paragraph_style"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:17
+msgid "The `next_paragraph_style` property provides access to the style that will automatically be assigned by Word to a new paragraph inserted after a paragraph with this style. This property is most useful for a style that would normally appear only once in a sequence, such as a heading."
+msgstr "`next_paragraph_style` 属性用于访问在使用此样式的段落之后新建段落时由 Word 自动赋予的样式。该属性对于通常不会连续重复出现的样式（例如标题样式）尤为实用。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:22
+msgid "The default is to use the same style for an inserted paragraph. This addresses the most common case; for example, a body paragraph having `Body Text` style would normally be followed by a paragraph of the same style."
+msgstr "默认情况下，新插入的段落会沿用同一样式。这满足了最常见的需求：例如应用了 `Body Text` 样式的正文段落之后通常还是同样式的正文段落。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:28
+msgid "Expected usage"
+msgstr "预期用法"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:30
+msgid "The priority use case for this property is to provide a working style that can be assigned to a paragraph. The property will always provide a valid paragraph style, defaulting to the current style whenever a more specific one cannot be determined."
+msgstr "该属性的首要用途是提供一个可直接赋给段落的有效样式。因此它始终返回一个合法的段落样式；只要无法确定更具体的后续样式，就会默认返回当前样式本身。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:35
+msgid "While this obscures some specifics of the situation from the API, it addresses the expected most common use case. Developers needing to detect, for example, missing styles can readily use the oxml layer to inspect the XML and further features can be added if those use cases turn out to be more common than expected."
+msgstr "虽然在 API 层面隐藏了部分底层细节，但这种设计直接满足了最常见的使用场景。需要检测缺失样式等特殊情况的开发者可以直接通过 oxml 层检查底层 XML；如果未来证明这类需求比预期更普遍，也可以再补充相应功能。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:43
+msgid "Behavior"
+msgstr "行为规范"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:45
+msgid "**Default.** The default next paragraph style is the same paragraph style."
+msgstr "**默认值。** 默认的后续段落样式即当前段落样式本身。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:47
+msgid "The default is used whenever the next paragraph style is not specified or is invalid, including these conditions:"
+msgstr "只要未指定后续段落样式或所指定的样式无效，均采用该默认值，包括以下情形："
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:50
+msgid "No `w:next` child element is present"
+msgstr "不存在 `w:next` 子元素"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:51
+msgid "A style having the styleId specified in `w:next/@w:val` is not present in the document."
+msgstr "文档中不存在具有 `w:next/@w:val` 所指定 styleId 的样式。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:53
+msgid "The style specified in `w:next/@w:val` is not a paragraph style."
+msgstr "`w:next/@w:val` 所指定的样式不是段落样式。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:55
+msgid "In all these cases the current style (`self`) is returned."
+msgstr "在以上所有情形下均返回当前样式（ `self` ）。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:59
+msgid "Example XML"
+msgstr "示例 XML"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:63
+msgid "paragraph_style.next_paragraph_style is styles['Bar']::"
+msgstr "paragraph_style.next_paragraph_style 为 styles['Bar']： ::"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:70
+msgid "**Semantics.** The `w:next` child element is optional."
+msgstr "**语义。** `w:next` 子元素是可选的。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:72
+msgid "When omitted, the next style is the same as the current style."
+msgstr "省略时，后续样式与当前样式相同。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:73
+msgid "If no style with a matching styleId exists, the `w:next` element is ignored and the next style is the same as the current style."
+msgstr "如果不存在匹配该 styleId 的样式，则忽略 `w:next` 元素，后续样式与当前样式相同。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:75
+msgid "If a style is found but is of a style type other than paragraph, the `w:next` element is ignored and the next style is the same as the current style."
+msgstr "如果找到了对应样式但其类型不是段落样式，同样忽略 `w:next` 元素，后续样式与当前样式相同。"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:81
+msgid "Candidate protocol"
+msgstr "候选协议"
+
+#: ../../dev/analysis/features/styles/paragraph-style.rst:103
+msgid "Schema excerpt"
+msgstr "Schema 摘录"

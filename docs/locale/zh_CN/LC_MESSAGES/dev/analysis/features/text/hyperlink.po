@@ -1,0 +1,181 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:3
+msgid "Hyperlink"
+msgstr "超链接"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:5
+msgid "Word allows a hyperlink to be placed in a document wherever a paragraph can appear. The actual hyperlink element is a peer of |Run|."
+msgstr "Word 允许在文档中任何可以出现段落的位置放置超链接。实际超链接元素与 |Run| 同级。"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:8
+msgid "The link may be to an external resource such as a web site, or internal, to another location in the document. The link may also be a `mailto:` URI or a reference to a file on an accessible local or network filesystem."
+msgstr "链接目标既可以是网站等外部资源，也可以是同一文档内的其他位置（内部链接），还可以是 `mailto:` URI 或指向可访问本地/网络文件系统上文件的路径引用。"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:12
+msgid "The visible text of a hyperlink is held in one or more runs. Technically a hyperlink can have zero runs, but this occurs only in contrived cases (otherwise there would be nothing to click on). As usual, each run can have its own distinct text formatting (font), so for example one word in the hyperlink can be bold, etc. By default, Word applies the built-in `Hyperlink` character style to a newly inserted hyperlink. Like other text, the hyperlink text may often be broken into multiple runs as a result of edits in different \"revision-save\" editing sessions (between \"Save\" commands)."
+msgstr "超链接的可见文本保存在一个或多个文本片段中。从技术上讲超链接可以包含零个文本片段，但这只出现在人为构造的极端情形中（否则界面上没有可点击的内容）。与常规段落一样，每个文本片段都可以拥有独立的文本格式（字体），例如可以让超链接中的某一个词加粗。默认情况下，Word 会为新插入的超链接应用内置的 `Hyperlink` 字符样式。与其他文本相同，在不同“修订保存”编辑会话（两次“保存”命令之间）中编辑超链接文本时，往往也会将其拆分成多个文本片段。"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:20
+msgid "Note that rendered page-breaks can occur in the middle of a hyperlink."
+msgstr "注意，已渲染分页符有可能出现在超链接中间。"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:22
+msgid "A |Hyperlink| is a child of |Paragraph|, a peer of |Run|."
+msgstr "|Hyperlink| 是 |Paragraph| 的子对象，与 |Run| 同级。"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:25
+msgid "TODO: What about URL-encoding/decoding (like %20) behaviors, if any?"
+msgstr "待办：URL 编码与解码（例如 %20）的具体行为是怎样的？"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:29
+msgid "Candidate protocol"
+msgstr "候选协议"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:31
+msgid "An external hyperlink has an address and an optional anchor. An internal hyperlink has only an anchor. An anchor is more precisely known as a *URI fragment* in a web URL and follows a hash mark (\"#\"). The fragment-separator hash character is not stored in the XML."
+msgstr "外部超链接包含地址（address）和可选的锚点（anchor）；内部超链接只包含锚点。在 Web URL 中，锚点更准确的名称是 *URI 片段（URI fragment）* ，紧跟在井号（“#”）之后。用作片段分隔符的井号字符本身不会存储在 XML 中。"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:36
+msgid "Note that the anchor and address are stored in two distinct attributes, so you need to concatenate `.address` and `.anchor` like `f\"{address}#{anchor}\"` if you want the whole thing."
+msgstr "注意锚点与地址分别存储在两个不同属性中，因此如果需要完整链接，需要像 `f\"{address}#{anchor}\"` 这样拼接 `.address` 与 `.anchor` 。"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:40
+msgid "Also note that Word does not rigorously separate a fragment in a web URI so it may appear as part of the address or separately in the anchor attribute, depending on how the hyperlink was authored. Hyperlinks inserted using the dialog-box seem to separate it and addresses typed into the document directly don't, based on my limited experience."
+msgstr "另需注意，Word 并不会严格拆分 Web URI 中的片段：根据超链接创建方式的不同，片段既可能直接保留在地址字符串内，也可能单独存放在锚点属性中。就目前观察而言，通过对话框插入的超链接通常会将其拆分，而直接在文档中键入的网址则不会。"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:47
+msgid "**Access hyperlinks in a paragraph**::"
+msgstr "**访问段落中的超链接** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:52
+msgid "**Access hyperlinks in a paragraph in document order with runs**::"
+msgstr "**按文档顺序将段落中的超链接与文本片段一同访问** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:61
+msgid "**Access hyperlink address**::"
+msgstr "**访问超链接地址** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:66
+msgid "**Access hyperlink fragment**::"
+msgstr "**访问超链接片段** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:71
+msgid "**Access hyperlink history (visited or not, True means not visited yet)**::"
+msgstr "**访问超链接历史记录标志（是否已访问，True 表示尚未访问）** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:76
+msgid "**Access hyperlinks runs**::"
+msgstr "**访问超链接内的文本片段** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:85
+msgid "**Access hyperlink URL**::"
+msgstr "**访问超链接完整 URL** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:90
+msgid "**Determine whether a hyperlink contains a rendered page-break**::"
+msgstr "**判断超链接内是否包含已渲染分页符** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:95
+msgid "**Access visible text of a hyperlink**::"
+msgstr "**访问超链接的可见文本** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:100
+msgid "**Add an external hyperlink** (not yet implemented)::"
+msgstr "**添加外部超链接** （尚未实现）： ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:116
+msgid "**Add an internal hyperlink (to a bookmark)**::"
+msgstr "**添加内部超链接（指向书签）** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:126
+msgid "**Modify hyperlink properties**::"
+msgstr "**修改超链接属性** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:138
+msgid "**Add additional runs to a hyperlink**::"
+msgstr "**向超链接追加文本片段** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:151
+msgid "**Iterate over the run-level items a paragraph contains**::"
+msgstr "**迭代段落包含的所有文本片段级子项** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:158
+msgid "**Paragraph.text now includes text contained in a hyperlink**::"
+msgstr "**Paragraph.text 现已包含超链接内的文本** ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:165
+msgid "Word Behaviors"
+msgstr "Word 行为"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:167
+msgid "What are the semantics of the w:history attribute on w:hyperlink? I'm suspecting this indicates whether the link should show up blue (unvisited) or purple (visited). I'm inclined to think we need that as a read/write property on hyperlink. We should see what the MS API does on this count."
+msgstr "w:hyperlink 上 w:history 属性的确切语义是什么？推测它用于指示链接应显示为蓝色（未访问）还是紫色（已访问）。倾向于在超链接对象上将其提供为可读写属性，还需确认 MS API 对此是如何处理的。"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:172
+msgid "We probably need to enforce some character-set restrictions on w:anchor. Word doesn't seem to like spaces or hyphens, for example. The simple type ST_String doesn't look like it takes care of this."
+msgstr "我们可能需要对 w:anchor 施加一定的字符集限制。例如 Word 似乎不允许其中出现空格或连字符，而底层简单类型 ST_String 并未对此做约束。"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:176
+msgid "We'll need to test URL escaping of special characters like spaces and question marks in Hyperlink.address."
+msgstr "需要测试 Hyperlink.address 中空格、问号等特殊字符的 URL 转义处理行为。"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:179
+msgid "What does Word do when loading a document containing an internal hyperlink having an anchor value that doesn't match an existing bookmark? We'll want to know because we're sure to get support inquiries from folks who don't match those up and wonder why they get a repair error or whatever."
+msgstr "当加载包含内部超链接但锚点值在文档中找不到匹配书签的文档时，Word 会如何表现？我们需要摸清这一点，因为肯定会有用户遇到名称不匹配并询问为何触发修复提示或其他异常现象。"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:186
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:192
+msgid "External links"
+msgstr "外部链接"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:194
+msgid "The address (URL) of an external hyperlink is stored in the document.xml.rels file, keyed by the w:hyperlink@r:id attribute::"
+msgstr "外部超链接的地址（URL）存储在 document.xml.rels 文件中，通过 w:hyperlink@r:id 属性建立关联： ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:211
+msgid "... mapping to relationship in document.xml.rels::"
+msgstr "……映射到 document.xml.rels 中的关系条目： ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:217
+msgid "A hyperlink can contain multiple runs of text (and a whole lot of other stuff, at least as far as the schema indicates)::"
+msgstr "一个超链接可以包含多个文本片段（至少从 Schema 定义来看，还能包含许多其他元素）： ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:246
+msgid "Internal links"
+msgstr "内部链接"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:248
+msgid "An internal link provides \"jump to another document location\" behavior in the Word UI. An internal link is distinguished by the absence of an r:id attribute. In this case, the w:anchor attribute is required. The value of the anchor attribute is the name of a bookmark in the document."
+msgstr "内部链接在 Word 界面中提供“跳转到文档内另一位置”的行为。内部链接的特征是没有 r:id 属性；此时必须指定 w:anchor 属性，其值为文档中某个书签的名称。"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:253
+msgid "Example::"
+msgstr "示例： ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:272
+msgid "... referring to this bookmark elsewhere in the document::"
+msgstr "……指向文档中另一处的如下书签： ::"
+
+#: ../../dev/analysis/features/text/hyperlink.rst:284
+msgid "Schema excerpt"
+msgstr "Schema 摘录"

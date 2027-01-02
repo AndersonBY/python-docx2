@@ -1,0 +1,105 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/shapes/index.rst:3
+msgid "Shapes (in general)"
+msgstr "形状（概述）"
+
+#: ../../dev/analysis/features/shapes/index.rst:5
+msgid "A graphical object that appears in a Word document is known as a `shape`. A shape can be `inline` or `floating`. An inline shape appears on a text baseline as though it were a character glyph and affects the line height. A floating shape appears at an arbitrary location on the document and text may wrap around it. Several types of shape can be placed, including a picture, a chart, and a drawing canvas."
+msgstr "出现在 Word 文档中的图形对象称为 `shape` （形状）。形状可以是 `inline` （内联）或 `floating` （浮动）形式。内联形状如同普通字符字形一般排列在文本基线上，并会影响行高；浮动形状可以放置在文档的任意位置，文本可以环绕在其周围。文档中可放置多种类型的形状，包括图片、图表和绘图画布。"
+
+#: ../../dev/analysis/features/shapes/index.rst:12
+msgid "The graphical object itself is placed in a container, and it is the container that determines the placement of the graphic. The same graphical object can be placed inline or floating by changing its container. The graphic itself is unaffected."
+msgstr "图形对象本身放置在容器中，由容器决定图形的排版位置。只需更换容器，同一个图形对象就可以切换为内联或浮动放置，图形对象本身不受影响。"
+
+#: ../../dev/analysis/features/shapes/index.rst:17
+msgid "In addition to this overview, there are the following more specialized feature analyses:"
+msgstr "除本概述外，还有以下更具体的专项特性分析："
+
+#: ../../dev/analysis/features/shapes/index.rst:29
+msgid "MS API"
+msgstr "MS API"
+
+#: ../../dev/analysis/features/shapes/index.rst:31
+msgid "Access to shapes is provided by the Shapes and InlineShapes properties on the Document object."
+msgstr "可通过 Document 对象上的 Shapes 和 InlineShapes 属性访问形状。"
+
+#: ../../dev/analysis/features/shapes/index.rst:34
+msgid "The API for a floating shape overlaps that for an inline shapes, but there are substantial differences. The following properties are some of those common to both:"
+msgstr "浮动形状与内联形状的 API 有所重叠，但也存在显著差异。以下是两者共有的一部分属性："
+
+#: ../../dev/analysis/features/shapes/index.rst:38
+msgid "Fill"
+msgstr "Fill"
+
+#: ../../dev/analysis/features/shapes/index.rst:39
+msgid "Glow"
+msgstr "Glow"
+
+#: ../../dev/analysis/features/shapes/index.rst:40
+msgid "HasChart"
+msgstr "HasChart"
+
+#: ../../dev/analysis/features/shapes/index.rst:41
+msgid "HasSmartArt"
+msgstr "HasSmartArt"
+
+#: ../../dev/analysis/features/shapes/index.rst:42
+msgid "Height"
+msgstr "Height"
+
+#: ../../dev/analysis/features/shapes/index.rst:43
+msgid "Shadow"
+msgstr "Shadow"
+
+#: ../../dev/analysis/features/shapes/index.rst:44
+msgid "Hyperlink"
+msgstr "Hyperlink"
+
+#: ../../dev/analysis/features/shapes/index.rst:45
+msgid "PictureFormat (providing brightness, color, crop, transparency, contrast)"
+msgstr "PictureFormat（提供亮度、颜色、裁剪、透明度、对比度设置）"
+
+#: ../../dev/analysis/features/shapes/index.rst:46
+msgid "Type (Chart, LockedCanvas, Picture, SmartArt, etc.)"
+msgstr "Type（Chart、LockedCanvas、Picture、SmartArt 等）"
+
+#: ../../dev/analysis/features/shapes/index.rst:47
+msgid "Width"
+msgstr "Width"
+
+#: ../../dev/analysis/features/shapes/index.rst:51
+msgid "Resources"
+msgstr "参考资料"
+
+#: ../../dev/analysis/features/shapes/index.rst:53
+msgid "`Document Members (Word) on MSDN`_"
+msgstr "`Document Members (Word) on MSDN`_"
+
+#: ../../dev/analysis/features/shapes/index.rst:54
+msgid "`InlineShape Members (Word) on MSDN`_"
+msgstr "`InlineShape Members (Word) on MSDN`_"
+
+#: ../../dev/analysis/features/shapes/index.rst:55
+msgid "`InlineShapes Members (Word) on MSDN`_"
+msgstr "`InlineShapes Members (Word) on MSDN`_"
+
+#: ../../dev/analysis/features/shapes/index.rst:56
+msgid "`Shape Members (Word) on MSDN`_"
+msgstr "`Shape Members (Word) on MSDN`_"

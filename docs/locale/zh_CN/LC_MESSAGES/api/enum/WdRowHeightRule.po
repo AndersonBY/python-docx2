@@ -1,0 +1,60 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../api/enum/WdRowHeightRule.rst:4
+msgid "``WD_ROW_HEIGHT_RULE``"
+msgstr "``WD_ROW_HEIGHT_RULE``"
+
+#: ../../api/enum/WdRowHeightRule.rst:6
+msgid "alias: **WD_ROW_HEIGHT**"
+msgstr "别名： **WD_ROW_HEIGHT**"
+
+#: ../../api/enum/WdRowHeightRule.rst:8
+msgid "Specifies the rule for determining the height of a table row"
+msgstr "指定确定表格行高的规则。"
+
+#: ../../api/enum/WdRowHeightRule.rst:10
+msgid "Example::"
+msgstr "示例："
+
+#: ../../api/enum/WdRowHeightRule.rst:19
+msgid "AUTO"
+msgstr "AUTO"
+
+#: ../../api/enum/WdRowHeightRule.rst:20
+msgid "The row height is adjusted to accommodate the tallest value in the row."
+msgstr "自动调整行高以适应行内最高内容。"
+
+#: ../../api/enum/WdRowHeightRule.rst:22
+msgid "AT_LEAST"
+msgstr "AT_LEAST"
+
+#: ../../api/enum/WdRowHeightRule.rst:23
+msgid "The row height is at least a minimum specified value."
+msgstr "行高不小于指定的最小值。"
+
+#: ../../api/enum/WdRowHeightRule.rst:25
+msgid "EXACTLY"
+msgstr "EXACTLY"
+
+#: ../../api/enum/WdRowHeightRule.rst:26
+msgid "The row height is an exact value."
+msgstr "行高为固定值。"
+

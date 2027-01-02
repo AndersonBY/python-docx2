@@ -1,0 +1,149 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/table/table-row.rst:3
+msgid "Table Row"
+msgstr "表格行"
+
+#: ../../dev/analysis/features/table/table-row.rst:5
+msgid "A table row has certain properties such as height."
+msgstr "表格行具有行高等属性。"
+
+#: ../../dev/analysis/features/table/table-row.rst:9
+msgid "Row.height"
+msgstr "Row.height"
+
+#: ../../dev/analysis/features/table/table-row.rst:11
+msgid "Candidate protocol::"
+msgstr "候选协议： ::"
+
+#: ../../dev/analysis/features/table/table-row.rst:26
+msgid "MS API"
+msgstr "MS API"
+
+#: ../../dev/analysis/features/table/table-row.rst:28
+msgid "https://msdn.microsoft.com/en-us/library/office/ff193915.aspx"
+msgstr "https://msdn.microsoft.com/en-us/library/office/ff193915.aspx"
+
+#: ../../dev/analysis/features/table/table-row.rst:31
+msgid "Methods"
+msgstr "方法"
+
+#: ../../dev/analysis/features/table/table-row.rst:33
+msgid "Delete()"
+msgstr "Delete()"
+
+#: ../../dev/analysis/features/table/table-row.rst:34
+msgid "SetHeight()"
+msgstr "SetHeight()"
+
+#: ../../dev/analysis/features/table/table-row.rst:35
+msgid "SetLeftIndent()"
+msgstr "SetLeftIndent()"
+
+#: ../../dev/analysis/features/table/table-row.rst:38
+msgid "Properties"
+msgstr "属性"
+
+#: ../../dev/analysis/features/table/table-row.rst:40
+msgid "Alignment"
+msgstr "Alignment"
+
+#: ../../dev/analysis/features/table/table-row.rst:41
+msgid "AllowBreakAcrossPages"
+msgstr "AllowBreakAcrossPages"
+
+#: ../../dev/analysis/features/table/table-row.rst:42
+msgid "Borders"
+msgstr "Borders"
+
+#: ../../dev/analysis/features/table/table-row.rst:43
+msgid "Cells"
+msgstr "Cells"
+
+#: ../../dev/analysis/features/table/table-row.rst:44
+msgid "HeadingFormat"
+msgstr "HeadingFormat"
+
+#: ../../dev/analysis/features/table/table-row.rst:45
+msgid "Height"
+msgstr "Height"
+
+#: ../../dev/analysis/features/table/table-row.rst:46
+msgid "HeightRule"
+msgstr "HeightRule"
+
+#: ../../dev/analysis/features/table/table-row.rst:47
+msgid "Index"
+msgstr "Index"
+
+#: ../../dev/analysis/features/table/table-row.rst:48
+msgid "IsFirst"
+msgstr "IsFirst"
+
+#: ../../dev/analysis/features/table/table-row.rst:49
+msgid "IsLast"
+msgstr "IsLast"
+
+#: ../../dev/analysis/features/table/table-row.rst:50
+msgid "LeftIndent"
+msgstr "LeftIndent"
+
+#: ../../dev/analysis/features/table/table-row.rst:51
+msgid "NestingLevel"
+msgstr "NestingLevel"
+
+#: ../../dev/analysis/features/table/table-row.rst:52
+msgid "Next"
+msgstr "Next"
+
+#: ../../dev/analysis/features/table/table-row.rst:53
+msgid "Previous"
+msgstr "Previous"
+
+#: ../../dev/analysis/features/table/table-row.rst:54
+msgid "Shading"
+msgstr "Shading"
+
+#: ../../dev/analysis/features/table/table-row.rst:55
+msgid "SpaceBetweenColumns"
+msgstr "SpaceBetweenColumns"
+
+#: ../../dev/analysis/features/table/table-row.rst:59
+msgid "WD_ROW_HEIGHT_RULE Enumeration"
+msgstr "WD_ROW_HEIGHT_RULE 枚举"
+
+#: ../../dev/analysis/features/table/table-row.rst:61
+msgid "Alias: WD_ROW_HEIGHT"
+msgstr "别名：WD_ROW_HEIGHT"
+
+#: ../../dev/analysis/features/table/table-row.rst:63
+msgid "wdRowHeightAtLeast (1) The row height is at least a minimum specified value."
+msgstr "wdRowHeightAtLeast (1) 行高至少为所指定的最小值。"
+
+#: ../../dev/analysis/features/table/table-row.rst:64
+msgid "wdRowHeightAuto (0) The row height is adjusted to accommodate the tallest value in the row."
+msgstr "wdRowHeightAuto (0) 自动调整行高以适应行内最高的内容。"
+
+#: ../../dev/analysis/features/table/table-row.rst:66
+msgid "wdRowHeightExactly (2) The row height is an exact value."
+msgstr "wdRowHeightExactly (2) 行高固定为精确指定值。"
+
+#: ../../dev/analysis/features/table/table-row.rst:70
+msgid "Schema Definitions"
+msgstr "Schema 定义"

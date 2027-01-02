@@ -1,0 +1,242 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:3
+msgid "Paragraph formatting"
+msgstr "段落格式"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:5
+msgid "WordprocessingML supports a variety of paragraph formatting attributes to control layout characteristics such as justification, indentation, line spacing, space before and after, and widow/orphan control."
+msgstr "WordprocessingML 支持丰富的段落格式属性，用于控制对齐方式、缩进、行距、段前与段后间距以及孤行控制等版式特征。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:11
+msgid "Alignment (justification)"
+msgstr "对齐方式"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:13
+msgid "In Word, each paragraph has an `alignment` attribute that specifies how to justify the lines of the paragraph when the paragraph is laid out on the page. Common values are left, right, centered, and justified."
+msgstr "在 Word 中，每个段落都有一个 `alignment` （对齐）属性，用于指定段落在页面上排版时各行的对齐方式。常用取值包括左对齐、右对齐、居中和两端对齐。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:18
+#: ../../dev/analysis/features/text/paragraph-format.rst:56
+#: ../../dev/analysis/features/text/paragraph-format.rst:100
+#: ../../dev/analysis/features/text/paragraph-format.rst:168
+#: ../../dev/analysis/features/text/paragraph-format.rst:244
+msgid "Protocol"
+msgstr "调用协议"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:20
+msgid "Getting and setting paragraph alignment::"
+msgstr "获取与设置段落对齐方式： ::"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:33
+#: ../../dev/analysis/features/text/paragraph-format.rst:68
+#: ../../dev/analysis/features/text/paragraph-format.rst:122
+#: ../../dev/analysis/features/text/paragraph-format.rst:194
+#: ../../dev/analysis/features/text/paragraph-format.rst:272
+msgid "XML Semantics"
+msgstr "XML 语义"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:35
+msgid "If the ``<w:jc>`` element is not present on a paragraph, the alignment value for that paragraph is inherited from its style hierarchy. If the element is present, its value overrides any inherited value. From the API, a value of |None| on the ``Paragraph.alignment`` property corresponds to no ``<w:jc>`` element being present. If |None| is assigned to ``Paragraph.alignment``, the ``<w:jc>`` element is removed."
+msgstr "如果段落上不存在 ``<w:jc>`` 元素，该段落的对齐方式将从样式层级中继承；若该元素存在，则其值会覆盖任何继承值。在 API 中， ``Paragraph.alignment`` 属性值为 |None| 对应于不存在 ``<w:jc>`` 元素；将 ``Paragraph.alignment`` 赋值为 |None| 会移除 ``<w:jc>`` 元素。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:44
+msgid "Paragraph spacing"
+msgstr "段落间距"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:46
+msgid "Spacing between subsequent paragraphs is controlled by the paragraph spacing attributes. Spacing can be applied either before the paragraph, after it, or both. The concept is similar to that of `padding` or `margin` in CSS. WordprocessingML supports paragraph spacing specified as either a length value or as a multiple of the line height; however only a length value is supported via the Word UI. Inter-paragraph spacing \"overlaps\", such that the rendered spacing between two paragraphs is the maximum of the space after the first paragraph and the space before the second."
+msgstr "相邻段落之间的间距由段落间距属性控制。间距可以设置在段前、段后，或同时设置，其概念类似于 CSS 中的 `padding` 或 `margin` 。WordprocessingML 支持以固定长度值或行高倍数指定段落间距，不过 Word 界面中仅支持固定长度值（或行数折算）。段落间距遵循“重叠合并”规则：相邻两段之间的实际渲染间距取前一段的段后间距与后一段的段前间距二者中的较大值。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:58
+msgid "Getting and setting paragraph spacing::"
+msgstr "获取与设置段落间距： ::"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:70
+msgid "Paragraph spacing is specified using the `w:pPr/w:spacing` element, which also controls line spacing. Spacing is specified in twips."
+msgstr "段落间距通过 `w:pPr/w:spacing` 元素指定（该元素同时控制行距），单位为缇（twip，1/20 磅）。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:72
+msgid "If the `w:spacing` element is not present, paragraph spacing is inherited from the style hierarchy."
+msgstr "若不存在 `w:spacing` 元素，段落间距从样式层级中继承。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:74
+msgid "If not present in the style hierarchy, the paragraph will have no spacing."
+msgstr "若样式层级中也未指定，则段落间距为零。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:75
+msgid "If the `w:spacing` element is present but the specific attribute (e.g. `w:before`) is not, its value is inherited."
+msgstr "若存在 `w:spacing` 元素但未包含具体属性（如 `w:before` ），则该属性的值从样式层级中继承。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:79
+#: ../../dev/analysis/features/text/paragraph-format.rst:139
+#: ../../dev/analysis/features/text/paragraph-format.rst:217
+#: ../../dev/analysis/features/text/paragraph-format.rst:281
+#: ../../dev/analysis/features/text/paragraph-format.rst:304
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:83
+msgid "12 pt space before, 0 after::"
+msgstr "段前 12 磅、段后 0 磅： ::"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:91
+msgid "Line spacing"
+msgstr "行距"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:93
+msgid "Line spacing can be specified either as a specific length or as a multiple of the line height (font size). Line spacing is specified by the combination of values in `w:spacing/@w:line` and `w:spacing/@w:lineRule`. The :attr:`.ParagraphFormat.line_spacing` property determines which method to use based on whether the assigned value is an instance of |Length|."
+msgstr "行距既可以指定为固定长度值，也可以指定为行高（字号）的倍数，由 `w:spacing/@w:line` 与 `w:spacing/@w:lineRule` 两个属性值组合决定。 :attr:`.ParagraphFormat.line_spacing` 属性会根据所赋的值是否为 |Length| 实例自动选择采用哪种表示方式。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:104
+msgid "Getting and setting line spacing::"
+msgstr "获取与设置行距： ::"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:124
+msgid "Line spacing is specified by the combination of the values in `w:spacing/@w:line` and `w:spacing/@w:lineRule`."
+msgstr "行距由 `w:spacing/@w:line` 与 `w:spacing/@w:lineRule` 的取值组合指定。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:126
+msgid "`w:spacing/@w:line` is specified in twips. If `@w:lineRule` is 'auto' (or missing), `@w:line` is interpreted as 240ths of a line. For all other values of `@w:lineRule`, the value of `@w:line` is interpreted as a specific length in twips."
+msgstr "`w:spacing/@w:line` 以整数值存储：若 `@w:lineRule` 为 'auto'（或省略），则 `@w:line` 按 1/240 行解释；当 `@w:lineRule` 取其他任何值时， `@w:line` 则解释为以缇（twip）为单位的具体长度。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:130
+msgid "If the `w:spacing` element is not present, line spacing is inherited."
+msgstr "若不存在 `w:spacing` 元素，行距从样式层级中继承。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:131
+msgid "If `@w:line` is not present, line spacing is inherited."
+msgstr "若不存在 `@w:line` 属性，行距从样式层级中继承。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:132
+msgid "If not present, `@w:lineRule` defaults to 'auto'."
+msgstr "省略 `@w:lineRule` 时默认为 'auto'。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:133
+msgid "If not present in the style hierarchy, line spacing defaults to single spaced."
+msgstr "若样式层级中也未指定，行距默认为单倍行距。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:135
+msgid "The 'atLeast' value for `@w:lineRule` indicates the line spacing will be `@w:line` twips or single spaced, whichever is greater."
+msgstr "`@w:lineRule` 取值为 'atLeast'（最小值）时，表示行距取 `@w:line` 缇与单倍行距二者中的较大值。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:143
+msgid "14 points::"
+msgstr "固定 14 磅： ::"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:149
+msgid "double-spaced::"
+msgstr "两倍行距： ::"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:157
+msgid "Indentation"
+msgstr "缩进"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:159
+msgid "Paragraph indentation is specified using the `w:pPr/w:ind` element. Left, right, first line, and hanging indent can be specified. Indentation can be specified as a length or in hundredths of a character width. Only length is supported by |docx|. Both first line indent and hanging indent are specified using the :attr:`.ParagraphFormat.first_line_indent` property. Assigning a positive value produces an indented first line. A negative value produces a hanging indent."
+msgstr "段落缩进通过 `w:pPr/w:ind` 元素指定，可设置左缩进、右缩进、首行缩进和悬挂缩进。规范中缩进可以指定为长度值或百分之一字符宽度， |docx| 仅支持长度值。首行缩进与悬挂缩进均通过 :attr:`.ParagraphFormat.first_line_indent` 属性设置：赋正值产生首行缩进，赋负值产生悬挂缩进。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:172
+#: ../../dev/analysis/features/text/paragraph-format.rst:248
+msgid "Getting and setting indentation::"
+msgstr "获取与设置缩进（及分页控制）： ::"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:196
+msgid "Indentation is specified by `w:ind/@w:start`, `w:ind/@w:end`, `w:ind/@w:firstLine`, and `w:ind/@w:hanging`."
+msgstr "缩进由 `w:ind/@w:start` 、 `w:ind/@w:end` 、 `w:ind/@w:firstLine` 和 `w:ind/@w:hanging` 指定。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:199
+msgid "`w:firstLine` and `w:hanging` are mutually exclusive, if both are specified, `w:firstLine` is ignored."
+msgstr "`w:firstLine` 与 `w:hanging` 互斥；若同时指定两者，则忽略 `w:firstLine` 。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:202
+msgid "All four attributes are specified in twips."
+msgstr "全部四个属性均以缇（twip）为单位。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:204
+msgid "`w:start` controls left indent for a left-to-right paragraph or right indent for a right-to-left paragraph. `w:end` controls the other side. If mirrorIndents is specified, `w:start` controls the inside margin and `w:end` the outside. Negative values are permitted and cause the text to move past the text margin."
+msgstr "对于从左向右排版的段落， `w:start` 控制左缩进；对于从右向左排版的段落，则控制右缩进； `w:end` 控制另一侧。若启用了对称缩进（mirrorIndents），则 `w:start` 控制内侧边距缩进， `w:end` 控制外侧边距缩进。允许使用负值，负值会使文本越过正文页边距。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:210
+msgid "If `w:ind` is not present, indentation is inherited."
+msgstr "若不存在 `w:ind` 元素，缩进从样式层级中继承。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:212
+msgid "Any omitted attributes are inherited."
+msgstr "任何省略的属性均从样式层级中继承。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:214
+msgid "If not present in the style hierarchy, indentation values default to zero."
+msgstr "若样式层级中也未指定，各项缩进值均默认为零。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:221
+msgid "1 inch left, 0.5 inch (additional) first line, 0.5 inch right::"
+msgstr "左缩进 1 英寸、首行（额外）缩进 0.5 英寸、右缩进 0.5 英寸： ::"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:227
+msgid "0.5 inch left, 0.5 inch hanging indent::"
+msgstr "左缩进 0.5 英寸、悬挂缩进 0.5 英寸： ::"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:235
+msgid "Page placement"
+msgstr "分页位置控制"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:237
+msgid "There are a handful of page placement properties that control such things as keeping the lines of a paragraph together on the same page, keeing a paragraph (such as a heading) on the same page as the subsequent paragraph, and placing the paragraph at the top of a new page. Each of these are tri-state boolean properties where |None| indicates \"inherit\"."
+msgstr "有若干分页位置控制属性，用于控制段中不分页（将段落各行保持在同一页）、与下段同页（将标题等段落与后续段落保持在同一页）以及段前分页（将段落置于新页面顶部）等行为。它们都是三态布尔属性，其中 |None| 表示“继承”。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:274
+msgid "All four elements have \"On/Off\" semantics."
+msgstr "全部四个元素均具有“开启/关闭（On/Off）”语义。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:276
+msgid "If not present, their value is inherited."
+msgstr "若元素不存在，其值从样式层级中继承。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:278
+msgid "If not present in the style hierarchy, values default to False."
+msgstr "若样式层级中也未指定，默认值均为 False。"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:285
+msgid "keep with next, keep together, no page break before, and widow/orphan control::"
+msgstr "与下段同页、段中不分页、不启用段前分页以及启用孤行控制： ::"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:297
+msgid "Enumerations"
+msgstr "枚举"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:299
+msgid ":ref:`WdLineSpacing`"
+msgstr ":ref:`WdLineSpacing`"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:300
+msgid ":ref:`WdParagraphAlignment`"
+msgstr ":ref:`WdParagraphAlignment`"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:308
+msgid "A paragraph with inherited alignment::"
+msgstr "继承对齐方式的段落： ::"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:316
+msgid "A right-aligned paragraph::"
+msgstr "右对齐段落： ::"
+
+#: ../../dev/analysis/features/text/paragraph-format.rst:330
+msgid "Schema excerpt"
+msgstr "Schema 摘录"

@@ -4,6 +4,7 @@
 /docs/_build/
 /src/*.egg-info
 *.pyc
+*.mo
 .pytest_cache/
 _scratch/
 Session.vim

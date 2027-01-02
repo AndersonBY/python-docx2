@@ -1,0 +1,1092 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../api/enum/WdBuiltinStyle.rst:4
+msgid "``WD_BUILTIN_STYLE``"
+msgstr "``WD_BUILTIN_STYLE``"
+
+#: ../../api/enum/WdBuiltinStyle.rst:6
+msgid "alias: **WD_STYLE**"
+msgstr "别名： **WD_STYLE**"
+
+#: ../../api/enum/WdBuiltinStyle.rst:8
+msgid "Specifies a built-in Microsoft Word style."
+msgstr "指定 Microsoft Word 内置样式。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:10
+msgid "Example::"
+msgstr "示例："
+
+#: ../../api/enum/WdBuiltinStyle.rst:21
+msgid "BLOCK_QUOTATION"
+msgstr "BLOCK_QUOTATION"
+
+#: ../../api/enum/WdBuiltinStyle.rst:22
+msgid "Block Text."
+msgstr "块文本。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:24
+msgid "BODY_TEXT"
+msgstr "BODY_TEXT"
+
+#: ../../api/enum/WdBuiltinStyle.rst:25
+msgid "Body Text."
+msgstr "正文文本。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:27
+msgid "BODY_TEXT_2"
+msgstr "BODY_TEXT_2"
+
+#: ../../api/enum/WdBuiltinStyle.rst:28
+msgid "Body Text 2."
+msgstr "正文文本 2。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:30
+msgid "BODY_TEXT_3"
+msgstr "BODY_TEXT_3"
+
+#: ../../api/enum/WdBuiltinStyle.rst:31
+msgid "Body Text 3."
+msgstr "正文文本 3。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:33
+msgid "BODY_TEXT_FIRST_INDENT"
+msgstr "BODY_TEXT_FIRST_INDENT"
+
+#: ../../api/enum/WdBuiltinStyle.rst:34
+msgid "Body Text First Indent."
+msgstr "正文首行缩进。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:36
+msgid "BODY_TEXT_FIRST_INDENT_2"
+msgstr "BODY_TEXT_FIRST_INDENT_2"
+
+#: ../../api/enum/WdBuiltinStyle.rst:37
+msgid "Body Text First Indent 2."
+msgstr "正文首行缩进 2。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:39
+msgid "BODY_TEXT_INDENT"
+msgstr "BODY_TEXT_INDENT"
+
+#: ../../api/enum/WdBuiltinStyle.rst:40
+msgid "Body Text Indent."
+msgstr "正文文本缩进。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:42
+msgid "BODY_TEXT_INDENT_2"
+msgstr "BODY_TEXT_INDENT_2"
+
+#: ../../api/enum/WdBuiltinStyle.rst:43
+msgid "Body Text Indent 2."
+msgstr "正文文本缩进 2。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:45
+msgid "BODY_TEXT_INDENT_3"
+msgstr "BODY_TEXT_INDENT_3"
+
+#: ../../api/enum/WdBuiltinStyle.rst:46
+msgid "Body Text Indent 3."
+msgstr "正文文本缩进 3。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:48
+msgid "BOOK_TITLE"
+msgstr "BOOK_TITLE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:49
+msgid "Book Title."
+msgstr "书籍标题。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:51
+msgid "CAPTION"
+msgstr "CAPTION"
+
+#: ../../api/enum/WdBuiltinStyle.rst:52
+msgid "Caption."
+msgstr "题注。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:54
+msgid "CLOSING"
+msgstr "CLOSING"
+
+#: ../../api/enum/WdBuiltinStyle.rst:55
+msgid "Closing."
+msgstr "结束语。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:57
+msgid "COMMENT_REFERENCE"
+msgstr "COMMENT_REFERENCE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:58
+msgid "Comment Reference."
+msgstr "批注引用。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:60
+msgid "COMMENT_TEXT"
+msgstr "COMMENT_TEXT"
+
+#: ../../api/enum/WdBuiltinStyle.rst:61
+msgid "Comment Text."
+msgstr "批注文字。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:63
+msgid "DATE"
+msgstr "DATE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:64
+msgid "Date."
+msgstr "日期。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:66
+msgid "DEFAULT_PARAGRAPH_FONT"
+msgstr "DEFAULT_PARAGRAPH_FONT"
+
+#: ../../api/enum/WdBuiltinStyle.rst:67
+msgid "Default Paragraph Font."
+msgstr "默认段落字体。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:69
+msgid "EMPHASIS"
+msgstr "EMPHASIS"
+
+#: ../../api/enum/WdBuiltinStyle.rst:70
+msgid "Emphasis."
+msgstr "强调。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:72
+msgid "ENDNOTE_REFERENCE"
+msgstr "ENDNOTE_REFERENCE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:73
+msgid "Endnote Reference."
+msgstr "尾注引用。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:75
+msgid "ENDNOTE_TEXT"
+msgstr "ENDNOTE_TEXT"
+
+#: ../../api/enum/WdBuiltinStyle.rst:76
+msgid "Endnote Text."
+msgstr "尾注文本。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:78
+msgid "ENVELOPE_ADDRESS"
+msgstr "ENVELOPE_ADDRESS"
+
+#: ../../api/enum/WdBuiltinStyle.rst:79
+msgid "Envelope Address."
+msgstr "信封地址。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:81
+msgid "ENVELOPE_RETURN"
+msgstr "ENVELOPE_RETURN"
+
+#: ../../api/enum/WdBuiltinStyle.rst:82
+msgid "Envelope Return."
+msgstr "信封回信地址。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:84
+msgid "FOOTER"
+msgstr "FOOTER"
+
+#: ../../api/enum/WdBuiltinStyle.rst:85
+msgid "Footer."
+msgstr "页脚。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:87
+msgid "FOOTNOTE_REFERENCE"
+msgstr "FOOTNOTE_REFERENCE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:88
+msgid "Footnote Reference."
+msgstr "脚注引用。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:90
+msgid "FOOTNOTE_TEXT"
+msgstr "FOOTNOTE_TEXT"
+
+#: ../../api/enum/WdBuiltinStyle.rst:91
+msgid "Footnote Text."
+msgstr "脚注文本。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:93
+msgid "HEADER"
+msgstr "HEADER"
+
+#: ../../api/enum/WdBuiltinStyle.rst:94
+msgid "Header."
+msgstr "页眉。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:96
+msgid "HEADING_1"
+msgstr "HEADING_1"
+
+#: ../../api/enum/WdBuiltinStyle.rst:97
+msgid "Heading 1."
+msgstr "标题 1。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:99
+msgid "HEADING_2"
+msgstr "HEADING_2"
+
+#: ../../api/enum/WdBuiltinStyle.rst:100
+msgid "Heading 2."
+msgstr "标题 2。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:102
+msgid "HEADING_3"
+msgstr "HEADING_3"
+
+#: ../../api/enum/WdBuiltinStyle.rst:103
+msgid "Heading 3."
+msgstr "标题 3。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:105
+msgid "HEADING_4"
+msgstr "HEADING_4"
+
+#: ../../api/enum/WdBuiltinStyle.rst:106
+msgid "Heading 4."
+msgstr "标题 4。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:108
+msgid "HEADING_5"
+msgstr "HEADING_5"
+
+#: ../../api/enum/WdBuiltinStyle.rst:109
+msgid "Heading 5."
+msgstr "标题 5。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:111
+msgid "HEADING_6"
+msgstr "HEADING_6"
+
+#: ../../api/enum/WdBuiltinStyle.rst:112
+msgid "Heading 6."
+msgstr "标题 6。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:114
+msgid "HEADING_7"
+msgstr "HEADING_7"
+
+#: ../../api/enum/WdBuiltinStyle.rst:115
+msgid "Heading 7."
+msgstr "标题 7。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:117
+msgid "HEADING_8"
+msgstr "HEADING_8"
+
+#: ../../api/enum/WdBuiltinStyle.rst:118
+msgid "Heading 8."
+msgstr "标题 8。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:120
+msgid "HEADING_9"
+msgstr "HEADING_9"
+
+#: ../../api/enum/WdBuiltinStyle.rst:121
+msgid "Heading 9."
+msgstr "标题 9。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:123
+msgid "HTML_ACRONYM"
+msgstr "HTML_ACRONYM"
+
+#: ../../api/enum/WdBuiltinStyle.rst:124
+msgid "HTML Acronym."
+msgstr "HTML 首字母缩略词。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:126
+msgid "HTML_ADDRESS"
+msgstr "HTML_ADDRESS"
+
+#: ../../api/enum/WdBuiltinStyle.rst:127
+msgid "HTML Address."
+msgstr "HTML 地址。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:129
+msgid "HTML_CITE"
+msgstr "HTML_CITE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:130
+msgid "HTML Cite."
+msgstr "HTML 引文。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:132
+msgid "HTML_CODE"
+msgstr "HTML_CODE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:133
+msgid "HTML Code."
+msgstr "HTML 代码。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:135
+msgid "HTML_DFN"
+msgstr "HTML_DFN"
+
+#: ../../api/enum/WdBuiltinStyle.rst:136
+msgid "HTML Definition."
+msgstr "HTML 定义。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:138
+msgid "HTML_KBD"
+msgstr "HTML_KBD"
+
+#: ../../api/enum/WdBuiltinStyle.rst:139
+msgid "HTML Keyboard."
+msgstr "HTML 键盘。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:141
+msgid "HTML_NORMAL"
+msgstr "HTML_NORMAL"
+
+#: ../../api/enum/WdBuiltinStyle.rst:142
+msgid "Normal (Web)."
+msgstr "普通（网站）。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:144
+msgid "HTML_PRE"
+msgstr "HTML_PRE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:145
+msgid "HTML Preformatted."
+msgstr "HTML 预设格式。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:147
+msgid "HTML_SAMP"
+msgstr "HTML_SAMP"
+
+#: ../../api/enum/WdBuiltinStyle.rst:148
+msgid "HTML Sample."
+msgstr "HTML 示例。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:150
+msgid "HTML_TT"
+msgstr "HTML_TT"
+
+#: ../../api/enum/WdBuiltinStyle.rst:151
+msgid "HTML Typewriter."
+msgstr "HTML 打字机。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:153
+msgid "HTML_VAR"
+msgstr "HTML_VAR"
+
+#: ../../api/enum/WdBuiltinStyle.rst:154
+msgid "HTML Variable."
+msgstr "HTML 变量。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:156
+msgid "HYPERLINK"
+msgstr "HYPERLINK"
+
+#: ../../api/enum/WdBuiltinStyle.rst:157
+msgid "Hyperlink."
+msgstr "超链接。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:159
+msgid "HYPERLINK_FOLLOWED"
+msgstr "HYPERLINK_FOLLOWED"
+
+#: ../../api/enum/WdBuiltinStyle.rst:160
+msgid "Followed Hyperlink."
+msgstr "已访问的超链接。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:162
+msgid "INDEX_1"
+msgstr "INDEX_1"
+
+#: ../../api/enum/WdBuiltinStyle.rst:163
+msgid "Index 1."
+msgstr "索引 1。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:165
+msgid "INDEX_2"
+msgstr "INDEX_2"
+
+#: ../../api/enum/WdBuiltinStyle.rst:166
+msgid "Index 2."
+msgstr "索引 2。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:168
+msgid "INDEX_3"
+msgstr "INDEX_3"
+
+#: ../../api/enum/WdBuiltinStyle.rst:169
+msgid "Index 3."
+msgstr "索引 3。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:171
+msgid "INDEX_4"
+msgstr "INDEX_4"
+
+#: ../../api/enum/WdBuiltinStyle.rst:172
+msgid "Index 4."
+msgstr "索引 4。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:174
+msgid "INDEX_5"
+msgstr "INDEX_5"
+
+#: ../../api/enum/WdBuiltinStyle.rst:175
+msgid "Index 5."
+msgstr "索引 5。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:177
+msgid "INDEX_6"
+msgstr "INDEX_6"
+
+#: ../../api/enum/WdBuiltinStyle.rst:178
+msgid "Index 6."
+msgstr "索引 6。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:180
+msgid "INDEX_7"
+msgstr "INDEX_7"
+
+#: ../../api/enum/WdBuiltinStyle.rst:181
+msgid "Index 7."
+msgstr "索引 7。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:183
+msgid "INDEX_8"
+msgstr "INDEX_8"
+
+#: ../../api/enum/WdBuiltinStyle.rst:184
+msgid "Index 8."
+msgstr "索引 8。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:186
+msgid "INDEX_9"
+msgstr "INDEX_9"
+
+#: ../../api/enum/WdBuiltinStyle.rst:187
+msgid "Index 9."
+msgstr "索引 9。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:189
+msgid "INDEX_HEADING"
+msgstr "INDEX_HEADING"
+
+#: ../../api/enum/WdBuiltinStyle.rst:190
+msgid "Index Heading"
+msgstr "索引标题。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:192
+msgid "INTENSE_EMPHASIS"
+msgstr "INTENSE_EMPHASIS"
+
+#: ../../api/enum/WdBuiltinStyle.rst:193
+msgid "Intense Emphasis."
+msgstr "明显强调。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:195
+msgid "INTENSE_QUOTE"
+msgstr "INTENSE_QUOTE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:196
+msgid "Intense Quote."
+msgstr "明显引用。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:198
+msgid "INTENSE_REFERENCE"
+msgstr "INTENSE_REFERENCE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:199
+msgid "Intense Reference."
+msgstr "明显参考。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:201
+msgid "LINE_NUMBER"
+msgstr "LINE_NUMBER"
+
+#: ../../api/enum/WdBuiltinStyle.rst:202
+msgid "Line Number."
+msgstr "行号。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:204
+msgid "LIST"
+msgstr "LIST"
+
+#: ../../api/enum/WdBuiltinStyle.rst:205
+msgid "List."
+msgstr "列表。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:207
+msgid "LIST_2"
+msgstr "LIST_2"
+
+#: ../../api/enum/WdBuiltinStyle.rst:208
+msgid "List 2."
+msgstr "列表 2。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:210
+msgid "LIST_3"
+msgstr "LIST_3"
+
+#: ../../api/enum/WdBuiltinStyle.rst:211
+msgid "List 3."
+msgstr "列表 3。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:213
+msgid "LIST_4"
+msgstr "LIST_4"
+
+#: ../../api/enum/WdBuiltinStyle.rst:214
+msgid "List 4."
+msgstr "列表 4。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:216
+msgid "LIST_5"
+msgstr "LIST_5"
+
+#: ../../api/enum/WdBuiltinStyle.rst:217
+msgid "List 5."
+msgstr "列表 5。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:219
+msgid "LIST_BULLET"
+msgstr "LIST_BULLET"
+
+#: ../../api/enum/WdBuiltinStyle.rst:220
+msgid "List Bullet."
+msgstr "列表项目符号。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:222
+msgid "LIST_BULLET_2"
+msgstr "LIST_BULLET_2"
+
+#: ../../api/enum/WdBuiltinStyle.rst:223
+msgid "List Bullet 2."
+msgstr "列表项目符号 2。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:225
+msgid "LIST_BULLET_3"
+msgstr "LIST_BULLET_3"
+
+#: ../../api/enum/WdBuiltinStyle.rst:226
+msgid "List Bullet 3."
+msgstr "列表项目符号 3。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:228
+msgid "LIST_BULLET_4"
+msgstr "LIST_BULLET_4"
+
+#: ../../api/enum/WdBuiltinStyle.rst:229
+msgid "List Bullet 4."
+msgstr "列表项目符号 4。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:231
+msgid "LIST_BULLET_5"
+msgstr "LIST_BULLET_5"
+
+#: ../../api/enum/WdBuiltinStyle.rst:232
+msgid "List Bullet 5."
+msgstr "列表项目符号 5。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:234
+msgid "LIST_CONTINUE"
+msgstr "LIST_CONTINUE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:235
+msgid "List Continue."
+msgstr "列表继续。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:237
+msgid "LIST_CONTINUE_2"
+msgstr "LIST_CONTINUE_2"
+
+#: ../../api/enum/WdBuiltinStyle.rst:238
+msgid "List Continue 2."
+msgstr "列表继续 2。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:240
+msgid "LIST_CONTINUE_3"
+msgstr "LIST_CONTINUE_3"
+
+#: ../../api/enum/WdBuiltinStyle.rst:241
+msgid "List Continue 3."
+msgstr "列表继续 3。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:243
+msgid "LIST_CONTINUE_4"
+msgstr "LIST_CONTINUE_4"
+
+#: ../../api/enum/WdBuiltinStyle.rst:244
+msgid "List Continue 4."
+msgstr "列表继续 4。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:246
+msgid "LIST_CONTINUE_5"
+msgstr "LIST_CONTINUE_5"
+
+#: ../../api/enum/WdBuiltinStyle.rst:247
+msgid "List Continue 5."
+msgstr "列表继续 5。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:249
+msgid "LIST_NUMBER"
+msgstr "LIST_NUMBER"
+
+#: ../../api/enum/WdBuiltinStyle.rst:250
+msgid "List Number."
+msgstr "列表编号。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:252
+msgid "LIST_NUMBER_2"
+msgstr "LIST_NUMBER_2"
+
+#: ../../api/enum/WdBuiltinStyle.rst:253
+msgid "List Number 2."
+msgstr "列表编号 2。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:255
+msgid "LIST_NUMBER_3"
+msgstr "LIST_NUMBER_3"
+
+#: ../../api/enum/WdBuiltinStyle.rst:256
+msgid "List Number 3."
+msgstr "列表编号 3。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:258
+msgid "LIST_NUMBER_4"
+msgstr "LIST_NUMBER_4"
+
+#: ../../api/enum/WdBuiltinStyle.rst:259
+msgid "List Number 4."
+msgstr "列表编号 4。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:261
+msgid "LIST_NUMBER_5"
+msgstr "LIST_NUMBER_5"
+
+#: ../../api/enum/WdBuiltinStyle.rst:262
+msgid "List Number 5."
+msgstr "列表编号 5。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:264
+msgid "LIST_PARAGRAPH"
+msgstr "LIST_PARAGRAPH"
+
+#: ../../api/enum/WdBuiltinStyle.rst:265
+msgid "List Paragraph."
+msgstr "列表段落。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:267
+msgid "MACRO_TEXT"
+msgstr "MACRO_TEXT"
+
+#: ../../api/enum/WdBuiltinStyle.rst:268
+msgid "Macro Text."
+msgstr "宏文本。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:270
+msgid "MESSAGE_HEADER"
+msgstr "MESSAGE_HEADER"
+
+#: ../../api/enum/WdBuiltinStyle.rst:271
+msgid "Message Header."
+msgstr "邮件标头。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:273
+msgid "NAV_PANE"
+msgstr "NAV_PANE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:274
+msgid "Document Map."
+msgstr "文档结构图。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:276
+msgid "NORMAL"
+msgstr "NORMAL"
+
+#: ../../api/enum/WdBuiltinStyle.rst:277
+msgid "Normal."
+msgstr "正文。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:279
+msgid "NORMAL_INDENT"
+msgstr "NORMAL_INDENT"
+
+#: ../../api/enum/WdBuiltinStyle.rst:280
+msgid "Normal Indent."
+msgstr "正文缩进。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:282
+msgid "NORMAL_OBJECT"
+msgstr "NORMAL_OBJECT"
+
+#: ../../api/enum/WdBuiltinStyle.rst:283
+msgid "Normal (applied to an object)."
+msgstr "正文（应用于对象）。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:285
+msgid "NORMAL_TABLE"
+msgstr "NORMAL_TABLE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:286
+msgid "Normal (applied within a table)."
+msgstr "正文（应用于表格内）。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:288
+msgid "NOTE_HEADING"
+msgstr "NOTE_HEADING"
+
+#: ../../api/enum/WdBuiltinStyle.rst:289
+msgid "Note Heading."
+msgstr "注释标题。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:291
+msgid "PAGE_NUMBER"
+msgstr "PAGE_NUMBER"
+
+#: ../../api/enum/WdBuiltinStyle.rst:292
+msgid "Page Number."
+msgstr "页码。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:294
+msgid "PLAIN_TEXT"
+msgstr "PLAIN_TEXT"
+
+#: ../../api/enum/WdBuiltinStyle.rst:295
+msgid "Plain Text."
+msgstr "纯文本。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:297
+msgid "QUOTE"
+msgstr "QUOTE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:298
+msgid "Quote."
+msgstr "引用。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:300
+msgid "SALUTATION"
+msgstr "SALUTATION"
+
+#: ../../api/enum/WdBuiltinStyle.rst:301
+msgid "Salutation."
+msgstr "称呼。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:303
+msgid "SIGNATURE"
+msgstr "SIGNATURE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:304
+msgid "Signature."
+msgstr "签名。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:306
+msgid "STRONG"
+msgstr "STRONG"
+
+#: ../../api/enum/WdBuiltinStyle.rst:307
+msgid "Strong."
+msgstr "加粗。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:309
+msgid "SUBTITLE"
+msgstr "SUBTITLE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:310
+msgid "Subtitle."
+msgstr "副标题。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:312
+msgid "SUBTLE_EMPHASIS"
+msgstr "SUBTLE_EMPHASIS"
+
+#: ../../api/enum/WdBuiltinStyle.rst:313
+msgid "Subtle Emphasis."
+msgstr "弱强调。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:315
+msgid "SUBTLE_REFERENCE"
+msgstr "SUBTLE_REFERENCE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:316
+msgid "Subtle Reference."
+msgstr "弱参考。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:318
+msgid "TABLE_COLORFUL_GRID"
+msgstr "TABLE_COLORFUL_GRID"
+
+#: ../../api/enum/WdBuiltinStyle.rst:319
+msgid "Colorful Grid."
+msgstr "彩色型网格。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:321
+msgid "TABLE_COLORFUL_LIST"
+msgstr "TABLE_COLORFUL_LIST"
+
+#: ../../api/enum/WdBuiltinStyle.rst:322
+msgid "Colorful List."
+msgstr "彩色型列表。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:324
+msgid "TABLE_COLORFUL_SHADING"
+msgstr "TABLE_COLORFUL_SHADING"
+
+#: ../../api/enum/WdBuiltinStyle.rst:325
+msgid "Colorful Shading."
+msgstr "彩色型底纹。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:327
+msgid "TABLE_DARK_LIST"
+msgstr "TABLE_DARK_LIST"
+
+#: ../../api/enum/WdBuiltinStyle.rst:328
+msgid "Dark List."
+msgstr "深色列表。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:330
+msgid "TABLE_LIGHT_GRID"
+msgstr "TABLE_LIGHT_GRID"
+
+#: ../../api/enum/WdBuiltinStyle.rst:331
+msgid "Light Grid."
+msgstr "浅色网格。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:333
+msgid "TABLE_LIGHT_GRID_ACCENT_1"
+msgstr "TABLE_LIGHT_GRID_ACCENT_1"
+
+#: ../../api/enum/WdBuiltinStyle.rst:334
+msgid "Light Grid Accent 1."
+msgstr "浅色网格 - 强调文字颜色 1。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:336
+msgid "TABLE_LIGHT_LIST"
+msgstr "TABLE_LIGHT_LIST"
+
+#: ../../api/enum/WdBuiltinStyle.rst:337
+msgid "Light List."
+msgstr "浅色列表。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:339
+msgid "TABLE_LIGHT_LIST_ACCENT_1"
+msgstr "TABLE_LIGHT_LIST_ACCENT_1"
+
+#: ../../api/enum/WdBuiltinStyle.rst:340
+msgid "Light List Accent 1."
+msgstr "浅色列表 - 强调文字颜色 1。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:342
+msgid "TABLE_LIGHT_SHADING"
+msgstr "TABLE_LIGHT_SHADING"
+
+#: ../../api/enum/WdBuiltinStyle.rst:343
+msgid "Light Shading."
+msgstr "浅色底纹。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:345
+msgid "TABLE_LIGHT_SHADING_ACCENT_1"
+msgstr "TABLE_LIGHT_SHADING_ACCENT_1"
+
+#: ../../api/enum/WdBuiltinStyle.rst:346
+msgid "Light Shading Accent 1."
+msgstr "浅色底纹 - 强调文字颜色 1。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:348
+msgid "TABLE_MEDIUM_GRID_1"
+msgstr "TABLE_MEDIUM_GRID_1"
+
+#: ../../api/enum/WdBuiltinStyle.rst:349
+msgid "Medium Grid 1."
+msgstr "中等深浅网格 1。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:351
+msgid "TABLE_MEDIUM_GRID_2"
+msgstr "TABLE_MEDIUM_GRID_2"
+
+#: ../../api/enum/WdBuiltinStyle.rst:352
+msgid "Medium Grid 2."
+msgstr "中等深浅网格 2。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:354
+msgid "TABLE_MEDIUM_GRID_3"
+msgstr "TABLE_MEDIUM_GRID_3"
+
+#: ../../api/enum/WdBuiltinStyle.rst:355
+msgid "Medium Grid 3."
+msgstr "中等深浅网格 3。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:357
+msgid "TABLE_MEDIUM_LIST_1"
+msgstr "TABLE_MEDIUM_LIST_1"
+
+#: ../../api/enum/WdBuiltinStyle.rst:358
+msgid "Medium List 1."
+msgstr "中等深浅列表 1。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:360
+msgid "TABLE_MEDIUM_LIST_1_ACCENT_1"
+msgstr "TABLE_MEDIUM_LIST_1_ACCENT_1"
+
+#: ../../api/enum/WdBuiltinStyle.rst:361
+msgid "Medium List 1 Accent 1."
+msgstr "中等深浅列表 1 - 强调文字颜色 1。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:363
+msgid "TABLE_MEDIUM_LIST_2"
+msgstr "TABLE_MEDIUM_LIST_2"
+
+#: ../../api/enum/WdBuiltinStyle.rst:364
+msgid "Medium List 2."
+msgstr "中等深浅列表 2。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:366
+msgid "TABLE_MEDIUM_SHADING_1"
+msgstr "TABLE_MEDIUM_SHADING_1"
+
+#: ../../api/enum/WdBuiltinStyle.rst:367
+msgid "Medium Shading 1."
+msgstr "中等深浅底纹 1。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:369
+msgid "TABLE_MEDIUM_SHADING_1_ACCENT_1"
+msgstr "TABLE_MEDIUM_SHADING_1_ACCENT_1"
+
+#: ../../api/enum/WdBuiltinStyle.rst:370
+msgid "Medium Shading 1 Accent 1."
+msgstr "中等深浅底纹 1 - 强调文字颜色 1。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:372
+msgid "TABLE_MEDIUM_SHADING_2"
+msgstr "TABLE_MEDIUM_SHADING_2"
+
+#: ../../api/enum/WdBuiltinStyle.rst:373
+msgid "Medium Shading 2."
+msgstr "中等深浅底纹 2。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:375
+msgid "TABLE_MEDIUM_SHADING_2_ACCENT_1"
+msgstr "TABLE_MEDIUM_SHADING_2_ACCENT_1"
+
+#: ../../api/enum/WdBuiltinStyle.rst:376
+msgid "Medium Shading 2 Accent 1."
+msgstr "中等深浅底纹 2 - 强调文字颜色 1。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:378
+msgid "TABLE_OF_AUTHORITIES"
+msgstr "TABLE_OF_AUTHORITIES"
+
+#: ../../api/enum/WdBuiltinStyle.rst:379
+msgid "Table of Authorities."
+msgstr "引文目录。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:381
+msgid "TABLE_OF_FIGURES"
+msgstr "TABLE_OF_FIGURES"
+
+#: ../../api/enum/WdBuiltinStyle.rst:382
+msgid "Table of Figures."
+msgstr "图表目录。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:384
+msgid "TITLE"
+msgstr "TITLE"
+
+#: ../../api/enum/WdBuiltinStyle.rst:385
+msgid "Title."
+msgstr "标题。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:387
+msgid "TOAHEADING"
+msgstr "TOAHEADING"
+
+#: ../../api/enum/WdBuiltinStyle.rst:388
+msgid "TOA Heading."
+msgstr "引文目录标题。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:390
+msgid "TOC_1"
+msgstr "TOC_1"
+
+#: ../../api/enum/WdBuiltinStyle.rst:391
+msgid "TOC 1."
+msgstr "目录 1。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:393
+msgid "TOC_2"
+msgstr "TOC_2"
+
+#: ../../api/enum/WdBuiltinStyle.rst:394
+msgid "TOC 2."
+msgstr "目录 2。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:396
+msgid "TOC_3"
+msgstr "TOC_3"
+
+#: ../../api/enum/WdBuiltinStyle.rst:397
+msgid "TOC 3."
+msgstr "目录 3。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:399
+msgid "TOC_4"
+msgstr "TOC_4"
+
+#: ../../api/enum/WdBuiltinStyle.rst:400
+msgid "TOC 4."
+msgstr "目录 4。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:402
+msgid "TOC_5"
+msgstr "TOC_5"
+
+#: ../../api/enum/WdBuiltinStyle.rst:403
+msgid "TOC 5."
+msgstr "目录 5。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:405
+msgid "TOC_6"
+msgstr "TOC_6"
+
+#: ../../api/enum/WdBuiltinStyle.rst:406
+msgid "TOC 6."
+msgstr "目录 6。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:408
+msgid "TOC_7"
+msgstr "TOC_7"
+
+#: ../../api/enum/WdBuiltinStyle.rst:409
+msgid "TOC 7."
+msgstr "目录 7。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:411
+msgid "TOC_8"
+msgstr "TOC_8"
+
+#: ../../api/enum/WdBuiltinStyle.rst:412
+msgid "TOC 8."
+msgstr "目录 8。"
+
+#: ../../api/enum/WdBuiltinStyle.rst:414
+msgid "TOC_9"
+msgstr "TOC_9"
+
+#: ../../api/enum/WdBuiltinStyle.rst:415
+msgid "TOC 9."
+msgstr "目录 9。"
+

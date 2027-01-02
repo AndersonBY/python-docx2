@@ -1,0 +1,157 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../user/tables.rst:4
+msgid "Working with Tables"
+msgstr "使用表格"
+
+#: ../../user/tables.rst:6
+msgid "Word provides sophisticated capabilities to create tables. As usual, this power comes with additional conceptual complexity."
+msgstr "Word 提供了非常强大的表格制作能力，而强大的功能也伴随着更高的概念复杂度。"
+
+#: ../../user/tables.rst:9
+msgid "This complexity becomes most apparent when *reading* tables, in particular from documents drawn from the wild where there is limited or no prior knowledge as to what the tables might contain or how they might be structured."
+msgstr "这种复杂性在 *读取* 表格时尤为突出，尤其是处理外部来源、事先无法知晓表格内容与具体结构的文档时。"
+
+#: ../../user/tables.rst:13
+msgid "These are some of the important concepts you'll need to understand."
+msgstr "下面介绍理解 Word 表格所需掌握的几个核心概念。"
+
+#: ../../user/tables.rst:17
+msgid "Concept: Simple (uniform) tables"
+msgstr "概念：简单（规整）表格"
+
+#: ../../user/tables.rst:29
+msgid "The basic concept of a table is intuitive enough. You have *rows* and *columns*, and at each (row, column) position is a different *cell*. It can be described as a *grid* or a *matrix*. Let's call this concept a *uniform table*. A relational database table and a Pandas dataframe are both examples of a uniform table."
+msgstr "表格的基本概念非常直观：它由 *行* 和 *列* 组成，每个（行，列）坐标处对应一个独立的 *单元格*\\ ，可以看作一个 *网格* 或 *矩阵*\\ 。我们不妨把这种结构称为 *规整表格*\\ （uniform table）。关系型数据库表和 Pandas DataFrame 都是规整表格的典型例子。"
+
+#: ../../user/tables.rst:34
+msgid "The following invariants apply to uniform tables:"
+msgstr "规整表格满足以下两条不变式："
+
+#: ../../user/tables.rst:36
+msgid "Each row has the same number of cells, one for each column."
+msgstr "每一行包含的单元格数量相同，每列各占一个。"
+
+#: ../../user/tables.rst:37
+msgid "Each column has the same number of cells, one for each row."
+msgstr "每一列包含的单元格数量相同，每行各占一个。"
+
+#: ../../user/tables.rst:41
+msgid "Complication 1: Merged Cells"
+msgstr "复杂情况 1：合并单元格"
+
+#: ../../user/tables.rst:53
+msgid "While very suitable for data processing, a uniform table lacks expressive power desireable for tables intended for a human reader."
+msgstr "规整表格非常适合程序处理数据，但对于面向人类阅读的排版表格而言，它的表达能力往往不够。"
+
+#: ../../user/tables.rst:56
+msgid "Perhaps the most important characteristic a uniform table lacks is *merged cells*. It is very common to want to group multiple cells into one, for example to form a column-group heading or provide the same value for a sequence of cells rather than repeat it for each cell. These make a rendered table more *readable* by reducing the cognitive load on the human reader and make certain relationships explicit that might easily be missed otherwise."
+msgstr "规整表格缺少的最重要特性就是 *合并单元格*\\ 。将多个单元格合并为一个在实际排版中极为常见，例如制作跨列分组表头，或者为连续若干单元格共用同一个值而不必逐格重复。这能降低读者的认知负担，使渲染出的表格更具 *可读性*\\ ，并清晰呈现出原本容易被忽略的关联关系。"
+
+#: ../../user/tables.rst:62
+msgid "Unfortunately, accommodating merged cells breaks both the invariants of a uniform table:"
+msgstr "然而，支持合并单元格会同时打破规整表格的两条不变式："
+
+#: ../../user/tables.rst:64
+msgid "Each row can have a different number of cells."
+msgstr "不同行所含的单元格数量可能不同。"
+
+#: ../../user/tables.rst:65
+msgid "Each column can have a different number of cells."
+msgstr "不同列所含的单元格数量可能不同。"
+
+#: ../../user/tables.rst:67
+msgid "This challenges reading table contents programatically. One might naturally want to read the table into a uniform matrix data structure like a 3 x 3 \"2D array\" (list of lists perhaps), but this is not directly possible when the table is not known to be uniform."
+msgstr "这给通过程序读取表格内容带来了挑战。开发者往往很自然地希望把表格读入像 3 x 3“二维数组”（例如嵌套列表）那样的规整矩阵结构中，但当无法保证表格本身是规整表格时，就无法直接做到这一点。"
+
+#: ../../user/tables.rst:73
+msgid "Concept: The layout grid"
+msgstr "概念：布局网格"
+
+#: ../../user/tables.rst:85
+msgid "In Word, each table has a *layout grid*."
+msgstr "在 Word 中，每个表格都有一个 *布局网格*\\ （layout grid）。"
+
+#: ../../user/tables.rst:87
+msgid "The layout grid is *uniform*. There is a layout position for every (layout-row, layout-column) pair."
+msgstr "布局网格是 *规整* 的：每一对（布局行，布局列）都对应一个确定的网格位置。"
+
+#: ../../user/tables.rst:89
+msgid "The layout grid itself is not visible. However it is represented and referenced by certain elements and attributes within the table XML"
+msgstr "布局网格本身在界面上不可见，但在表格的底层 XML 中由特定的元素和属性加以表示和引用。"
+
+#: ../../user/tables.rst:91
+msgid "Each table cell is located at a layout-grid position; i.e. the top-left corner of each cell is the top-left corner of a layout-grid cell."
+msgstr "每个表格单元格都定位在某个布局网格位置上，也就是说，每个单元格的左上角都对齐某个布局网格单元的左上角。"
+
+#: ../../user/tables.rst:93
+msgid "Each table cell occupies one or more whole layout-grid cells. A merged cell will occupy multiple layout-grid cells. No table cell can occupy a partial layout-grid cell."
+msgstr "每个表格单元格占据一个或多个完整的布局网格单元。合并单元格会占据多个布局网格单元，任何表格单元格都不能只占据半个或部分布局网格单元。"
+
+#: ../../user/tables.rst:95
+msgid "Another way of saying this is that every vertical boundary (left and right) of a cell aligns with a layout-grid vertical boundary, likewise for horizontal boundaries. But not all layout-grid boundaries need be occupied by a cell boundary of the table."
+msgstr "换言之，单元格的每条垂直边界（左边界与右边界）都与布局网格的某条垂直边界对齐，水平边界亦然；但并非每条布局网格边界上都必须落有实际单元格的边界。"
+
+#: ../../user/tables.rst:101
+msgid "Complication 2: Omitted Cells"
+msgstr "复杂情况 2：省略单元格"
+
+#: ../../user/tables.rst:113
+msgid "Word is unusual in that it allows cells to be omitted from the beginning or end (but not the middle) of a row. A typical practical example is a table with both a row of column headings and a column of row headings, but no top-left cell (position 0, 0), such as this XOR truth table."
+msgstr "Word 有一个独特之处：它允许在某一行的开头或末尾（但不能在中间）省略单元格。典型例子是同时带有列标题行和行标题列、却没有左上角单元格（位置 0, 0）的表格，例如异或（XOR）真值表。"
+
+#: ../../user/tables.rst:127
+msgid "In `python-docx`, omitted cells in a |_Row| object are represented by the ``.grid_cols_before`` and ``.grid_cols_after`` properties. In the example above, for the first row, ``.grid_cols_before`` would equal ``1`` and ``.grid_cols_after`` would equal ``0``."
+msgstr "在 ``python-docx`` 中，\\ |_Row| 对象里被省略的单元格由 ``.grid_cols_before`` 和 ``.grid_cols_after`` 属性表示。在上述示例中，第一行的 ``.grid_cols_before`` 等于 ``1``\\ ，而 ``.grid_cols_after`` 等于 ``0``\\ 。"
+
+#: ../../user/tables.rst:131
+msgid "Note that omitted cells are not just \"empty\" cells. They represent layout-grid positions that are unoccupied by a cell and they cannot be represented by a |_Cell| object. This distinction becomes important when trying to produce a uniform representation (e.g. a 2D array) for an arbitrary Word table."
+msgstr "注意，省略单元格并不是普通的“空”单元格——它们代表未被任何单元格占据的布局网格位置，因此无法用 |_Cell| 对象来表示。当试图把任意 Word 表格转换为规整表示（例如二维数组）时，区分这一点至关重要。"
+
+#: ../../user/tables.rst:138
+msgid "Concept: `python-docx` approximates uniform tables by default"
+msgstr "概念：\\ ``python-docx`` 默认对规整表格进行近似表示"
+
+#: ../../user/tables.rst:140
+msgid "To accurately represent an arbitrary table would require a complex graph data structure. Navigating this data structure would be at least as complex as navigating the `python-docx` object graph for a table. When extracting content from a collection of arbitrary Word files, such as for indexing the document, it is common to choose a simpler data structure and *approximate* the table in that structure."
+msgstr "若要精确无损地表示任意复杂的 Word 表格，需要一套复杂的图数据结构，而遍历这种图结构的难度至少不亚于直接遍历 ``python-docx`` 的表格对象图。在从大批任意 Word 文档中提取内容（例如建立文档索引）时，常见做法是选用更简单的数据结构，并在其中对表格做 *近似* 表示。"
+
+#: ../../user/tables.rst:146
+msgid "Reflecting on how a relational table or dataframe represents tabular information, a straightforward approximation would simply repeat merged-cell values for each layout-grid cell occupied by the merged cell::"
+msgstr "参考关系型数据表或 DataFrame 表示表格信息的方式，一种直观的近似做法是在合并单元格所占据的每个布局网格位置上重复该合并单元格的值： ::"
+
+#: ../../user/tables.rst:159
+msgid "This is what ``_Row.cells`` does by default. Conceptually::"
+msgstr "这正是 ``_Row.cells`` 的默认行为。从概念上讲： ::"
+
+#: ../../user/tables.rst:168
+msgid "Note this only produces a uniform \"matrix\" of cells when there are no omitted cells. Dealing with omitted cells requires a more sophisticated approach when maintaining column integrity is required::"
+msgstr "注意，只有在不存在省略单元格时，这种做法才会生成规整的单元格“矩阵”。如果存在省略单元格且必须保持列对齐一致，则需要采取更完善的处理方式： ::"
+
+#: ../../user/tables.rst:196
+msgid "Complication 3: Tables are Recursive"
+msgstr "复杂情况 3：表格是递归嵌套的"
+
+#: ../../user/tables.rst:198
+msgid "Further complicating table processing is their recursive nature. In Word, as in HTML, a table cell can itself include one or more tables."
+msgstr "令表格处理进一步复杂化的是表格的递归特性：在 Word 中（如同 HTML 一样），一个表格单元格内部本身还可以嵌套一个或多个子表格。"
+
+#: ../../user/tables.rst:201
+msgid "These can be detected using ``_Cell.tables`` or ``_Cell.iter_inner_content()``. The latter preserves the document order of the table with respect to paragraphs also in the cell."
+msgstr "可以通过 ``_Cell.tables`` 或 ``_Cell.iter_inner_content()`` 检测嵌套表格；后者还能保留嵌套表格与同一单元格内各段落之间的原始文档顺序。"

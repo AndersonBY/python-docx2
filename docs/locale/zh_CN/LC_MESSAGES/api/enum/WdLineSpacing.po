@@ -1,0 +1,80 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../api/enum/WdLineSpacing.rst:4
+msgid "``WD_LINE_SPACING``"
+msgstr "``WD_LINE_SPACING``"
+
+#: ../../api/enum/WdLineSpacing.rst:6
+msgid "Specifies a line spacing format to be applied to a paragraph."
+msgstr "指定应用于段落的行距格式。"
+
+#: ../../api/enum/WdLineSpacing.rst:8
+msgid "Example::"
+msgstr "示例："
+
+#: ../../api/enum/WdLineSpacing.rst:17
+msgid "ONE_POINT_FIVE"
+msgstr "ONE_POINT_FIVE"
+
+#: ../../api/enum/WdLineSpacing.rst:18
+msgid "Space-and-a-half line spacing."
+msgstr "1.5 倍行距。"
+
+#: ../../api/enum/WdLineSpacing.rst:20
+msgid "AT_LEAST"
+msgstr "AT_LEAST"
+
+#: ../../api/enum/WdLineSpacing.rst:21
+msgid "Line spacing is always at least the specified amount. The amount is specified separately."
+msgstr "行距始终不小于指定值。具体数值需另行指定。"
+
+#: ../../api/enum/WdLineSpacing.rst:24
+msgid "DOUBLE"
+msgstr "DOUBLE"
+
+#: ../../api/enum/WdLineSpacing.rst:25
+msgid "Double spaced."
+msgstr "2 倍行距。"
+
+#: ../../api/enum/WdLineSpacing.rst:27
+msgid "EXACTLY"
+msgstr "EXACTLY"
+
+#: ../../api/enum/WdLineSpacing.rst:28
+msgid "Line spacing is exactly the specified amount. The amount is specified separately."
+msgstr "行距固定为指定值。具体数值需另行指定。"
+
+#: ../../api/enum/WdLineSpacing.rst:31
+msgid "MULTIPLE"
+msgstr "MULTIPLE"
+
+#: ../../api/enum/WdLineSpacing.rst:32
+msgid "Line spacing is specified as a multiple of line heights. Changing the font size will change the line spacing proportionately."
+msgstr "行距按行高的倍数指定。更改字号会按比例改变行距。"
+
+#: ../../api/enum/WdLineSpacing.rst:35
+msgid "SINGLE"
+msgstr "SINGLE"
+
+#: ../../api/enum/WdLineSpacing.rst:36
+msgid "Single spaced (default)."
+msgstr "单倍行距（默认）。"
+

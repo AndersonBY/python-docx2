@@ -1,0 +1,738 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: 2027-01-03 00:35+0800\n"
+"Last-Translator: python-docx2 contributors\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../api/text.rst:5
+msgid "Text-related objects"
+msgstr "文本相关对象"
+
+#: ../../api/text.rst:9
+msgid "|Paragraph| objects"
+msgstr "|Paragraph| 对象"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph:1
+msgid "Proxy object wrapping a `<w:p>` element."
+msgstr "封装 `<w:p>` 元素的代理对象。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.add_hyperlink:1
+msgid "Append a hyperlink and return it."
+msgstr "追加一个超链接并返回该超链接对象。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.add_hyperlink:3
+msgid "`address` is the external target, `fragment` is an optional document anchor, and `text` is added as the first run. Additional formatted runs can be appended with :meth:`Hyperlink.add_run`."
+msgstr "`address` 为外部目标地址， `fragment` 为可选的文档锚点， `text` 会作为首个文本片段添加。可通过 :meth:`Hyperlink.add_run` 继续追加带格式的其他文本片段。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.add_run:1
+msgid "Append run containing `text` and having character-style `style`."
+msgstr "追加一个包含 `text` 且应用字符样式 `style` 的文本片段（Run）。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.add_run:3
+msgid "`text` can contain tab (``\\t``) characters, which are converted to the appropriate XML form for a tab. `text` can also include newline (``\\n``) or carriage return (``\\r``) characters, each of which is converted to a line break. When `text` is `None`, the new run is empty."
+msgstr "`text` 可以包含制表符（ ``\\t`` ），它们会被转换为对应的制表符 XML 元素； `text` 也可以包含换行符（ ``\\n`` ）或回车符（ ``\\r`` ），每个都会被转换为软回车换行符。当 `text` 为 `None` 时，新建的文本片段为空。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.alignment:1
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.alignment:1
+msgid "A member of the :ref:`WdParagraphAlignment` enumeration specifying the justification setting for this paragraph."
+msgstr "指定此段落对齐方式的 :ref:`WdParagraphAlignment` 枚举成员。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.alignment:4
+msgid "A value of |None| indicates the paragraph has no directly-applied alignment value and will inherit its alignment value from its style hierarchy. Assigning |None| to this property removes any directly-applied alignment value."
+msgstr "值为 |None| 表示此段落没有直接应用的对齐设置，其对齐方式将从样式层级中继承。将此属性赋值为 |None| 会移除所有直接应用的对齐设置。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.clear:1
+msgid "Return this same paragraph after removing all its content."
+msgstr "移除此段落的全部内容并返回该段落自身。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.clear:3
+msgid "Paragraph-level formatting, such as style, is preserved."
+msgstr "样式等段落级格式会予以保留。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.contains_page_break:1
+msgid "`True` when one or more rendered page-breaks occur in this paragraph."
+msgstr "当此段落中出现一个或多个已渲染分页符时为 `True` 。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.hyperlinks:1
+msgid "A |Hyperlink| instance for each hyperlink in this paragraph."
+msgstr "由段落中各个超链接对应的 |Hyperlink| 实例组成的列表。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.insert_paragraph_before:1
+msgid "Return a newly created paragraph, inserted directly before this paragraph."
+msgstr "紧接在此段落之前插入一个新建段落并返回该段落。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.insert_paragraph_before:3
+msgid "If `text` is supplied, the new paragraph contains that text in a single run. If `style` is provided, that style is assigned to the new paragraph."
+msgstr "如果提供了 `text` ，新段落会在单个文本片段中包含该文本。如果提供了 `style` ，则会将该样式赋给新段落。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.iter_inner_content:1
+msgid "Generate the runs and hyperlinks in this paragraph, in the order they appear."
+msgstr "按出现顺序逐个生成此段落中的文本片段与超链接。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.iter_inner_content:3
+msgid "The content in a paragraph consists of both runs and hyperlinks. This method allows accessing each of those separately, in document order, for when the precise position of the hyperlink within the paragraph text is important. Note that a hyperlink itself contains runs."
+msgstr "段落的内容由文本片段和超链接共同组成。当需要准确获知超链接在段落文本中的具体位置时，可通过此方法按文档顺序分别访问每一项。注意超链接自身内部也包含文本片段。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.paragraph_format:1
+msgid "The |ParagraphFormat| object providing access to the formatting properties for this paragraph, such as line spacing and indentation."
+msgstr "提供对此段落格式属性（如行距和缩进）的访问的 |ParagraphFormat| 对象。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.rendered_page_breaks:1
+msgid "All rendered page-breaks in this paragraph."
+msgstr "此段落中的所有已渲染分页符列表。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.rendered_page_breaks:3
+msgid "Most often an empty list, sometimes contains one page-break, but can contain more than one is rare or contrived cases."
+msgstr "绝大多数情况下为空列表，有时包含一个分页符，在极少数或刻意构造的情况下也可能包含多个分页符。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.runs:1
+msgid "Sequence of |Run| instances corresponding to the <w:r> elements in this paragraph."
+msgstr "与此段落中 <w:r> 元素一一对应的 |Run| 实例序列。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.style:1
+msgid "Read/Write."
+msgstr "读写属性。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.style:3
+msgid "|_ParagraphStyle| object representing the style assigned to this paragraph. If no explicit style is assigned to this paragraph, its value is the default paragraph style for the document. A paragraph style name can be assigned in lieu of a paragraph style object. Assigning |None| removes any applied style, making its effective value the default paragraph style for the document."
+msgstr "表示赋予此段落的样式的 |_ParagraphStyle| 对象。如果未对此段落显式指定样式，则其值为文档的默认段落样式。可以直接赋值段落样式名称来代替段落样式对象。赋值为 |None| 会移除已应用的样式，使其实际生效值回退为文档的默认段落样式。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.text:1
+msgid "The textual content of this paragraph."
+msgstr "此段落的纯文本内容。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.text:3
+msgid "The text includes the visible-text portion of any hyperlinks in the paragraph. Tabs and line breaks in the XML are mapped to ``\\t`` and ``\\n`` characters respectively."
+msgstr "该文本包含段落内所有超链接的可见文本部分。XML 中的制表符和换行符分别映射为 ``\\t`` 和 ``\\n`` 字符。"
+
+#: ../../../src/docx/text/paragraph.py:docstring of docx.text.paragraph.Paragraph.text:7
+msgid "Assigning text to this property causes all existing paragraph content to be replaced with a single run containing the assigned text. A ``\\t`` character in the text is mapped to a ``<w:tab/>`` element and each ``\\n`` or ``\\r`` character is mapped to a line break. Paragraph-level formatting, such as style, is preserved. All run-level formatting, such as bold or italic, is removed."
+msgstr "向此属性赋值文本会将所有现有段落内容替换为包含所赋文本的单个文本片段。文本中的 ``\\t`` 字符映射为 ``<w:tab/>`` 元素，每个 ``\\n`` 或 ``\\r`` 字符映射为软回车换行符。样式等段落级格式会予以保留，而粗体、斜体等所有文本片段级格式都会被清除。"
+
+#: ../../api/text.rst:16
+msgid "|ParagraphFormat| objects"
+msgstr "|ParagraphFormat| 对象"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat:1
+msgid "Provides access to paragraph formatting such as justification, indentation, line spacing, space before and after, and widow/orphan control."
+msgstr "提供对段落格式的访问，例如对齐方式、缩进、行距、段前段后间距以及孤行控制。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.alignment:4
+msgid "A value of |None| indicates paragraph alignment is inherited from the style hierarchy."
+msgstr "值为 |None| 表示段落对齐方式从样式层级中继承。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.first_line_indent:1
+msgid "|Length| value specifying the relative difference in indentation for the first line of the paragraph."
+msgstr "指定段落首行相对缩进差值的 |Length| 值。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.first_line_indent:4
+msgid "A positive value causes the first line to be indented. A negative value produces a hanging indent. |None| indicates first line indentation is inherited from the style hierarchy."
+msgstr "正值会产生首行缩进，负值会产生悬挂缩进。 |None| 表示首行缩进从样式层级中继承。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.keep_together:1
+msgid "|True| if the paragraph should be kept \"in one piece\" and not broken across a page boundary when the document is rendered."
+msgstr "若渲染文档时应保持此段落“段中不分页”（不在页面边界处拆分），则为 |True| 。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.keep_together:4
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.page_break_before:4
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.widow_control:4
+msgid "|None| indicates its effective value is inherited from the style hierarchy."
+msgstr "|None| 表示其实际生效的值从样式层级中继承。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.keep_with_next:1
+msgid "|True| if the paragraph should be kept on the same page as the subsequent paragraph when the document is rendered."
+msgstr "若渲染文档时应使此段落与下一段落保持在同一页（“与下段同页”），则为 |True| 。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.keep_with_next:4
+msgid "For example, this property could be used to keep a section heading on the same page as its first paragraph. |None| indicates its effective value is inherited from the style hierarchy."
+msgstr "例如，此属性可用于确保章节标题与其下方首个正文段落位于同一页。 |None| 表示其实际生效的值从样式层级中继承。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.left_indent:1
+msgid "|Length| value specifying the space between the left margin and the left side of the paragraph."
+msgstr "指定页面左边距与段落左侧边缘之间距离的 |Length| 值。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.left_indent:4
+msgid "|None| indicates the left indent value is inherited from the style hierarchy. Use an |Inches| value object as a convenient way to apply indentation in units of inches."
+msgstr "|None| 表示左缩进值从样式层级中继承。使用 |Inches| 值对象可以方便地按英寸为单位设置缩进。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.line_spacing:1
+msgid "|float| or |Length| value specifying the space between baselines in successive lines of the paragraph."
+msgstr "指定段落相邻两行基线间距的 |float| 或 |Length| 值。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.line_spacing:4
+msgid "A value of |None| indicates line spacing is inherited from the style hierarchy. A float value, e.g. ``2.0`` or ``1.75``, indicates spacing is applied in multiples of line heights. A |Length| value such as ``Pt(12)`` indicates spacing is a fixed height. The |Pt| value class is a convenient way to apply line spacing in units of points. Assigning |None| resets line spacing to inherit from the style hierarchy."
+msgstr "值为 |None| 表示行距从样式层级中继承。浮点数（如 ``2.0`` 或 ``1.75`` ）表示按行高的倍数设置行距； |Length| 值（如 ``Pt(12)`` ）表示按固定高度设置行距。使用 |Pt| 值类可以方便地以磅为单位设置行距。赋值为 |None| 会将行距重置为从样式层级继承。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.line_spacing_rule:1
+msgid "A member of the :ref:`WdLineSpacing` enumeration indicating how the value of :attr:`line_spacing` should be interpreted."
+msgstr "指示应如何解析 :attr:`line_spacing` 值的 :ref:`WdLineSpacing` 枚举成员。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.line_spacing_rule:4
+msgid "Assigning any of the :ref:`WdLineSpacing` members :attr:`SINGLE`, :attr:`DOUBLE`, or :attr:`ONE_POINT_FIVE` will cause the value of :attr:`line_spacing` to be updated to produce the corresponding line spacing."
+msgstr "赋值为 :ref:`WdLineSpacing` 中的 :attr:`SINGLE` 、 :attr:`DOUBLE` 或 :attr:`ONE_POINT_FIVE` 成员会自动同步更新 :attr:`line_spacing` 的值，以产生对应的行距。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.page_break_before:1
+msgid "|True| if the paragraph should appear at the top of the page following the prior paragraph."
+msgstr "若此段落应强制排在上一段落之后的下一页顶部（“段前分页”），则为 |True| 。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.right_indent:1
+msgid "|Length| value specifying the space between the right margin and the right side of the paragraph."
+msgstr "指定页面右边距与段落右侧边缘之间距离的 |Length| 值。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.right_indent:4
+msgid "|None| indicates the right indent value is inherited from the style hierarchy. Use a |Cm| value object as a convenient way to apply indentation in units of centimeters."
+msgstr "|None| 表示右缩进值从样式层级中继承。使用 |Cm| 值对象可以方便地按厘米为单位设置缩进。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.space_after:1
+msgid "|Length| value specifying the spacing to appear between this paragraph and the subsequent paragraph."
+msgstr "指定此段落与下一段落之间段后间距的 |Length| 值。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.space_after:4
+msgid "|None| indicates this value is inherited from the style hierarchy. |Length| objects provide convenience properties, such as :attr:`~.Length.pt` and :attr:`~.Length.inches`, that allow easy conversion to various length units."
+msgstr "|None| 表示该值从样式层级中继承。 |Length| 对象提供了 :attr:`~.Length.pt` 和 :attr:`~.Length.inches` 等便捷属性，可轻松换算为各种长度单位。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.space_before:1
+msgid "|Length| value specifying the spacing to appear between this paragraph and the prior paragraph."
+msgstr "指定此段落与上一段落之间段前间距的 |Length| 值。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.space_before:4
+msgid "|None| indicates this value is inherited from the style hierarchy. |Length| objects provide convenience properties, such as :attr:`~.Length.pt` and :attr:`~.Length.cm`, that allow easy conversion to various length units."
+msgstr "|None| 表示该值从样式层级中继承。 |Length| 对象提供了 :attr:`~.Length.pt` 和 :attr:`~.Length.cm` 等便捷属性，可轻松换算为各种长度单位。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.tab_stops:1
+msgid "|TabStops| object providing access to the tab stops defined for this paragraph format."
+msgstr "提供对此段落格式中所定义制表位的访问的 |TabStops| 对象。"
+
+#: ../../../src/docx/text/parfmt.py:docstring of docx.text.parfmt.ParagraphFormat.widow_control:1
+msgid "|True| if the first and last lines in the paragraph remain on the same page as the rest of the paragraph when Word repaginates the document."
+msgstr "若 Word 重新分页时要求避免段落首行或末行单独留在另一页（“孤行控制”），则为 |True| 。"
+
+#: ../../api/text.rst:23
+msgid "|Hyperlink| objects"
+msgstr "|Hyperlink| 对象"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink:1
+msgid "Proxy object wrapping a `<w:hyperlink>` element."
+msgstr "封装 `<w:hyperlink>` 元素的代理对象。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink:3
+msgid "A hyperlink occurs as a child of a paragraph, at the same level as a Run. A hyperlink itself contains runs, which is where the visible text of the hyperlink is stored."
+msgstr "超链接作为段落的子元素出现，与文本片段（Run）处于同一层级。超链接自身内部包含一个或多个文本片段，用于存放超链接的可见文本。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.add_run:1
+msgid "Append a run to this hyperlink and return it."
+msgstr "向此超链接追加一个文本片段并返回该文本片段。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.address:1
+msgid "The \"URL\" of the hyperlink (but not necessarily a web link)."
+msgstr "超链接的“URL”地址（不一定是网页链接）。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.address:3
+msgid "While commonly a web link like \"https://google.com\" the hyperlink address can take a variety of forms including \"internal links\" to bookmarked locations within the document. When this hyperlink is an internal \"jump\" to for example a heading from the table-of-contents (TOC), the address is blank. The bookmark reference (like \"_Toc147925734\") is stored in the `.fragment` property."
+msgstr "尽管通常是类似 \"https://google.com\" 的网页链接，但超链接地址也可以采取多种形式，包括指向文档内书签位置的“内部链接”。当此超链接属于内部“跳转”（例如从目录跳转到某个标题）时，该地址为空字符串，而书签引用（如 \"_Toc147925734\"）存放在 `.fragment` 属性中。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.contains_page_break:1
+msgid "True when the text of this hyperlink is broken across page boundaries."
+msgstr "当此超链接的文本跨越页面边界被分页拆分时为 True。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.contains_page_break:3
+msgid "This is not uncommon and can happen for example when the hyperlink text is multiple words and occurs in the last line of a page. Theoretically, a hyperlink can contain more than one page break but that would be extremely uncommon in practice. Still, this value should be understood to mean that \"one-or-more\" rendered page breaks are present."
+msgstr "这种情况并不少见，例如含有多个词的超链接恰好出现在某页最后一行末尾时就会发生。理论上单个超链接内可能包含多个分页符，但实际中极为罕见；尽管如此，仍应将此值理解为存在“一个或多个”已渲染分页符。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.fragment:1
+msgid "Reference like `#glossary` at end of URL that refers to a sub-resource."
+msgstr "位于 URL 末尾、指向子资源的片段引用（例如 `#glossary` ）。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.fragment:3
+msgid "Note that this value does not include the fragment-separator character (\"#\")."
+msgstr "注意此返回值不包含片段分隔符（\"#\"）。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.fragment:5
+msgid "This value is known as a \"named anchor\" in an HTML context and \"anchor\" in the MS API, but an \"anchor\" element (`<a>`) represents a full hyperlink in HTML so we avoid confusion by using the more precise RFC 3986 naming \"URI fragment\"."
+msgstr "该值在 HTML 语境中常称为“命名锚点（named anchor）”，在微软 API 中称为“anchor”，但由于 HTML 中的锚点元素（ `<a>` ）代表整个超链接，为避免混淆，此处采用更精确的 RFC 3986 命名“URI 片段（fragment）”。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.fragment:9
+msgid "These are also used to refer to bookmarks within the same document, in which case the `.address` value with be blank (\"\") and this property will hold a value like \"_Toc147925734\"."
+msgstr "该属性也用于引用同一文档内的书签；此时 `.address` 的值为空字符串（\"\"），而此属性保存类似 \"_Toc147925734\" 的书签名。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.fragment:13
+msgid "To reliably get an entire web URL you will need to concatenate this with the `.address` value, separated by \"#\" when both are present. Consider using the `.url` property for that purpose."
+msgstr "若要可靠地获取完整的网页 URL，在 `.address` 与此属性同时存在时需要将两者以 \"#\" 拼接。建议直接使用 `.url` 属性完成此操作。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.fragment:17
+msgid "Word sometimes stores a fragment in this property (an XML attribute) and sometimes with the address, depending on how the URL is inserted, so don't depend on this field being empty to indicate no fragment is present."
+msgstr "取决于插入 URL 的方式，Word 有时会将片段存储在此属性（对应的 XML 属性）中，有时则会直接拼在地址里，因此不要仅凭此字段为空就断定 URL 不含片段。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.runs:1
+msgid "List of |Run| instances in this hyperlink."
+msgstr "此超链接内的 |Run| 实例列表。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.runs:3
+msgid "Together these define the visible text of the hyperlink. The text of a hyperlink is typically contained in a single run will be broken into multiple runs if for example part of the hyperlink is bold or the text was changed after the document was saved."
+msgstr "这些实例共同定义了超链接的可见文本。超链接的文本通常保存在单个文本片段中，但如果超链接只有部分文字加粗，或者在文档保存后曾修改过其中部分文字，则会被拆分为多个文本片段。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.text:1
+msgid "String formed by concatenating the text of each run in the hyperlink."
+msgstr "将此超链接内各个文本片段的文本依次拼接而成的字符串。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.text:3
+msgid "Tabs and line breaks in the XML are mapped to ``\\t`` and ``\\n`` characters respectively. Note that rendered page-breaks can occur within a hyperlink but they are not reflected in this text."
+msgstr "XML 中的制表符和换行符分别映射为 ``\\t`` 和 ``\\n`` 字符。注意超链接内部可能存在已渲染分页符，但它们不会体现在此文本中。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.url:1
+msgid "Convenience property to get web URLs from hyperlinks that contain them."
+msgstr "用于从包含外部链接的超链接中获取完整 URL 的便捷属性。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.url:3
+msgid "This value is the empty string (\"\") when there is no address portion, so its boolean value can also be used to distinguish external URIs from internal \"jump\" hyperlinks like those found in a table-of-contents."
+msgstr "当超链接没有地址部分时，此属性值为空字符串（\"\"），因此也可直接利用其布尔值来区分外部 URI 与目录中的内部“跳转”超链接。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.url:7
+msgid "Note that this value may also be a link to a file, so if you only want web-urls you'll need to check for a protocol prefix like `https://`."
+msgstr "注意此返回值也可能是指向本地文件的链接；如果只需要网页 URL，请自行检查是否包含 `https://` 等协议前缀。"
+
+#: ../../../src/docx/text/hyperlink.py:docstring of docx.text.hyperlink.Hyperlink.url:10
+msgid "When both an address and fragment are present, the return value joins the two separated by the fragment-separator hash (\"#\"). Otherwise this value is the same as that of the `.address` property."
+msgstr "当地址和片段同时存在时，返回值会使用片段分隔符井号（\"#\"）将两者拼接；否则此返回值与 `.address` 属性的值相同。"
+
+#: ../../api/text.rst:30
+msgid "|Run| objects"
+msgstr "|Run| 对象"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run:1
+msgid "Proxy object wrapping `<w:r>` element."
+msgstr "封装 `<w:r>` 元素的代理对象。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run:3
+msgid "Several of the properties on Run take a tri-state value, |True|, |False|, or |None|. |True| and |False| correspond to on and off respectively. |None| indicates the property is not specified directly on the run and its effective value is taken from the style hierarchy."
+msgstr "Run 上的许多属性接受三态值： |True| 、 |False| 或 |None| 。 |True| 和 |False| 分别对应开启和关闭； |None| 表示未在该文本片段上直接指定此属性，其实际生效值取自样式层级。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.add_break:1
+msgid "Add a break element of `break_type` to this run."
+msgstr "向此文本片段添加一个类型为 `break_type` 的分隔符元素。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.add_break:3
+msgid "`break_type` can take the values `WD_BREAK.LINE`, `WD_BREAK.PAGE`, and `WD_BREAK.COLUMN` where `WD_BREAK` is imported from `docx.enum.text`. `break_type` defaults to `WD_BREAK.LINE`."
+msgstr "`break_type` 可取值为 `WD_BREAK.LINE` 、 `WD_BREAK.PAGE` 和 `WD_BREAK.COLUMN` （其中 `WD_BREAK` 导入自 `docx.enum.text` ）。 `break_type` 默认为 `WD_BREAK.LINE` 。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.add_picture:1
+msgid "Return |InlineShape| containing image identified by `image_path_or_stream`."
+msgstr "返回包含由 `image_path_or_stream` 所标识图像的 |InlineShape| 对象。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.add_picture:3
+msgid "The picture is added to the end of this run."
+msgstr "图片会被添加到此文本片段的末尾。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.add_picture:5
+msgid "`image_path_or_stream` can be a path (a string) or a file-like object containing a binary image."
+msgstr "`image_path_or_stream` 可以是路径（字符串）或包含二进制图像数据的类文件对象。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.add_picture:8
+msgid "If neither width nor height is specified, the picture appears at its native size. If only one is specified, it is used to compute a scaling factor that is then applied to the unspecified dimension, preserving the aspect ratio of the image. The native size of the picture is calculated using the dots- per-inch (dpi) value specified in the image file, defaulting to 72 dpi if no value is specified, as is often the case."
+msgstr "若宽度和高度均未指定，图片按原始尺寸显示；若仅指定其中一项，则据此计算缩放比例并应用到另一维度，以保持图像的宽高比。图片的原始尺寸根据图像文件中指定的每英寸点数（DPI）计算；若图像未指定该值（常见情况），则默认按 72 DPI 计算。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.add_tab:1
+msgid "Add a ``<w:tab/>`` element at the end of the run, which Word interprets as a tab character."
+msgstr "在文本片段末尾添加一个 ``<w:tab/>`` 元素，Word 会将其解析为制表符。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.add_text:1
+msgid "Returns a newly appended |_Text| object (corresponding to a new ``<w:t>`` child element) to the run, containing `text`."
+msgstr "向文本片段新追加一个包含 `text` 的 |_Text| 对象（对应一个新的 ``<w:t>`` 子元素）并将其返回。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.add_text:4
+msgid "Compare with the possibly more friendly approach of assigning text to the :attr:`Run.text` property."
+msgstr "可与直接向 :attr:`Run.text` 属性赋值文本这一通常更便捷的做法对比使用。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.complex_script:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.cs_bold:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.cs_italic:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.double_strike:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.emboss:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.hidden:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.imprint:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.italic:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.math:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.no_proof:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.outline:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.rtl:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.shadow:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.small_caps:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.snap_to_grid:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.spec_vanish:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.strike:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.web_hidden:1
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.bold:1
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.italic:1
+msgid "Read/write tri-state value."
+msgstr "读写三态属性。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.bold:3
+msgid "When |True|, causes the text of the run to appear in bold face. When |False|, the text unconditionally appears non-bold. When |None| the bold setting for this run is inherited from the style hierarchy."
+msgstr "为 |True| 时，使该文本片段中的文本以粗体显示；为 |False| 时，文本无条件以非粗体显示；为 |None| 时，此文本片段的粗体设置从样式层级中继承。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.clear:1
+msgid "Return reference to this run after removing all its content."
+msgstr "移除此文本片段的全部内容并返回对该文本片段自身的引用。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.clear:3
+msgid "All run formatting is preserved."
+msgstr "保留该文本片段的所有格式。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.contains_page_break:1
+msgid "`True` when one or more rendered page-breaks occur in this run."
+msgstr "当此文本片段中出现一个或多个已渲染分页符时为 `True` 。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.contains_page_break:3
+msgid "Note that \"hard\" page-breaks inserted by the author are not included. A hard page-break gives rise to a rendered page-break in the right position so if those were included that page-break would be \"double-counted\"."
+msgstr "注意此处不包含文档作者手动插入的“硬”分页符。硬分页符在排版后会在相应位置产生一个已渲染分页符，若同时计入硬分页符则会导致该分页符被“重复计数”。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.contains_page_break:7
+msgid "It would be very rare for multiple rendered page-breaks to occur in a single run, but it is possible."
+msgstr "单个文本片段内出现多个已渲染分页符的情况极为罕见，但仍有可能发生。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.font:1
+msgid "The |Font| object providing access to the character formatting properties for this run, such as font name and size."
+msgstr "提供对此文本片段字符格式属性（如字体名称和字号）的访问的 |Font| 对象。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.italic:3
+msgid "When |True|, causes the text of the run to appear in italics. When |False|, the text unconditionally appears non-italic. When |None| the italic setting for this run is inherited from the style hierarchy."
+msgstr "为 |True| 时，使该文本片段中的文本以斜体显示；为 |False| 时，文本无条件以非斜体显示；为 |None| 时，此文本片段的斜体设置从样式层级中继承。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.iter_inner_content:1
+msgid "Generate the content-items in this run in the order they appear."
+msgstr "按出现顺序逐个生成此文本片段中的内容项。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.iter_inner_content:3
+msgid "NOTE: only content-types currently supported by `python-docx` are generated. In this version, that is text and rendered page-breaks. Drawing is included but currently only provides access to its XML element (CT_Drawing) on its `._drawing` attribute. `Drawing` attributes and methods may be expanded in future releases."
+msgstr "注意：仅生成当前 `python-docx` 支持的内容类型。在当前版本中包括文本和已渲染分页符；绘图对象（Drawing）也会生成，但目前仅能通过其 `._drawing` 属性访问底层 XML 元素（CT_Drawing），未来版本可能会扩展 `Drawing` 的属性与方法。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.iter_inner_content:9
+msgid "There are a number of element-types that can appear inside a run, but most of those (w:br, w:cr, w:noBreakHyphen, w:sym, w:t, w:tab) have a clear plain-text equivalent. A ``w:sym`` element contributes the Unicode character identified by its hexadecimal ``w:char`` attribute. Any contiguous range of these elements is generated as a single `str`. Rendered page-break and drawing elements are generated individually. Any other elements are ignored."
+msgstr "文本片段内部可以出现多种元素类型，其中大多数（w:br、w:cr、w:noBreakHyphen、w:sym、w:t、w:tab）都有明确的纯文本等价形式。 ``w:sym`` 元素会转换为其十六进制 ``w:char`` 属性所标识的 Unicode 字符。连续排列的上述元素会合并生成为单个 `str` ；已渲染分页符元素和绘图元素则各自单独生成；其余任何元素均会被忽略。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.mark_comment_range:1
+msgid "Mark the range of runs from this run to `last_run` (inclusive) as belonging to a comment."
+msgstr "将从此文本片段起至 `last_run` （含）的文本片段范围标记为归属于某条批注。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.mark_comment_range:3
+msgid "`comment_id` identfies the comment that references this range."
+msgstr "`comment_id` 用于标识引用该范围的批注。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.all_caps:1
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.bold:1
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.style:1
+#: ../../../src/docx/text/tabstops.py:docstring of docx.text.tabstops.TabStop.alignment:4
+msgid "Read/write."
+msgstr "读写属性。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.style:3
+msgid "A |CharacterStyle| object representing the character style applied to this run. The default character style for the document (often `Default Character Font`) is returned if the run has no directly-applied character style. Setting this property to |None| removes any directly-applied character style."
+msgstr "表示应用于此文本片段的字符样式的 |CharacterStyle| 对象。如果该文本片段未直接应用字符样式，则返回文档的默认字符样式（通常为 `Default Character Font` ）。将此属性设为 |None| 会移除所有直接应用的字符样式。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.text:1
+msgid "String formed by concatenating the text equivalent of each run."
+msgstr "将文本片段内各子元素的等效文本依次拼接而成的字符串。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.text:3
+msgid "Each `<w:t>` element adds the text characters it contains. A `<w:tab/>` element adds a `\\t` character. A `<w:cr/>` or `<w:br>` element each add a `\\n` character. Note that a `<w:br>` element can indicate a page break or column break as well as a line break. Only line-break `<w:br>` elements translate to a `\\n` character. Others are ignored. All other content child elements, such as `<w:drawing>`, are ignored. A `<w:sym>` element contributes the Unicode character identified by its hexadecimal `w:char` attribute."
+msgstr "每个 `<w:t>` 元素贡献其所包含的文本字符； `<w:tab/>` 元素转换为一个 `\\t` 字符； `<w:cr/>` 或 `<w:br>` 元素转换为一个 `\\n` 字符。注意 `<w:br>` 元素既可表示换行符，也可表示分页符或分栏符，其中只有表示换行的 `<w:br>` 元素才会转换为 `\\n` 字符，其余均被忽略。 `<w:sym>` 元素会贡献其十六进制 `w:char` 属性所标识的 Unicode 字符。诸如 `<w:drawing>` 等其他所有内容子元素均会被忽略。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.text:11
+msgid "Assigning text to this property has the reverse effect, translating each `\\t` character to a `<w:tab/>` element and each `\\n` or `\\r` character to a `<w:cr/>` element. Any existing run content is replaced. Run formatting is preserved."
+msgstr "向此属性赋值文本会产生相反的转换：将每个 `\\t` 字符转换为 `<w:tab/>` 元素，并将每个 `\\n` 或 `\\r` 字符转换为 `<w:cr/>` 元素。文本片段原有的全部内容都会被替换，而文本片段的格式会予以保留。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.underline:1
+msgid "The underline style for this |Run|."
+msgstr "此 |Run| 的下划线样式。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.underline:3
+msgid "Value is one of |None|, |True|, |False|, or a member of :ref:`WdUnderline`."
+msgstr "取值为 |None| 、 |True| 、 |False| 或 :ref:`WdUnderline` 的枚举成员之一。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.underline:5
+msgid "A value of |None| indicates the run has no directly-applied underline value and so will inherit the underline value of its containing paragraph. Assigning |None| to this property removes any directly-applied underline value."
+msgstr "值为 |None| 表示此文本片段没有直接应用的下划线设置，因此将继承所属段落的下划线设置。将此属性赋值为 |None| 会移除所有直接应用的下划线设置。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.underline:9
+msgid "A value of |False| indicates a directly-applied setting of no underline, overriding any inherited value."
+msgstr "值为 |False| 表示直接应用“无下划线”设置，覆盖任何继承而来的值。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.underline:12
+msgid "A value of |True| indicates single underline."
+msgstr "值为 |True| 表示单下划线。"
+
+#: ../../../src/docx/text/run.py:docstring of docx.text.run.Run.underline:14
+msgid "The values from :ref:`WdUnderline` are used to specify other outline styles such as double, wavy, and dotted."
+msgstr ":ref:`WdUnderline` 中的枚举值用于指定双下划线、波浪线、点划线等其他下划线样式。"
+
+#: ../../api/text.rst:37
+msgid "|Font| objects"
+msgstr "|Font| 对象"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.font.Font:1
+msgid "Proxy object for parent of a `<w:rPr>` element and providing access to character properties such as font name, font size, bold, and subscript."
+msgstr "`<w:rPr>` 父元素的代理对象，提供对字体名称、字号、粗体、下标等字符属性的访问。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.all_caps:3
+msgid "Causes text in this font to appear in capital letters."
+msgstr "使应用此字体的文本全部以大写字母显示。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.bold:3
+msgid "Causes text in this font to appear in bold."
+msgstr "使应用此字体的文本以粗体显示。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.color:1
+msgid "A |ColorFormat| object providing a way to get and set the text color for this font."
+msgstr "用于获取和设置此字体文本颜色的 |ColorFormat| 对象。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.complex_script:3
+msgid "When |True|, causes the characters in the run to be treated as complex script regardless of their Unicode values."
+msgstr "为 |True| 时，无论字符的 Unicode 码位如何，都将该文本片段中的字符按复杂文种处理。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.cs_bold:3
+msgid "When |True|, causes the complex script characters in the run to be displayed in bold typeface."
+msgstr "为 |True| 时，使该文本片段中的复杂文种字符以粗体字形显示。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.cs_italic:3
+msgid "When |True|, causes the complex script characters in the run to be displayed in italic typeface."
+msgstr "为 |True| 时，使该文本片段中的复杂文种字符以斜体字形显示。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.double_strike:3
+msgid "When |True|, causes the text in the run to appear with double strikethrough."
+msgstr "为 |True| 时，使该文本片段中的文本显示双删除线。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.emboss:3
+msgid "When |True|, causes the text in the run to appear as if raised off the page in relief."
+msgstr "为 |True| 时，使该文本片段中的文本呈现浮雕凸起效果。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.hidden:3
+msgid "When |True|, causes the text in the run to be hidden from display, unless applications settings force hidden text to be shown."
+msgstr "为 |True| 时，使该文本片段中的文本隐藏不显示（除非应用程序设置强制显示隐藏文字）。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.highlight_color:1
+msgid "Color of highlighing applied or |None| if not highlighted."
+msgstr "所应用的突出显示（高亮）颜色；若未设置突出显示，则为 |None| 。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.imprint:3
+msgid "When |True|, causes the text in the run to appear as if pressed into the page."
+msgstr "为 |True| 时，使该文本片段中的文本呈现阴文压印效果。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.italic:3
+msgid "When |True|, causes the text of the run to appear in italics. |None| indicates the effective value is inherited from the style hierarchy."
+msgstr "为 |True| 时，使该文本片段中的文本以斜体显示。 |None| 表示实际生效的值从样式层级中继承。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.math:3
+msgid "When |True|, specifies this run contains WML that should be handled as though it was Office Open XML Math."
+msgstr "为 |True| 时，指定此文本片段所包含的 WML 应按 Office Open XML 数学公式处理。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.name:1
+msgid "The typeface name for this |Font|."
+msgstr "此 |Font| 的字体名称。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.name:3
+msgid "Causes the text it controls to appear in the named font, if a matching font is found. |None| indicates the typeface is inherited from the style hierarchy."
+msgstr "若系统中找到匹配的字体，则使其所控制的文本按指定名称的字体显示。 |None| 表示字体从样式层级中继承。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.no_proof:3
+msgid "When |True|, specifies that the contents of this run should not report any errors when the document is scanned for spelling and grammar."
+msgstr "为 |True| 时，指定在对文档进行拼写和语法检查时不对此文本片段的内容报告任何错误。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.outline:3
+msgid "When |True| causes the characters in the run to appear as if they have an outline, by drawing a one pixel wide border around the inside and outside borders of each character glyph."
+msgstr "为 |True| 时，通过在每个字符字形的内外边缘绘制一像素宽的边框，使该文本片段中的字符呈现空心轮廓效果。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.rtl:3
+msgid "When |True| causes the text in the run to have right-to-left characteristics."
+msgstr "为 |True| 时，使该文本片段中的文本具有从右到左的排版方向特性。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.shadow:3
+msgid "When |True| causes the text in the run to appear as if each character has a shadow."
+msgstr "为 |True| 时，使该文本片段中的每个字符呈现阴影效果。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.size:1
+msgid "Font height in English Metric Units (EMU)."
+msgstr "以英制公制单位（EMU）表示的字号高度。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.size:3
+msgid "|None| indicates the font size should be inherited from the style hierarchy. |Length| is a subclass of |int| having properties for convenient conversion into points or other length units. The :class:`docx.shared.Pt` class allows convenient specification of point values::"
+msgstr "|None| 表示字号应从样式层级中继承。 |Length| 是 |int| 的子类，具备可方便地换算为磅或其他长度单位的属性。使用 :class:`docx.shared.Pt` 类可以方便地按磅值指定字号： ::"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.small_caps:3
+msgid "When |True| causes the lowercase characters in the run to appear as capital letters two points smaller than the font size specified for the run."
+msgstr "为 |True| 时，使该文本片段中的小写字母以比该文本片段指定字号小两磅的大写字母形式（小型大写字母）显示。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.snap_to_grid:3
+msgid "When |True| causes the run to use the document grid characters per line settings defined in the docGrid element when laying out the characters in this run."
+msgstr "为 |True| 时，在对文本片段中的字符进行排版时遵循 docGrid 元素中所定义的文档网格每行字符数设置（对齐到网格）。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.spec_vanish:3
+msgid "When |True|, specifies that the given run shall always behave as if it is hidden, even when hidden text is being displayed in the current document. The property has a very narrow, specialized use related to the table of contents. Consult the spec (§17.3.2.36) for more details."
+msgstr "为 |True| 时，指定该文本片段始终表现为隐藏状态，即使当前文档开启了显示隐藏文字也是如此。此属性用途非常专门且狭窄，主要与目录生成有关；详见规范第 17.3.2.36 节（§17.3.2.36）。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.strike:3
+msgid "When |True| causes the text in the run to appear with a single horizontal line through the center of the line."
+msgstr "为 |True| 时，使该文本片段中的文本正中显示单条水平删除线。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.subscript:1
+msgid "Boolean indicating whether the characters in this |Font| appear as subscript."
+msgstr "布尔值，指示此 |Font| 中的字符是否以下标形式显示。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.subscript:3
+msgid "|None| indicates the subscript/subscript value is inherited from the style hierarchy."
+msgstr "|None| 表示上标/下标设置从样式层级中继承。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.superscript:1
+msgid "Boolean indicating whether the characters in this |Font| appear as superscript."
+msgstr "布尔值，指示此 |Font| 中的字符是否以上标形式显示。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.superscript:4
+msgid "|None| indicates the subscript/superscript value is inherited from the style hierarchy."
+msgstr "|None| 表示下标/上标设置从样式层级中继承。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.underline:1
+msgid "The underline style for this |Font|."
+msgstr "此 |Font| 的下划线样式。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.underline:3
+msgid "The value is one of |None|, |True|, |False|, or a member of :ref:`WdUnderline`."
+msgstr "取值为 |None| 、 |True| 、 |False| 或 :ref:`WdUnderline` 的枚举成员之一。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.underline:5
+msgid "|None| indicates the font inherits its underline value from the style hierarchy. |False| indicates no underline. |True| indicates single underline. The values from :ref:`WdUnderline` are used to specify other outline styles such as double, wavy, and dotted."
+msgstr "|None| 表示字体从样式层级继承其下划线设置； |False| 表示无下划线； |True| 表示单下划线； :ref:`WdUnderline` 中的枚举值用于指定双下划线、波浪线、点划线等其他下划线样式。"
+
+#: ../../../src/docx/text/font.py:docstring of docx.text.run.Font.web_hidden:3
+msgid "When |True|, specifies that the contents of this run shall be hidden when the document is displayed in web page view."
+msgstr "为 |True| 时，指定在以 Web 版式视图显示文档时隐藏此文本片段的内容。"
+
+#: ../../api/text.rst:44
+msgid "|RenderedPageBreak| objects"
+msgstr "|RenderedPageBreak| 对象"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak:1
+msgid "A page-break inserted by Word during page-layout for print or display purposes."
+msgstr "Word 在为打印或屏幕显示进行页面排版期间自动插入的分页符。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak:3
+msgid "This usually does not correspond to a \"hard\" page-break inserted by the document author, rather just that Word ran out of room on one page and needed to start another. The position of these can change depending on the printer and page-size, as well as margins, etc. They also will change in response to edits, but not until Word loads and saves the document."
+msgstr "它通常并不对应文档作者手动插入的“硬”分页符，而只是因为 Word 在当前页排满后需要另起一页。此类分页符的位置会随打印机、纸张尺寸及页边距等因素而变化，也会随内容编辑而改变——但只有在 Word 重新打开并保存文档后才会更新。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak:9
+msgid "Note these are never inserted by `python-docx` because it has no rendering function. These are generally only useful for text-extraction of existing documents when `python-docx` is being used solely as a document \"reader\"."
+msgstr "注意 `python-docx` 本身不具备排版渲染功能，因此绝不会插入此类分页符。它们通常仅在将 `python-docx` 纯粹用作文档“读取器”、对现有文档进行按页文本提取时有用。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak:13
+msgid "NOTE: a rendered page-break can occur within a hyperlink; consider a multi-word hyperlink like \"excellent Wikipedia article on LLMs\" that happens to fall close to the end of the last line on a page such that the page breaks between \"Wikipedia\" and \"article\". In such a \"page-breaks-in-hyperlink\" case, THESE METHODS WILL \"MOVE\" THE PAGE-BREAK to occur after the hyperlink, such that the entire hyperlink appears in the paragraph returned by `.preceding_paragraph_fragment`. While this places the \"tail\" text of the hyperlink on the \"wrong\" page, it avoids having two hyperlinks each with a fragment of the actual text and pointing to the same address."
+msgstr "注意：已渲染分页符可能会落在一个超链接内部。例如一个包含多个词的超链接 \"excellent Wikipedia article on LLMs\" 恰好位于某页最后一行末尾，导致分页发生在 \"Wikipedia\" 与 \"article\" 之间。在这种“超链接内分页”场景下，相关方法会将该分页符的位置视作“移至”超链接之后，从而使整个超链接完整保留在 `.preceding_paragraph_fragment` 返回的段落片段中。虽然这会把超链接的后半截文本归入“错误的”页码，但避免了将同一个超链接拆成两段残缺文本并指向同一地址。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak.following_paragraph_fragment:1
+msgid "A \"loose\" paragraph containing the content following this page-break."
+msgstr "包含此分页符之后剩余段落内容的“游离”段落对象。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak.following_paragraph_fragment:3
+msgid "HAS POTENTIALLY SURPRISING BEHAVIORS so read carefully to be sure this is what you want. This is primarily targeted toward text-extraction use-cases for which precisely associating text with the page it occurs on is important."
+msgstr "此属性具有若干容易出乎意料的行为，使用前请仔细阅读以下说明以确认符合需求。它主要面向需要将文本与其所在页码精确关联的文本提取场景。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak.following_paragraph_fragment:7
+msgid "Compare `.preceding_paragraph_fragment` as these two are intended to be used together."
+msgstr "请结合 `.preceding_paragraph_fragment` 一并参阅，这两个属性原本就是配对使用的。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak.following_paragraph_fragment:10
+msgid "This value is `None` when no content follows this page-break. This case is unlikely to occur in practice because Word places even-paragraph-boundary page-breaks on the paragraph *following* the page-break. Still, it is possible and must be checked for. Returning `None` for this case avoids \"inserting\" an extra, non-existent paragraph into the content stream. Note that content can include DrawingML items like images or charts, not just text."
+msgstr "当此分页符之后没有任何段落内内容时，此值为 `None` 。由于 Word 会将恰好落在段落边界上的分页符放在分页符 *之后* 的那个段落开头，这种情况在实际中极少出现，但仍有可能发生，调用方必须加以检查。在此情况下返回 `None` 可避免向内容流中凭空“多插入”一个原本不存在的空段落。注意此处所指的内容不仅限于文本，还可以包含图片、图表等 DrawingML 元素。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak.following_paragraph_fragment:17
+msgid "The returned paragraph *is divorced from the document body*. Any changes made to it will not be reflected in the document. It is intended to provide a container (`Paragraph`) with familiar properties and methods that can be used to characterize the paragraph content following a mid-paragraph page-break."
+msgstr "返回的段落对象 *已与文档正文脱离关联* ，对其所做的任何修改都不会反映到原文档中。它的设计目的是提供一个具有熟悉属性和方法的容器（ `Paragraph` ），以便提取和分析段中分页符之后的段落内容。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak.following_paragraph_fragment:22
+msgid "Contains no portion of the hyperlink when this break occurs within a hyperlink."
+msgstr "当此分页符发生在某个超链接内部时，返回结果不包含该超链接的任何部分。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak.preceding_paragraph_fragment:1
+msgid "A \"loose\" paragraph containing the content preceding this page-break."
+msgstr "包含此分页符之前段落内容的“游离”段落对象。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak.preceding_paragraph_fragment:3
+msgid "Compare `.following_paragraph_fragment` as these two are intended to be used together."
+msgstr "请结合 `.following_paragraph_fragment` 一并参阅，这两个属性原本就是配对使用的。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak.preceding_paragraph_fragment:6
+msgid "This value is `None` when no content precedes this page-break. This case is common and occurs whenever a page breaks on an even paragraph boundary. Returning `None` for this case avoids \"inserting\" a non-existent paragraph into the content stream. Note that content can include DrawingML items like images or charts."
+msgstr "当此分页符之前没有任何段落内内容时，此值为 `None` 。这种情况十分常见，每当分页恰好落在完整的段落边界上时都会发生。在此情况下返回 `None` 可避免向内容流中凭空“插入”一个原本不存在的段落。注意此处所指的内容也可以包含图片、图表等 DrawingML 元素。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak.preceding_paragraph_fragment:12
+msgid "Note the returned paragraph *is divorced from the document body*. Any changes made to it will not be reflected in the document. It is intended to provide a familiar container (`Paragraph`) to interrogate for the content preceding this page-break in the paragraph in which it occured."
+msgstr "注意返回的段落对象 *已与文档正文脱离关联* ，对其所做的任何修改都不会反映到原文档中。它的设计目的是提供一个熟悉的容器（ `Paragraph` ），以便查询分页符所在段落中位于该分页符之前的内容。"
+
+#: ../../../src/docx/text/pagebreak.py:docstring of docx.text.pagebreak.RenderedPageBreak.preceding_paragraph_fragment:17
+msgid "Contains the entire hyperlink when this break occurs within a hyperlink."
+msgstr "当此分页符发生在某个超链接内部时，返回结果包含该超链接的全部内容。"
+
+#: ../../api/text.rst:51
+msgid "|TabStop| objects"
+msgstr "|TabStop| 对象"
+
+#: ../../../src/docx/text/tabstops.py:docstring of docx.text.tabstops.TabStop:1
+msgid "An individual tab stop applying to a paragraph or style."
+msgstr "应用于某个段落或样式的单个制表位。"
+
+#: ../../../src/docx/text/tabstops.py:docstring of docx.text.tabstops.TabStop:3
+msgid "Accessed using list semantics on its containing |TabStops| object."
+msgstr "通过所属 |TabStops| 对象的列表语义进行访问。"
+
+#: ../../../src/docx/text/tabstops.py:docstring of docx.text.tabstops.TabStop.alignment:1
+msgid "A member of :ref:`WdTabAlignment` specifying the alignment setting for this tab stop."
+msgstr "指定此制表位对齐方式的 :ref:`WdTabAlignment` 枚举成员。"
+
+#: ../../../src/docx/text/tabstops.py:docstring of docx.text.tabstops.TabStop.leader:1
+msgid "A member of :ref:`WdTabLeader` specifying a repeating character used as a \"leader\", filling in the space spanned by this tab."
+msgstr "指定用作“前导符”（用于填充该制表符所跨越空白区域的重复字符）的 :ref:`WdTabLeader` 枚举成员。"
+
+#: ../../../src/docx/text/tabstops.py:docstring of docx.text.tabstops.TabStop.leader:4
+msgid "Assigning |None| produces the same result as assigning `WD_TAB_LEADER.SPACES`. Read/write."
+msgstr "赋值为 |None| 的效果等同于赋值为 `WD_TAB_LEADER.SPACES` 。读写属性。"
+
+#: ../../../src/docx/text/tabstops.py:docstring of docx.text.tabstops.TabStop.position:1
+msgid "A |Length| object representing the distance of this tab stop from the inside edge of the paragraph."
+msgstr "表示此制表位距段落内侧边缘距离的 |Length| 对象。"
+
+#: ../../../src/docx/text/tabstops.py:docstring of docx.text.tabstops.TabStop.position:4
+msgid "May be positive or negative. Read/write."
+msgstr "可以为正值或负值。读写属性。"
+
+#: ../../api/text.rst:58
+msgid "|TabStops| objects"
+msgstr "|TabStops| 对象"
+
+#: ../../../src/docx/text/tabstops.py:docstring of docx.text.tabstops.TabStops:1
+msgid "A sequence of |TabStop| objects providing access to the tab stops of a paragraph or paragraph style."
+msgstr "提供对段落或段落样式的制表位进行访问的 |TabStop| 对象序列。"
+
+#: ../../../src/docx/text/tabstops.py:docstring of docx.text.tabstops.TabStops:4
+msgid "Supports iteration, indexed access, del, and len(). It is accesed using the :attr:`~.ParagraphFormat.tab_stops` property of ParagraphFormat; it is not intended to be constructed directly."
+msgstr "支持迭代、按索引访问、del 以及 len()。通过 ParagraphFormat 的 :attr:`~.ParagraphFormat.tab_stops` 属性访问，不应直接实例化。"
+
+#: ../../../src/docx/text/tabstops.py:docstring of docx.text.tabstops.TabStops.add_tab_stop:1
+msgid "Add a new tab stop at `position`, a |Length| object specifying the location of the tab stop relative to the paragraph edge."
+msgstr "在 `position` 处新增一个制表位，其中 `position` 是指定制表位相对于段落边缘位置的 |Length| 对象。"
+
+#: ../../../src/docx/text/tabstops.py:docstring of docx.text.tabstops.TabStops.add_tab_stop:4
+msgid "A negative `position` value is valid and appears in hanging indentation. Tab alignment defaults to left, but may be specified by passing a member of the :ref:`WdTabAlignment` enumeration as `alignment`. An optional leader character can be specified by passing a member of the :ref:`WdTabLeader` enumeration as `leader`."
+msgstr "负的 `position` 值同样有效，常用于悬挂缩进。制表位对齐方式默认为左对齐，也可通过向 `alignment` 传入 :ref:`WdTabAlignment` 枚举成员来指定；还可通过向 `leader` 传入 :ref:`WdTabLeader` 枚举成员来指定可选的前导符。"
+
+#: ../../../src/docx/text/tabstops.py:docstring of docx.text.tabstops.TabStops.clear_all:1
+msgid "Remove all custom tab stops."
+msgstr "移除所有自定义制表位。"

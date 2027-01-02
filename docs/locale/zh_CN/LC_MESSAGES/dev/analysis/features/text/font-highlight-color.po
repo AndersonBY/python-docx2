@@ -1,0 +1,73 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:3
+msgid "Font highlight color"
+msgstr "字体突出显示颜色"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:5
+msgid "Text in a Word document can be \"highlighted\" with a number of colors, providing text background color. The visual effect is similar to that produced using a highlighter (often fluorescent yellow) on a printed page."
+msgstr "Word 文档中的文本可以用多种颜色进行“突出显示”以提供文本背景色，其视觉效果类似于在纸质书页上用荧光笔（常见为荧光黄）做标记。"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:11
+msgid "Protocol"
+msgstr "调用协议"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:13
+msgid "Text is highlighted by assigning a member of `WD_COLOR_INDEX` to `Font.highlight_color`."
+msgstr "通过将 `WD_COLOR_INDEX` 的枚举成员赋给 `Font.highlight_color` 来设置文本突出显示颜色。"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:31
+msgid "Enumerations"
+msgstr "枚举"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:33
+msgid "`WdColorIndex Enumeration on MSDN`_"
+msgstr "`WdColorIndex Enumeration on MSDN`_"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:39
+msgid "XML Semantics"
+msgstr "XML 语义"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:41
+msgid "Mapping of `WD_COLOR_INDEX` members to `ST_Highlight` values::"
+msgstr "`WD_COLOR_INDEX` 成员到 `ST_Highlight` 取值的映射关系： ::"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:63
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:67
+msgid "Baseline run::"
+msgstr "基准文本片段： ::"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:73
+msgid "Blue text, Bright Green Highlight::"
+msgstr "蓝色文本、亮绿色突出显示： ::"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:82
+msgid "Red text, Green Highlight::"
+msgstr "红色文本、绿色突出显示： ::"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:93
+msgid "Schema excerpt"
+msgstr "Schema 摘录"
+
+#: ../../dev/analysis/features/text/font-highlight-color.rst:97
+msgid "According to the schema, run properties may appear in any order and may appear multiple times each. Not sure what the semantics of that would be or why one would want to do it, but something to note. Word seems to place them in the order below when it writes the file.::"
+msgstr "根据 Schema 定义，文本片段属性可以按任意顺序出现，且每个属性均可重复出现多次。目前尚不清楚重复出现时的语义和用途，但值得留心。Word 在写出文件时似乎会按如下顺序排列这些属性： ::"

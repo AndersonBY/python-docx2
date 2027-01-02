@@ -1,0 +1,154 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: 2027-01-03 00:35+0800\n"
+"Last-Translator: python-docx2 contributors\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../api/comments.rst:5
+msgid "Comment-related objects"
+msgstr "批注相关对象"
+
+#: ../../api/comments.rst:11
+msgid "|Comments| objects"
+msgstr "|Comments| 对象"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comments:1
+msgid "Collection containing the comments added to this document."
+msgstr "包含添加到当前文档中的所有批注的集合。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comments.add_comment:1
+msgid "Add a new comment to the document and return it."
+msgstr "向文档添加一条新批注并返回该批注对象。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comments.add_comment:3
+msgid "The comment is added to the end of the comments collection and is assigned a unique comment-id."
+msgstr "新批注会追加到批注集合末尾，并分配唯一的批注 ID。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comments.add_comment:6
+msgid "If `text` is provided, it is added to the comment. This option provides for the common case where a comment contains a modest passage of plain text. Multiple paragraphs can be added using the `text` argument by separating their text with newlines (`\"\\\\n\"`). Between newlines, text is interpreted as it is in `Document.add_paragraph(text=...)`."
+msgstr "如果提供了 `text` ，则会将其写入批注。该参数适用于批注仅包含一小段纯文本的常见场景。使用换行符（ `\"\\\\n\"` ）分隔文本即可通过 `text` 参数一次添加多个段落；换行符之间的文本解析规则与 `Document.add_paragraph(text=...)` 一致。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comments.add_comment:11
+msgid "The default is to place a single empty paragraph in the comment, which is the same behavior as the Word UI when you add a comment. New runs can be added to the first paragraph in the empty comment with `comments.paragraphs[0].add_run()` to adding more complex text with emphasis or images. Additional paragraphs can be added using `.add_paragraph()`."
+msgstr "默认情况下会在批注中放置一个空段落，这与在 Word 界面中新建批注的行为一致。可以通过 `comments.paragraphs[0].add_run()` 向空批注的首个段落添加新的文本片段（Run），从而插入带强调格式或图片的富文本内容；后续段落可通过 `.add_paragraph()` 继续添加。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comments.add_comment:17
+msgid "`author` is a required attribute, set to the empty string by default."
+msgstr "`author` 是必填属性，默认设为空字符串。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comments.add_comment:19
+msgid "`initials` is an optional attribute, set to the empty string by default. Passing |None| for the `initials` parameter causes that attribute to be omitted from the XML."
+msgstr "`initials` 是可选属性，默认设为空字符串。向 `initials` 参数传入 |None| 会使底层 XML 省略该属性。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comments.get:1
+msgid "Return the comment identified by `comment_id`, or |None| if not found."
+msgstr "返回由 `comment_id` 标识的批注；若未找到则返回 |None| 。"
+
+#: ../../api/comments.rst:21
+msgid "|Comment| objects"
+msgstr "|Comment| 对象"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment:1
+msgid "Proxy for a single comment in the document."
+msgstr "文档中单条批注的代理对象。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment:3
+msgid "Provides methods to access comment metadata such as author, initials, and date."
+msgstr "提供访问批注元数据（如作者、姓名缩写和日期）的方法与属性。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment:5
+msgid "A comment is also a block-item container, similar to a table cell, so it can contain both paragraphs and tables and its paragraphs can contain rich text, hyperlinks and images, although the common case is that a comment contains a single paragraph of plain text like a sentence or phrase."
+msgstr "批注同样是块级项容器（类似于表格单元格），因此可以同时包含段落和表格，且其段落内可以包含富文本、超链接和图片；不过最常见的情况仍是批注仅包含一个由单句或短语组成的纯文本段落。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment:10
+msgid "Note that certain content like tables may not be displayed in the Word comment sidebar due to space limitations. Such \"over-sized\" content can still be viewed in the review pane."
+msgstr "注意：受空间限制，表格等部分内容可能无法在 Word 批注侧边栏中直接显示，这类尺寸较大的内容仍可在审阅窗格中查看。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.add_paragraph:1
+msgid "Return paragraph newly added to the end of the content in this container."
+msgstr "在此容器内容末尾新增一个段落并返回该段落。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.add_paragraph:3
+msgid "The paragraph has `text` in a single run if present, and is given paragraph style `style`. When `style` is |None| or ommitted, the \"CommentText\" paragraph style is applied, which is the default style for comments."
+msgstr "如果提供了 `text` ，则将其置于单个文本片段中，并为段落应用段落样式 `style` 。当 `style` 为 |None| 或省略时，应用批注默认的“CommentText”段落样式。"
+
+#: ../../../src/docx/comments.py:docstring of docx.blkcntnr.BlockItemContainer.add_table:1
+msgid "Return table of `width` having `rows` rows and `cols` columns."
+msgstr "返回一个总宽度为 `width` 、包含 `rows` 行和 `cols` 列的表格。"
+
+#: ../../../src/docx/comments.py:docstring of docx.blkcntnr.BlockItemContainer.add_table:3
+msgid "The table is appended appended at the end of the content in this container."
+msgstr "该表格会追加到此容器现有内容的末尾。"
+
+#: ../../../src/docx/comments.py:docstring of docx.blkcntnr.BlockItemContainer.add_table:5
+msgid "`width` is evenly distributed between the table columns."
+msgstr "`width` 会在表格各列之间均分。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.author:1
+msgid "Read/write. The recorded author of this comment."
+msgstr "读写属性。此批注记录的作者名称。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.author:3
+msgid "This field is required but can be set to the empty string."
+msgstr "此字段为必填项，但可设为空字符串。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.comment_id:1
+msgid "The unique identifier of this comment."
+msgstr "此批注的唯一标识符。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.initials:1
+msgid "Read/write. The recorded initials of the comment author."
+msgstr "读写属性。批注作者的姓名缩写。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.initials:3
+msgid "This attribute is optional in the XML, returns |None| if not set. Assigning |None| removes any existing initials from the XML."
+msgstr "该属性在 XML 中是可选的，未设置时返回 |None| 。赋值为 |None| 会从 XML 中移除已有的姓名缩写属性。"
+
+#: ../../../src/docx/comments.py:docstring of docx.blkcntnr.BlockItemContainer.iter_inner_content:1
+msgid "Generate each `Paragraph` or `Table` in this container in document order."
+msgstr "按文档顺序逐个生成此容器中的 `Paragraph` 或 `Table` 对象。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.paragraphs:1
+msgid "A list containing the paragraphs in this container, in document order."
+msgstr "按文档顺序包含此容器中所有段落的列表。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.paragraphs:3
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.tables:3
+msgid "Read-only."
+msgstr "只读。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.tables:1
+msgid "A list containing the tables in this container, in document order."
+msgstr "按文档顺序包含此容器中所有表格的列表。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.text:1
+msgid "The text content of this comment as a string."
+msgstr "以字符串形式返回此批注的纯文本内容。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.text:3
+msgid "Only content in paragraphs is included and of course all emphasis and styling is stripped."
+msgstr "仅包含段落中的文本内容，且会去除所有强调格式和样式。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.text:5
+msgid "Paragraph boundaries are indicated with a newline (`\"\\\\n\"`)"
+msgstr "段落边界以换行符（ `\"\\\\n\"` ）分隔。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.timestamp:1
+msgid "The date and time this comment was authored."
+msgstr "此批注的创建日期和时间。"
+
+#: ../../../src/docx/comments.py:docstring of docx.comments.Comment.timestamp:3
+msgid "This attribute is optional in the XML, returns |None| if not set."
+msgstr "该属性在 XML 中是可选的，未设置时返回 |None| 。"

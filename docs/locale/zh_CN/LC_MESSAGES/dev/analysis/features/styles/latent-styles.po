@@ -1,0 +1,180 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:3
+msgid "Latent Styles"
+msgstr "潜在样式"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:5
+msgid "Latent style definitions are a \"stub\" style definition specifying behavioral (UI display) attributes for built-in styles."
+msgstr "潜在样式定义是一种“占位（stub）”样式定义，用于为内置样式指定行为（界面显示）属性。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:10
+msgid "Latent style collection"
+msgstr "潜在样式集合"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:12
+msgid "The latent style collection for a document is accessed using the :attr:`~.Styles.latent_styles` property on |Styles|::"
+msgstr "文档的潜在样式集合通过 |Styles| 上的 :attr:`~.Styles.latent_styles` 属性访问： ::"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:19
+msgid "**Iteration.** |LatentStyles| should support iteration of contained |_LatentStyle| objects in document order."
+msgstr "**迭代。** |LatentStyles| 应支持按文档顺序迭代其包含的 |_LatentStyle| 对象。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:22
+msgid "**Latent style access.** A latent style can be accessed by name using dictionary-style notation."
+msgstr "**潜在样式访问。** 可使用字典下标语法按名称访问潜在样式。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:25
+msgid "**len().** |LatentStyles| supports :meth:`len`, reporting the number of |_LatentStyle| objects it contains."
+msgstr "**len()。** |LatentStyles| 支持 :meth:`len` ，返回其包含的 |_LatentStyle| 对象数量。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:30
+msgid "|LatentStyles| properties"
+msgstr "|LatentStyles| 属性"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:34
+msgid "default_priority"
+msgstr "default_priority"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:36
+msgid "**XML semantics**. According to ISO 29500, the default value if the `w:defUIPriority` attribute is omitted is 99. 99 is explictly set in the default Word `styles.xml`, so will generally be what one finds."
+msgstr "**XML 语义** 。根据 ISO 29500，省略 `w:defUIPriority` 属性时的默认值为 99。Word 默认的 `styles.xml` 中也显式设置为 99，因此实际文档中通常都是该值。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:40
+#: ../../dev/analysis/features/styles/latent-styles.rst:59
+#: ../../dev/analysis/features/styles/latent-styles.rst:81
+msgid "**Protocol**::"
+msgstr "**调用协议** ::"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:54
+msgid "load_count"
+msgstr "load_count"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:56
+msgid "**XML semantics**. No default is stated in the spec. Don't allow assignment of |None|."
+msgstr "**XML 语义** 。规范中未规定默认值。不允许赋值为 |None| 。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:69
+msgid "Boolean properties"
+msgstr "布尔属性"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:71
+msgid "There are four boolean properties that all share the same protocol:"
+msgstr "有四个布尔属性共享相同的调用协议："
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:73
+msgid "default_to_hidden"
+msgstr "default_to_hidden"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:74
+msgid "default_to_locked"
+msgstr "default_to_locked"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:75
+msgid "default_to_quick_style"
+msgstr "default_to_quick_style"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:76
+msgid "default_to_unhide_when_used"
+msgstr "default_to_unhide_when_used"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:78
+msgid "**XML semantics**. Defaults to |False| if the attribute is omitted. However, the attribute should always be written explicitly on update."
+msgstr "**XML 语义** 。省略该属性时默认为 |False| ，但在更新时应始终显式写出该属性。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:91
+#: ../../dev/analysis/features/styles/latent-styles.rst:194
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:95
+msgid "The `w:latentStyles` element used in the default Word 2011 template::"
+msgstr "Word 2011 默认模板中使用的 `w:latentStyles` 元素： ::"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:102
+msgid "|_LatentStyle| properties"
+msgstr "|_LatentStyle| 属性"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:133
+msgid "Latent style behavior"
+msgstr "潜在样式行为"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:135
+msgid "A style has two categories of attribute, `behavioral` and `formatting`. Behavioral attributes specify where and when the style should appear in the user interface. Behavioral attributes can be specified for latent styles using the ``<w:latentStyles>`` element and its ``<w:lsdException>`` child elements. The 5 behavioral attributes are:"
+msgstr "样式的属性分为两类： `behavioral` （行为属性）与 `formatting` （格式属性）。行为属性指定样式应在何时、何处显示在用户界面中。可通过 ``<w:latentStyles>`` 元素及其 ``<w:lsdException>`` 子元素为潜在样式指定行为属性。这 5 个行为属性分别是："
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:141
+msgid "locked"
+msgstr "locked"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:142
+msgid "uiPriority"
+msgstr "uiPriority"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:143
+msgid "semiHidden"
+msgstr "semiHidden"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:144
+msgid "unhideWhenUsed"
+msgstr "unhideWhenUsed"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:145
+msgid "qFormat"
+msgstr "qFormat"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:147
+msgid "**locked**. The `locked` attribute specifies that the style should not appear in any list or the gallery and may not be applied to content. This behavior is only active when restricted formatting is turned on."
+msgstr "**locked** 。 `locked` 属性指定该样式不得出现在任何列表或样式库中，且不可应用于文档内容。该行为仅在启用格式限制保护时生效。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:151
+msgid "Locking is turned on via the menu: Developer Tab > Protect Document > Formatting Restrictions (Windows only)."
+msgstr "锁定保护通过菜单开启：开发工具选项卡 > 保护文档 > 格式设置限制（仅限 Windows 版）。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:154
+msgid "**uiPriority**. The `uiPriority` attribute acts as a sort key for sequencing style names in the user interface. Both the lists in the styles panel and the Style Gallery are sensitive to this setting. Its effective value is 0 if not specified."
+msgstr "**uiPriority** 。 `uiPriority` 属性用作用户界面中排列样式名称的排序键，样式面板中的各列表与样式库均受此设置影响。未指定时其有效值为 0。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:159
+msgid "**semiHidden**. The `semiHidden` attribute causes the style to be excluded from the recommended list. The notion of `semi` in this context is that while the style is hidden from the recommended list, it still appears in the \"All Styles\" list. This attribute is removed on first application of the style if an `unhideWhenUsed` attribute set |True| is also present."
+msgstr "**semiHidden** 。 `semiHidden` 属性使样式从推荐列表中排除。这里的 `semi` （半隐藏）是指该样式虽不在推荐列表中显示，但仍会出现在“所有样式”列表中。若同时存在设为 |True| 的 `unhideWhenUsed` 属性，则首次应用该样式时会移除此属性。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:165
+msgid "**unhideWhenUsed**. The `unhideWhenUsed` attribute causes any `semiHidden` attribute to be removed when the style is first applied to content. Word does `not` remove the `semiHidden` attribute just because there exists an object in the document having that style. The `unhideWhenUsed` attribute is not removed along with the `semiHidden` attribute when the style is applied."
+msgstr "**unhideWhenUsed** 。 `unhideWhenUsed` 属性使样式在首次应用于内容时移除其 `semiHidden` 属性。仅仅因为文档中已存在使用该样式的对象，Word 并 `不会` 自动移除 `semiHidden` 属性。应用样式时， `unhideWhenUsed` 属性本身不会随 `semiHidden` 属性一并被移除。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:172
+msgid "The `semiHidden` and `unhideWhenUsed` attributes operate in combination to produce *hide-until-used* behavior."
+msgstr "`semiHidden` 与 `unhideWhenUsed` 属性配合工作，共同实现 *使用前隐藏* 的行为。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:175
+msgid "*Hypothesis.* The persistance of the `unhideWhenUsed` attribute after removing the `semiHidden` attribute on first application of the style is necessary to produce appropriate behavior in style inheritance situations. In that case, the `semiHidden` attribute may be explictly set to |False| to override an inherited value. Or it could allow the `semiHidden` attribute to be re-set to |True| later while preserving the hide-until-used behavior."
+msgstr "*推论。* 在首次应用样式移除 `semiHidden` 属性后仍保留 `unhideWhenUsed` 属性，或许是为了在样式继承场景下维持正确行为（此时可能需要将 `semiHidden` 显式设为 |False| 以覆盖继承值），也可能是为了支持日后将 `semiHidden` 重新设为 |True| 时仍能保留使用前隐藏机制。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:182
+msgid "**qFormat**. The `qFormat` attribute specifies whether the style should appear in the Style Gallery when it appears in the recommended list. A style will never appear in the gallery unless it also appears in the recommended list."
+msgstr "**qFormat** 。 `qFormat` 属性指定当样式出现在推荐列表中时，是否同时显示在样式库（Style Gallery）中。除非样式已出现在推荐列表中，否则绝不会显示在样式库里。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:187
+msgid "Latent style attributes are only operative for latent styles. Once a style is defined, the attributes of the definition exclusively determine style behavior; no attributes are inherited from its corresponding latent style definition."
+msgstr "潜在样式属性仅对潜在样式生效。一旦样式有了显式定义，该定义中的属性将全权决定样式行为，不再从对应的潜在样式定义中继承任何属性。"
+
+#: ../../dev/analysis/features/styles/latent-styles.rst:214
+msgid "Schema excerpt"
+msgstr "Schema 摘录"

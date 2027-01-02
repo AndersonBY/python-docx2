@@ -1,0 +1,172 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:4
+msgid "``MSO_THEME_COLOR_INDEX``"
+msgstr "``MSO_THEME_COLOR_INDEX``"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:6
+msgid "Indicates the Office theme color, one of those shown in the color gallery on the formatting ribbon."
+msgstr "表示 Office 主题颜色，即格式功能区颜色库中显示的颜色之一。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:9
+msgid "Alias: ``MSO_THEME_COLOR``"
+msgstr "别名： ``MSO_THEME_COLOR``"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:11
+msgid "Example::"
+msgstr "示例："
+
+#: ../../api/enum/MsoThemeColorIndex.rst:19
+msgid "NOT_THEME_COLOR"
+msgstr "NOT_THEME_COLOR"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:20
+msgid "Indicates the color is not a theme color."
+msgstr "表示该颜色不是主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:22
+msgid "ACCENT_1"
+msgstr "ACCENT_1"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:23
+msgid "Specifies the Accent 1 theme color."
+msgstr "指定“强调文字颜色 1”主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:25
+msgid "ACCENT_2"
+msgstr "ACCENT_2"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:26
+msgid "Specifies the Accent 2 theme color."
+msgstr "指定“强调文字颜色 2”主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:28
+msgid "ACCENT_3"
+msgstr "ACCENT_3"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:29
+msgid "Specifies the Accent 3 theme color."
+msgstr "指定“强调文字颜色 3”主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:31
+msgid "ACCENT_4"
+msgstr "ACCENT_4"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:32
+msgid "Specifies the Accent 4 theme color."
+msgstr "指定“强调文字颜色 4”主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:34
+msgid "ACCENT_5"
+msgstr "ACCENT_5"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:35
+msgid "Specifies the Accent 5 theme color."
+msgstr "指定“强调文字颜色 5”主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:37
+msgid "ACCENT_6"
+msgstr "ACCENT_6"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:38
+msgid "Specifies the Accent 6 theme color."
+msgstr "指定“强调文字颜色 6”主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:40
+msgid "BACKGROUND_1"
+msgstr "BACKGROUND_1"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:41
+msgid "Specifies the Background 1 theme color."
+msgstr "指定“背景 1”主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:43
+msgid "BACKGROUND_2"
+msgstr "BACKGROUND_2"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:44
+msgid "Specifies the Background 2 theme color."
+msgstr "指定“背景 2”主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:46
+msgid "DARK_1"
+msgstr "DARK_1"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:47
+msgid "Specifies the Dark 1 theme color."
+msgstr "指定“深色 1”主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:49
+msgid "DARK_2"
+msgstr "DARK_2"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:50
+msgid "Specifies the Dark 2 theme color."
+msgstr "指定“深色 2”主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:52
+msgid "FOLLOWED_HYPERLINK"
+msgstr "FOLLOWED_HYPERLINK"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:53
+msgid "Specifies the theme color for a clicked hyperlink."
+msgstr "指定已访问超链接的主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:55
+msgid "HYPERLINK"
+msgstr "HYPERLINK"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:56
+msgid "Specifies the theme color for a hyperlink."
+msgstr "指定超链接的主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:58
+msgid "LIGHT_1"
+msgstr "LIGHT_1"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:59
+msgid "Specifies the Light 1 theme color."
+msgstr "指定“浅色 1”主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:61
+msgid "LIGHT_2"
+msgstr "LIGHT_2"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:62
+msgid "Specifies the Light 2 theme color."
+msgstr "指定“浅色 2”主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:64
+msgid "TEXT_1"
+msgstr "TEXT_1"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:65
+msgid "Specifies the Text 1 theme color."
+msgstr "指定“文本 1”主题颜色。"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:67
+msgid "TEXT_2"
+msgstr "TEXT_2"
+
+#: ../../api/enum/MsoThemeColorIndex.rst:68
+msgid "Specifies the Text 2 theme color."
+msgstr "指定“文本 2”主题颜色。"
+

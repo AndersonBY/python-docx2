@@ -1,0 +1,104 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../api/enum/WdTabAlignment.rst:4
+msgid "``WD_TAB_ALIGNMENT``"
+msgstr "``WD_TAB_ALIGNMENT``"
+
+#: ../../api/enum/WdTabAlignment.rst:6
+msgid "Specifies the tab stop alignment to apply."
+msgstr "指定要应用的制表位对齐方式。"
+
+#: ../../api/enum/WdTabAlignment.rst:10
+msgid "LEFT"
+msgstr "LEFT"
+
+#: ../../api/enum/WdTabAlignment.rst:11
+msgid "Left-aligned."
+msgstr "左对齐。"
+
+#: ../../api/enum/WdTabAlignment.rst:13
+msgid "CENTER"
+msgstr "CENTER"
+
+#: ../../api/enum/WdTabAlignment.rst:14
+msgid "Center-aligned."
+msgstr "居中对齐。"
+
+#: ../../api/enum/WdTabAlignment.rst:16
+msgid "RIGHT"
+msgstr "RIGHT"
+
+#: ../../api/enum/WdTabAlignment.rst:17
+msgid "Right-aligned."
+msgstr "右对齐。"
+
+#: ../../api/enum/WdTabAlignment.rst:19
+msgid "DECIMAL"
+msgstr "DECIMAL"
+
+#: ../../api/enum/WdTabAlignment.rst:20
+msgid "Decimal-aligned."
+msgstr "小数点对齐。"
+
+#: ../../api/enum/WdTabAlignment.rst:22
+msgid "BAR"
+msgstr "BAR"
+
+#: ../../api/enum/WdTabAlignment.rst:23
+msgid "Bar-aligned."
+msgstr "竖线对齐。"
+
+#: ../../api/enum/WdTabAlignment.rst:25
+msgid "LIST"
+msgstr "LIST"
+
+#: ../../api/enum/WdTabAlignment.rst:26
+msgid "List-aligned. (deprecated)"
+msgstr "列表对齐。（已弃用）"
+
+#: ../../api/enum/WdTabAlignment.rst:28
+msgid "CLEAR"
+msgstr "CLEAR"
+
+#: ../../api/enum/WdTabAlignment.rst:29
+msgid "Clear an inherited tab stop."
+msgstr "清除继承的制表位。"
+
+#: ../../api/enum/WdTabAlignment.rst:31
+msgid "END"
+msgstr "END"
+
+#: ../../api/enum/WdTabAlignment.rst:32
+msgid "Right-aligned.  (deprecated)"
+msgstr "右对齐。（已弃用）"
+
+#: ../../api/enum/WdTabAlignment.rst:34
+msgid "NUM"
+msgstr "NUM"
+
+#: ../../api/enum/WdTabAlignment.rst:35 ../../api/enum/WdTabAlignment.rst:38
+msgid "Left-aligned.  (deprecated)"
+msgstr "左对齐。（已弃用）"
+
+#: ../../api/enum/WdTabAlignment.rst:37
+msgid "START"
+msgstr "START"
+

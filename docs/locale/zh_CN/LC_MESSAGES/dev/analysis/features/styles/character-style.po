@@ -1,0 +1,73 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../dev/analysis/features/styles/character-style.rst:3
+msgid "Character Style"
+msgstr "字符样式"
+
+#: ../../dev/analysis/features/styles/character-style.rst:5
+msgid "Word allows a set of run-level properties to be given a name. The set of properties is called a *character style*. All the settings may be applied to a run in a single action by setting the style of the run."
+msgstr "Word 允许为一组文本片段级格式属性赋予名称，这组属性集合称为 *字符样式* 。通过设置文本片段的样式，即可一步将整组格式设置应用到该文本片段。"
+
+#: ../../dev/analysis/features/styles/character-style.rst:11
+msgid "Protocol"
+msgstr "调用协议"
+
+#: ../../dev/analysis/features/styles/character-style.rst:13
+msgid "There are two call protocols related to character style: getting and setting the character style of a run, and specifying a style when creating a run."
+msgstr "与字符样式相关的调用协议有两种：获取和设置文本片段的字符样式，以及在创建文本片段时指定样式。"
+
+#: ../../dev/analysis/features/styles/character-style.rst:16
+msgid "Get run style::"
+msgstr "获取文本片段样式： ::"
+
+#: ../../dev/analysis/features/styles/character-style.rst:25
+msgid "Set run style using character style name::"
+msgstr "使用字符样式名称设置文本片段样式： ::"
+
+#: ../../dev/analysis/features/styles/character-style.rst:31
+msgid "Set run style using character style object::"
+msgstr "使用字符样式对象设置文本片段样式： ::"
+
+#: ../../dev/analysis/features/styles/character-style.rst:37
+msgid "Assigning |None| to :attr:`.Run.style` causes any applied character style to be removed. A run without a character style inherits the default character style of the document::"
+msgstr "将 |None| 赋给 :attr:`.Run.style` 会移除当前应用的字符样式。未设置字符样式的文本片段会继承文档的默认字符样式： ::"
+
+#: ../../dev/analysis/features/styles/character-style.rst:45
+msgid "Specifying the style of a run on creation::"
+msgstr "在创建文本片段时指定样式： ::"
+
+#: ../../dev/analysis/features/styles/character-style.rst:53
+msgid "Specimen XML"
+msgstr "样本 XML"
+
+#: ../../dev/analysis/features/styles/character-style.rst:57
+msgid "A baseline regular run::"
+msgstr "基准常规文本片段： ::"
+
+#: ../../dev/analysis/features/styles/character-style.rst:65
+msgid "Adding `Emphasis` character style::"
+msgstr "添加 `Emphasis` 字符样式： ::"
+
+#: ../../dev/analysis/features/styles/character-style.rst:76
+msgid "A style that appears in the Word user interface (UI) with one or more spaces in its name, such as \"Subtle Emphasis\", will generally have a style ID with those spaces removed. In this example, \"Subtle Emphasis\" becomes \"SubtleEmphasis\"::"
+msgstr "在 Word 用户界面（UI）中名称带有一个或多个空格的样式（例如“Subtle Emphasis”），其样式 ID 通常会去掉这些空格。在此示例中，“Subtle Emphasis”对应的样式 ID 为“SubtleEmphasis”： ::"
+
+#: ../../dev/analysis/features/styles/character-style.rst:92
+msgid "Schema excerpt"
+msgstr "Schema 摘录"

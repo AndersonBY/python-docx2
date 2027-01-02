@@ -1,0 +1,108 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2013, Steve Canny; python-docx2 contributors
+# This file is distributed under the same license as the python-docx2 package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2027.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: python-docx2 1.2.21\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-03 00:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../api/enum/WdAlignParagraph.rst:4
+msgid "``WD_PARAGRAPH_ALIGNMENT``"
+msgstr "``WD_PARAGRAPH_ALIGNMENT``"
+
+#: ../../api/enum/WdAlignParagraph.rst:6
+msgid "alias: **WD_ALIGN_PARAGRAPH**"
+msgstr "别名： **WD_ALIGN_PARAGRAPH**"
+
+#: ../../api/enum/WdAlignParagraph.rst:8
+msgid "Specifies paragraph justification type."
+msgstr "指定段落对齐方式。"
+
+#: ../../api/enum/WdAlignParagraph.rst:10
+msgid "Example::"
+msgstr "示例："
+
+#: ../../api/enum/WdAlignParagraph.rst:19
+msgid "LEFT"
+msgstr "LEFT"
+
+#: ../../api/enum/WdAlignParagraph.rst:20
+msgid "Left-aligned"
+msgstr "左对齐。"
+
+#: ../../api/enum/WdAlignParagraph.rst:22
+msgid "CENTER"
+msgstr "CENTER"
+
+#: ../../api/enum/WdAlignParagraph.rst:23
+msgid "Center-aligned."
+msgstr "居中对齐。"
+
+#: ../../api/enum/WdAlignParagraph.rst:25
+msgid "RIGHT"
+msgstr "RIGHT"
+
+#: ../../api/enum/WdAlignParagraph.rst:26
+msgid "Right-aligned."
+msgstr "右对齐。"
+
+#: ../../api/enum/WdAlignParagraph.rst:28
+msgid "JUSTIFY"
+msgstr "JUSTIFY"
+
+#: ../../api/enum/WdAlignParagraph.rst:29
+msgid "Fully justified."
+msgstr "两端对齐。"
+
+#: ../../api/enum/WdAlignParagraph.rst:31
+msgid "DISTRIBUTE"
+msgstr "DISTRIBUTE"
+
+#: ../../api/enum/WdAlignParagraph.rst:32
+msgid "Paragraph characters are distributed to fill the entire width of the paragraph."
+msgstr "分散对齐，段落字符均匀分布以填满整段宽度。"
+
+#: ../../api/enum/WdAlignParagraph.rst:35
+msgid "JUSTIFY_MED"
+msgstr "JUSTIFY_MED"
+
+#: ../../api/enum/WdAlignParagraph.rst:36
+msgid "Justified with a medium character compression ratio."
+msgstr "采用中等字符压缩比进行两端对齐。"
+
+#: ../../api/enum/WdAlignParagraph.rst:38
+msgid "JUSTIFY_HI"
+msgstr "JUSTIFY_HI"
+
+#: ../../api/enum/WdAlignParagraph.rst:39
+msgid "Justified with a high character compression ratio."
+msgstr "采用高字符压缩比进行两端对齐。"
+
+#: ../../api/enum/WdAlignParagraph.rst:41
+msgid "JUSTIFY_LOW"
+msgstr "JUSTIFY_LOW"
+
+#: ../../api/enum/WdAlignParagraph.rst:42
+msgid "Justified with a low character compression ratio."
+msgstr "采用低字符压缩比进行两端对齐。"
+
+#: ../../api/enum/WdAlignParagraph.rst:44
+msgid "THAI_JUSTIFY"
+msgstr "THAI_JUSTIFY"
+
+#: ../../api/enum/WdAlignParagraph.rst:45
+msgid "Justified according to Thai formatting layout."
+msgstr "按泰语排版布局进行两端对齐。"
+
