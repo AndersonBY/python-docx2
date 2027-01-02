@@ -30,6 +30,11 @@ from docx.oxml.xmlchemy import (
 from docx.shared import Emu, Length, Twips
 
 _W_TC_PR = qn("w:tcPr")
+_W_GRID_SPAN = qn("w:gridSpan")
+_W_TBL = qn("w:tbl")
+_W_TC = qn("w:tc")
+_W_TR = qn("w:tr")
+_W_VMERGE = qn("w:vMerge")
 
 if TYPE_CHECKING:
     from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -159,6 +164,26 @@ class CT_Row(BaseOxmlElement):
 
     def _new_tc(self):
         return CT_Tc.new()
+
+
+def _prev_tr_or_none(tr: CT_Row) -> CT_Row | None:
+    """Return the preceding ``w:tr`` sibling, skipping other elements."""
+    node = tr.getprevious()
+    while node is not None:
+        if node.tag == _W_TR:
+            return cast(CT_Row, node)
+        node = node.getprevious()
+    return None
+
+
+def _next_tr_or_none(tr: CT_Row) -> CT_Row | None:
+    """Return the following ``w:tr`` sibling, skipping other elements."""
+    node = tr.getnext()
+    while node is not None:
+        if node.tag == _W_TR:
+            return cast(CT_Row, node)
+        node = node.getnext()
+    return None
 
 
 class CT_Tbl(BaseOxmlElement):
@@ -458,11 +483,25 @@ class CT_Tc(BaseOxmlElement):
         This is one greater than the index of the bottom-most row of the span, similar
         to how a slice of the cell's rows would be specified.
         """
-        if self.vMerge is not None:
-            tc_below = self._tc_below
-            if tc_below is not None and tc_below.vMerge == ST_Merge.CONTINUE:
-                return tc_below.bottom
-        return self._tr_idx + 1
+        vmerge, span = self._tc_pr_vmerge_and_span()
+        if vmerge is None:
+            return self._tr_idx + 1
+
+        grid_offset = self.grid_offset
+        end_tr = self._tr
+        while True:
+            next_tr = _next_tr_or_none(end_tr)
+            if next_tr is None:
+                break
+            try:
+                below_tc = next_tr.tc_at_grid_offset(grid_offset)
+            except ValueError:
+                break
+            below_vmerge, below_span = below_tc._tc_pr_vmerge_and_span()
+            if below_vmerge != ST_Merge.CONTINUE or below_span != span:
+                break
+            end_tr = next_tr
+        return end_tr.tr_idx + 1
 
     def clear_content(self):
         """Remove all content elements, preserving `w:tcPr` element if present.
@@ -481,11 +520,13 @@ class CT_Tc(BaseOxmlElement):
 
         A cell in the leftmost grid-column has offset 0.
         """
-        grid_before = self._tr.grid_before
-        preceding_tc_grid_spans = sum(
-            tc.grid_span for tc in self.xpath("./preceding-sibling::w:tc")
-        )
-        return grid_before + preceding_tc_grid_spans
+        grid_offset = self._tr.grid_before
+        node = self.getprevious()
+        while node is not None:
+            if node.tag == _W_TC:
+                grid_offset += cast(CT_Tc, node).grid_span
+            node = node.getprevious()
+        return grid_offset
 
     @property
     def grid_span(self) -> int:
@@ -556,9 +597,8 @@ class CT_Tc(BaseOxmlElement):
     @property
     def top(self) -> int:
         """The top-most row index in the vertical span of this cell."""
-        if self.vMerge is None or self.vMerge == ST_Merge.RESTART:
-            return self._tr_idx
-        return self._tc_above.top
+        origin_tc, _ = self._vmerge_origin_and_span()
+        return origin_tc._tr_idx
 
     @property
     def vMerge(self) -> str | None:
@@ -612,7 +652,8 @@ class CT_Tc(BaseOxmlElement):
             if row_idx == height - 1:
                 break
             tc_below = tc._tc_below
-            assert tc_below is not None
+            if tc_below is None:
+                raise InvalidSpanError("requested span not rectangular")
             tc = tc_below
 
     def _insert_tcPr(self, tcPr: CT_TcPr) -> CT_TcPr:
@@ -658,8 +699,12 @@ class CT_Tc(BaseOxmlElement):
     def _next_tc(self) -> CT_Tc | None:
         """The `w:tc` element immediately following this one in this row, or |None| if
         this is the last `w:tc` element in the row."""
-        following_tcs = self.xpath("./following-sibling::w:tc")
-        return following_tcs[0] if following_tcs else None
+        node = self.getnext()
+        while node is not None:
+            if node.tag == _W_TC:
+                return cast(CT_Tc, node)
+            node = node.getnext()
+        return None
 
     def _remove(self):
         """Remove this `w:tc` element from the XML tree."""
@@ -755,7 +800,12 @@ class CT_Tc(BaseOxmlElement):
     @property
     def _tbl(self) -> CT_Tbl:
         """The tbl element this tc element appears in."""
-        return cast(CT_Tbl, self.xpath("./ancestor::w:tbl[position()=1]")[0])
+        parent = self.getparent()
+        while parent is not None:
+            if parent.tag == _W_TBL:
+                return cast(CT_Tbl, parent)
+            parent = parent.getparent()
+        raise ValueError("tc element not inside w:tbl")
 
     @property
     def _tc_above(self) -> CT_Tc:
@@ -776,7 +826,12 @@ class CT_Tc(BaseOxmlElement):
     @property
     def _tr(self) -> CT_Row:
         """The tr element this tc element appears in."""
-        return cast(CT_Row, self.xpath("./ancestor::w:tr[position()=1]")[0])
+        parent = self.getparent()
+        while parent is not None:
+            if parent.tag == _W_TR:
+                return cast(CT_Row, parent)
+            parent = parent.getparent()
+        raise ValueError("tc element not inside w:tr")
 
     @property
     def _tr_above(self) -> CT_Row:
@@ -784,26 +839,78 @@ class CT_Tc(BaseOxmlElement):
 
         Raises |ValueError| if called on a cell in the top-most row.
         """
-        tr_aboves = self.xpath("./ancestor::w:tr[position()=1]/preceding-sibling::w:tr[1]")
-        if not tr_aboves:
+        tr_above = _prev_tr_or_none(self._tr)
+        if tr_above is None:
             raise ValueError("no tr above topmost tr in w:tbl")
-        return tr_aboves[0]
+        return tr_above
 
     @property
     def _tr_below(self) -> CT_Row | None:
         """The tr element next in sequence after the tr this cell appears in, or |None|
         if this cell appears in the last row."""
-        tr_lst = self._tbl.tr_lst
-        tr_idx = tr_lst.index(self._tr)
-        try:
-            return tr_lst[tr_idx + 1]
-        except IndexError:
-            return None
+        return _next_tr_or_none(self._tr)
 
     @property
     def _tr_idx(self) -> int:
         """The row index of the tr element this tc element appears in."""
         return self._tbl.tr_lst.index(self._tr)
+
+    def _tc_pr_vmerge_and_span(self) -> tuple[str | None, int]:
+        """Return vertical-merge and horizontal-span values with one ``tcPr`` lookup."""
+        tcPr = self.find(_W_TC_PR)
+        if tcPr is None:
+            return None, 1
+        vMerge_elm = cast(CT_VMerge | None, tcPr.find(_W_VMERGE))
+        vmerge = None if vMerge_elm is None else vMerge_elm.val
+        gridSpan_elm = cast(CT_DecimalNumber | None, tcPr.find(_W_GRID_SPAN))
+        span = 1 if gridSpan_elm is None else gridSpan_elm.val
+        return vmerge, span
+
+    def _vmerge_origin_and_span(
+        self,
+        grid_offset: int | None = None,
+        origin_cache: dict[CT_Tc, tuple[CT_Tc, int]] | None = None,
+    ) -> tuple[CT_Tc, int]:
+        """Return the effective origin cell and span for this cell."""
+        if origin_cache is not None and self in origin_cache:
+            return origin_cache[self]
+
+        vmerge, span = self._tc_pr_vmerge_and_span()
+        if vmerge != ST_Merge.CONTINUE:
+            if origin_cache is not None:
+                origin_cache[self] = (self, span)
+            return self, span
+
+        grid_offset = self.grid_offset if grid_offset is None else grid_offset
+        curr_tc = self
+        curr_span = span
+        curr_tr = self._tr
+        visited: list[CT_Tc] = []
+        while True:
+            visited.append(curr_tc)
+            prev_tr = _prev_tr_or_none(curr_tr)
+            if prev_tr is None:
+                break
+            try:
+                above_tc = prev_tr.tc_at_grid_offset(grid_offset)
+            except ValueError:
+                break
+            above_vmerge, above_span = above_tc._tc_pr_vmerge_and_span()
+            if above_span != curr_span:
+                break
+            if origin_cache is not None and above_tc in origin_cache:
+                curr_tc, curr_span = origin_cache[above_tc]
+                break
+            curr_tc = above_tc
+            curr_span = above_span
+            curr_tr = prev_tr
+            if above_vmerge != ST_Merge.CONTINUE:
+                break
+        result = curr_tc, curr_span
+        if origin_cache is not None:
+            for v_tc in visited:
+                origin_cache[v_tc] = result
+        return result
 
 
 class CT_TcPr(BaseOxmlElement):
@@ -918,6 +1025,8 @@ class CT_TrPr(BaseOxmlElement):
     """``<w:trPr>`` element, defining table row properties."""
 
     get_or_add_trHeight: Callable[[], CT_Height]
+    get_or_add_tblHeader: Callable[[], CT_OnOff]
+    _remove_tblHeader: Callable[[], None]
 
     _tag_seq = (
         "w:cnfStyle",

@@ -25,7 +25,7 @@ class Paragraph(StoryChild):
     """Proxy object wrapping a `<w:p>` element."""
 
     def __init__(self, p: CT_P, parent: t.ProvidesStoryPart):
-        super(Paragraph, self).__init__(parent)
+        self._parent = parent
         self._p = self._element = p
 
     def add_run(self, text: str | None = None, style: str | CharacterStyle | None = None) -> Run:

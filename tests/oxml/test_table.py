@@ -9,6 +9,8 @@ from typing import cast
 import pytest
 
 from docx.exceptions import InvalidSpanError
+from docx.oxml.exceptions import InvalidXmlError
+from docx.oxml.ns import nsdecls
 from docx.oxml.parser import parse_xml
 from docx.oxml.table import CT_Row, CT_Tbl, CT_Tc
 from docx.oxml.text.paragraph import CT_P
@@ -95,6 +97,42 @@ class DescribeCT_Tc:
         tc = tr.tc_lst[tc_idx]
 
         assert tc.grid_offset == expected_value
+
+    @pytest.mark.parametrize(
+        ("tc_cxml", "expected_vmerge"),
+        [
+            ("w:tc/w:tcPr/w:vMerge", "continue"),
+            ('w:tc/w:tcPr/w:vMerge{w:val=continue}', "continue"),
+            ('w:tc/w:tcPr/w:vMerge{w:val=restart}', "restart"),
+        ],
+    )
+    def it_reads_vmerge_like_ct_vmerge_val(self, tc_cxml: str, expected_vmerge: str):
+        tc = cast(CT_Tc, element(tc_cxml))
+
+        vmerge, span = tc._tc_pr_vmerge_and_span()
+
+        assert vmerge == expected_vmerge
+        assert span == 1
+        tcPr = tc.tcPr
+        assert tcPr is not None
+        vMerge = tcPr.vMerge
+        assert vMerge is not None
+        assert vmerge == vMerge.val
+
+    def it_reads_unexpected_vmerge_values_like_ct_vmerge_val(self):
+        tc = cast(CT_Tc, element('w:tc/w:tcPr/w:vMerge{w:val=unexpected}'))
+
+        vmerge, span = tc._tc_pr_vmerge_and_span()
+
+        assert (vmerge, span) == (tc.tcPr.vMerge.val, 1)
+
+    @pytest.mark.parametrize("grid_span_cxml", ["w:gridSpan", "w:gridSpan{w:val=abc}"])
+    def it_validates_grid_span_values(self, grid_span_cxml: str):
+        tc = cast(CT_Tc, element(f"w:tc/w:tcPr/{grid_span_cxml}"))
+
+        expected_error = InvalidXmlError if grid_span_cxml == "w:gridSpan" else ValueError
+        with pytest.raises(expected_error):
+            tc._tc_pr_vmerge_and_span()
 
     def it_ends_a_vertical_span_when_the_next_row_has_no_matching_cell(self):
         tbl = cast(
@@ -259,6 +297,46 @@ class DescribeCT_Tc:
 
         assert tbl.tr_lst[0].tc_lst[0].vMerge == "restart"
         assert tbl.tr_lst[-1].tc_lst[0].vMerge == "continue"
+
+    def it_resolves_a_deep_vertical_merge_iteratively(self):
+        tbl = CT_Tbl.new_tbl(rows=1000, cols=1, width=Inches(1))
+        tbl.tr_lst[0].tc_lst[0].merge(tbl.tr_lst[-1].tc_lst[0])
+
+        assert tbl.tr_lst[0].tc_lst[0].bottom == 1000
+        assert tbl.tr_lst[-1].tc_lst[0].top == 0
+
+    def it_tolerates_an_orphaned_continue_in_the_topmost_row(self):
+        tbl = cast(
+            CT_Tbl,
+            parse_xml(
+                f"<w:tbl {nsdecls('w')}><w:tblGrid><w:gridCol/></w:tblGrid>"
+                "<w:tr><w:tc><w:tcPr><w:vMerge/></w:tcPr><w:p/></w:tc></w:tr></w:tbl>"
+            ),
+        )
+
+        tc = tbl.tr_lst[0].tc_lst[0]
+
+        assert tc.top == 0
+        with pytest.raises(ValueError, match="no tr above topmost tr"):
+            tc._tr_above
+
+    def it_tolerates_a_continue_below_a_mismatched_horizontal_span(self):
+        tbl = cast(
+            CT_Tbl,
+            parse_xml(
+                f"<w:tbl {nsdecls('w')}><w:tblGrid><w:gridCol/><w:gridCol/>"
+                "<w:gridCol/></w:tblGrid><w:tr>"
+                "<w:tc><w:tcPr><w:gridSpan w:val='2'/></w:tcPr><w:p/></w:tc>"
+                "<w:tc><w:p/></w:tc></w:tr><w:tr>"
+                "<w:tc><w:p/></w:tc><w:tc><w:tcPr><w:vMerge w:val='continue'/>"
+                "</w:tcPr><w:p/></w:tc></w:tr></w:tbl>"
+            ),
+        )
+
+        tc = tbl.tr_lst[1].tc_lst[1]
+
+        assert tc.grid_offset == 1
+        assert tc.top == 1
 
     def it_can_extend_its_horz_span_to_help_merge(
         self, top_tc_: Mock, grid_span_: Mock, _move_content_to_: Mock, _swallow_next_tc_: Mock

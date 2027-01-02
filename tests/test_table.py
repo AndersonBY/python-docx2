@@ -18,8 +18,10 @@ from docx.enum.table import (
     WD_TABLE_ALIGNMENT,
     WD_TABLE_DIRECTION,
 )
+from docx.exceptions import InvalidSpanError
 from docx.oxml.parser import parse_xml
 from docx.oxml.table import CT_Row, CT_Tbl, CT_TblGridCol, CT_Tc
+from docx.oxml.text.paragraph import CT_P
 from docx.parts.document import DocumentPart
 from docx.shared import Emu, Inches, Length
 from docx.table import Table, _Cell, _Column, _Columns, _Row, _Rows
@@ -317,6 +319,143 @@ class DescribeTable:
             comparator_idx = matching_idxs[0]
             for idx in matching_idxs[1:]:
                 assert cells[idx] is cells[comparator_idx]
+
+    def it_resolves_deep_vertical_merges_with_one_cached_cell_per_row(self, document_: Mock):
+        tbl = CT_Tbl.new_tbl(rows=1000, cols=1, width=Inches(1))
+        tbl.tr_lst[0].tc_lst[0].merge(tbl.tr_lst[-1].tc_lst[0])
+        table = Table(tbl, document_)
+
+        cells = table._cells
+
+        assert len(cells) == 1000
+        assert cells[-1] is cells[0]
+        assert table.rows[-1].cells[0]._tc is table.rows[0].cells[0]._tc
+        assert table.cell(999, 0)._tc is table.cell(0, 0)._tc
+        assert len(table.column_cells(0)) == 1000
+
+    def it_iterates_cells_across_a_thousand_row_merge(self, document_: Mock):
+        tbl = CT_Tbl.new_tbl(rows=1000, cols=1, width=Inches(1))
+        tbl.tr_lst[0].tc_lst[0].merge(tbl.tr_lst[-1].tc_lst[0])
+        table = Table(tbl, document_)
+
+        row_cells = [row.cells for row in table.rows]
+
+        assert len(row_cells) == 1000
+        assert all(cells[0]._tc is row_cells[0][0]._tc for cells in row_cells)
+
+    def it_resolves_incomplete_vertical_merges_without_raising(self, document_: Mock):
+        tbl = cast(
+            CT_Tbl,
+            parse_xml(
+                '<w:tbl xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                "<w:tblGrid><w:gridCol/><w:gridCol/><w:gridCol/></w:tblGrid><w:tr>"
+                '<w:tc><w:tcPr><w:gridSpan w:val="2"/></w:tcPr><w:p/></w:tc>'
+                "<w:tc><w:p/></w:tc></w:tr><w:tr><w:tc><w:p/></w:tc>"
+                '<w:tc><w:tcPr><w:vMerge w:val="continue"/></w:tcPr><w:p/></w:tc>'
+                "</w:tr></w:tbl>"
+            ),
+        )
+        table = Table(tbl, document_)
+
+        assert tbl.tr_lst[1].tc_lst[1].top == 1
+        assert len(table.rows[1].cells) == 2
+        assert len(table._cells) == 5
+        assert table.cell(1, 1)._tc is tbl.tr_lst[1].tc_lst[1]
+        assert len(table.column_cells(1)) == 2
+
+    def it_resolves_an_orphaned_continue_in_the_topmost_row(self, document_: Mock):
+        tbl = cast(
+            CT_Tbl,
+            parse_xml(
+                '<w:tbl xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                "<w:tblGrid><w:gridCol/></w:tblGrid><w:tr>"
+                '<w:tc><w:tcPr><w:vMerge/></w:tcPr><w:p/></w:tc>'
+                "</w:tr></w:tbl>"
+            ),
+        )
+        table = Table(tbl, document_)
+
+        assert len(table.rows[0].cells) == 1
+        assert len(table._cells) == 1
+        assert table.cell(0, 0)._tc is tbl.tr_lst[0].tc_lst[0]
+        assert len(table.column_cells(0)) == 1
+
+    def it_resolves_a_two_by_two_merge_consistently_with_row_margins(self, document_: Mock):
+        tbl = CT_Tbl.new_tbl(rows=2, cols=6, width=Inches(6))
+        for tr in tbl.tr_lst:
+            tr.get_or_add_trPr().get_or_add_gridBefore().val = 0
+            tr.get_or_add_trPr().get_or_add_gridAfter().val = 4
+        table = Table(tbl, document_)
+        origin = table.cell(0, 0).merge(table.cell(1, 1))
+
+        assert origin._tc.grid_offset == 0
+        assert table.cell(1, 0)._tc is origin._tc
+        assert table.cell(1, 1)._tc is origin._tc
+        assert [cell._tc for cell in table.column_cells(0)] == [origin._tc, origin._tc]
+        assert [cell._tc for cell in table.column_cells(1)] == [origin._tc, origin._tc]
+        assert [table._cells[index]._tc for index in (0, 1, 6, 7)] == [origin._tc] * 4
+
+    @pytest.mark.parametrize(("above_span", "below_span"), [(1, 2), (2, 1)])
+    def it_keeps_width_mismatched_vertical_continuations_consistent(
+        self, above_span: int, below_span: int, document_: Mock
+    ):
+        above_pr = f'<w:gridSpan w:val="{above_span}"/>' if above_span > 1 else ""
+        below_pr = f'<w:gridSpan w:val="{below_span}"/>' if below_span > 1 else ""
+        tbl = cast(
+            CT_Tbl,
+            parse_xml(
+                '<w:tbl xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                "<w:tblGrid><w:gridCol/><w:gridCol/></w:tblGrid><w:tr>"
+                f'<w:tc><w:tcPr>{above_pr}<w:vMerge w:val="restart"/></w:tcPr><w:p/></w:tc>'
+                '<w:tc><w:p/></w:tc></w:tr><w:tr>'
+                f'<w:tc><w:tcPr>{below_pr}<w:vMerge w:val="continue"/></w:tcPr><w:p/></w:tc>'
+                '<w:tc><w:p/></w:tc></w:tr></w:tbl>'
+            ),
+        )
+        table = Table(tbl, document_)
+        above_tc, below_tc = tbl.tr_lst[0].tc_lst[0], tbl.tr_lst[1].tc_lst[0]
+
+        assert below_tc.top == (0 if above_span == below_span else 1)
+        assert below_tc.bottom == 2
+        assert table.rows[1].cells[0]._tc is below_tc
+        assert table._cells[above_span + 1]._tc is below_tc
+        assert table.cell(1, 0)._tc is below_tc
+        assert table.cell(0, 0)._tc is above_tc
+
+    def it_rejects_a_vertical_merge_across_a_missing_grid_column(self, document_: Mock):
+        tbl = cast(
+            CT_Tbl,
+            parse_xml(
+                '<w:tbl xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                "<w:tblGrid><w:gridCol/></w:tblGrid><w:tr><w:tc><w:p/></w:tc></w:tr>"
+                '<w:tr><w:trPr><w:gridBefore w:val="1"/></w:trPr><w:tc><w:p/></w:tc></w:tr>'
+                "<w:tr><w:tc><w:p/></w:tc></w:tr></w:tbl>"
+            ),
+        )
+        table = Table(tbl, document_)
+
+        with pytest.raises(InvalidSpanError, match="requested span not rectangular"):
+            table.cell(0, 0).merge(table.cell(2, 0))
+
+    def it_supports_stepped_row_slices_and_preserves_parts(self, document_: Mock):
+        tbl = CT_Tbl.new_tbl(rows=5, cols=1, width=Inches(1))
+        table = Table(tbl, document_)
+
+        assert [row.index for row in table.rows[::2]] == [0, 2, 4]
+
+        parent = Mock()
+        parent.part = object()
+        proxies = [
+            Paragraph(cast(CT_P, element("w:p")), parent),
+            Table(CT_Tbl.new_tbl(1, 1, Inches(1)), parent),
+            _Cell(cast(CT_Tc, element("w:tc")), parent),
+            _Column(cast(CT_TblGridCol, element("w:gridCol")), parent),
+            _Columns(CT_Tbl.new_tbl(1, 1, Inches(1)), parent),
+            _Row(tbl.tr_lst[0], parent),
+            _Rows(tbl, parent),
+        ]
+
+        assert all(proxy.part is parent.part for proxy in proxies)
 
     def it_knows_its_column_count_to_help(self, document_: Mock):
         tbl_cxml = "w:tbl/w:tblGrid/(w:gridCol,w:gridCol,w:gridCol)"

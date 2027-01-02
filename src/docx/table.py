@@ -1,8 +1,10 @@
+# pyright: reportPrivateUsage=false
+
 """The |Table| object and related proxy classes."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Iterator, cast, overload
+from typing import TYPE_CHECKING, cast, overload
 
 from typing_extensions import TypeAlias
 
@@ -10,7 +12,7 @@ from docx.blkcntnr import BlockItemContainer
 from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
 from docx.oxml.simpletypes import ST_Merge
-from docx.oxml.table import CT_TblGridCol
+from docx.oxml.table import CT_TblGridCol, _prev_tr_or_none
 from docx.shared import Inches, Parented, StoryChild, lazyproperty
 
 if TYPE_CHECKING:
@@ -20,7 +22,7 @@ if TYPE_CHECKING:
     from docx.shared import Length
     from docx.styles.style import (
         ParagraphStyle,
-        _TableStyle,  # pyright: ignore[reportPrivateUsage]
+        _TableStyle,
     )
 
 TableParent: TypeAlias = "Table | _Columns | _Rows"
@@ -30,9 +32,8 @@ class Table(StoryChild):
     """Proxy class for a WordprocessingML ``<w:tbl>`` element."""
 
     def __init__(self, tbl: CT_Tbl, parent: t.ProvidesStoryPart):
-        super(Table, self).__init__(parent)
-        self._element = tbl
-        self._tbl = tbl
+        self._parent = parent
+        self._element = self._tbl = tbl
 
     def add_column(self, width: Length):
         """Return a |_Column| object of `width`, newly added rightmost to the table."""
@@ -92,7 +93,7 @@ class Table(StoryChild):
 
     def column_cells(self, column_idx: int) -> list[_Cell]:
         """Sequence of cells in the column at `column_idx` in this table."""
-        cells = []
+        cells: list[_Cell] = []
         cell_cache: dict[CT_Tc, _Cell] = {}
         for tr in self._tbl.tr_lst:
             try:
@@ -171,30 +172,119 @@ class Table(StoryChild):
         """
         cells: list[_Cell] = []
         cell_cache: dict[CT_Tc, _Cell] = {}
+        prev_row_layout: list[tuple[int, CT_Tc, int]] | None = None
         for tr in self._tbl.tr_lst:
-            for tc in tr.tc_lst:
-                cell = self._cell_for_tc(tc, cell_cache)
-                cells.extend(cell for _ in range(tc.grid_span))
+            tcs = tr.tc_lst
+            above_by_offset: dict[int, tuple[CT_Tc, int]] | None = None
+            row_layout: list[tuple[int, CT_Tc, int]] = []
+            current_offset = tr.grid_before
+            for tc in tcs:
+                vmerge, span = tc._tc_pr_vmerge_and_span()
+                row_layout.append((current_offset, tc, span))
+                if vmerge == ST_Merge.CONTINUE and prev_row_layout is not None:
+                    if above_by_offset is None:
+                        above_by_offset = {
+                            offset: (above_tc, above_span)
+                            for offset, above_tc, above_span in prev_row_layout
+                        }
+                    above_info = above_by_offset.get(current_offset)
+                    if (
+                        above_info is not None
+                        and above_info[1] == span
+                        and above_info[0] in cell_cache
+                    ):
+                        cell_cache[tc] = cell_cache[above_info[0]]
+                cell = self._cell_for_tc(
+                    tc,
+                    cell_cache,
+                    grid_offset=current_offset,
+                    vmerge_span=(vmerge, span),
+                )
+                if span == 1:
+                    cells.append(cell)
+                else:
+                    cells.extend([cell] * span)
+                current_offset += span
+            prev_row_layout = row_layout
         return cells
 
     def _cell_at_grid_offset(
         self, tr: CT_Row, grid_offset: int, cell_cache: dict[CT_Tc, _Cell] | None = None
     ) -> _Cell:
         """Return the cell occupying `grid_offset` in `tr`."""
+        current_offset = tr.grid_before
         for tc in tr.tc_lst:
-            if tc.grid_offset <= grid_offset < tc.grid_offset + tc.grid_span:
-                return self._cell_for_tc(tc, cell_cache)
+            vmerge, span = tc._tc_pr_vmerge_and_span()
+            if current_offset <= grid_offset < current_offset + span:
+                return self._cell_for_tc(
+                    tc,
+                    cell_cache,
+                    grid_offset=current_offset,
+                    vmerge_span=(vmerge, span),
+                )
+            current_offset += span
         raise ValueError(f"no cell at grid_offset={grid_offset}")
 
-    def _cell_for_tc(self, tc: CT_Tc, cell_cache: dict[CT_Tc, _Cell] | None = None) -> _Cell:
+    def _cell_for_tc(
+        self,
+        tc: CT_Tc,
+        cell_cache: dict[CT_Tc, _Cell] | None = None,
+        grid_offset: int | None = None,
+        vmerge_span: tuple[str | None, int] | None = None,
+    ) -> _Cell:
         """Return the proxy for `tc`, resolving a vertical merge to its root cell."""
-        if tc.vMerge == ST_Merge.CONTINUE:
-            return self._cell_for_tc(tc._tc_above, cell_cache)
-        if cell_cache is None:
-            return _Cell(tc, self)
-        if tc not in cell_cache:
-            cell_cache[tc] = _Cell(tc, self)
-        return cell_cache[tc]
+        if cell_cache is not None and tc in cell_cache:
+            return cell_cache[tc]
+
+        vmerge, span = (
+            tc._tc_pr_vmerge_and_span() if vmerge_span is None else vmerge_span
+        )
+        if vmerge != ST_Merge.CONTINUE:
+            cell = _Cell(tc, self)
+            if cell_cache is not None:
+                cell_cache[tc] = cell
+            return cell
+
+        visited: list[CT_Tc] = []
+        curr_tc = tc
+        grid_offset = tc.grid_offset if grid_offset is None else grid_offset
+        curr_span = span
+        while True:
+            visited.append(curr_tc)
+            prev_tr = _prev_tr_or_none(curr_tc._tr)
+            if prev_tr is None:
+                cell = _Cell(curr_tc, self)
+                if cell_cache is not None:
+                    cell_cache[curr_tc] = cell
+                break
+            try:
+                above_tc = prev_tr.tc_at_grid_offset(grid_offset)
+            except ValueError:
+                cell = _Cell(curr_tc, self)
+                if cell_cache is not None:
+                    cell_cache[curr_tc] = cell
+                break
+
+            above_vmerge, above_span = above_tc._tc_pr_vmerge_and_span()
+            if above_span != curr_span:
+                cell = _Cell(curr_tc, self)
+                break
+            if cell_cache is not None and above_tc in cell_cache:
+                cell = cell_cache[above_tc]
+                break
+
+            curr_tc = above_tc
+            curr_span = above_span
+            if above_vmerge != ST_Merge.CONTINUE:
+                cell = _Cell(curr_tc, self)
+                if cell_cache is not None:
+                    cell_cache[curr_tc] = cell
+                break
+
+        if cell_cache is not None:
+            for visited_tc in visited:
+                cell_cache[visited_tc] = cell
+        return cell
 
     @property
     def _column_count(self):
@@ -210,7 +300,6 @@ class _Cell(BlockItemContainer):
     """Table cell."""
 
     def __init__(self, tc: CT_Tc, parent: TableParent):
-        super(_Cell, self).__init__(tc, cast("t.ProvidesStoryPart", parent))
         self._parent = parent
         self._tc = self._element = tc
 
@@ -336,7 +425,6 @@ class _Column(Parented):
     """Table column."""
 
     def __init__(self, gridCol: CT_TblGridCol, parent: TableParent):
-        super(_Column, self).__init__(parent)
         self._parent = parent
         self._gridCol = gridCol
 
@@ -376,7 +464,6 @@ class _Columns(Parented):
     """
 
     def __init__(self, tbl: CT_Tbl, parent: TableParent):
-        super(_Columns, self).__init__(parent)
         self._parent = parent
         self._tbl = tbl
 
@@ -412,10 +499,15 @@ class _Columns(Parented):
 class _Row(Parented):
     """Table row."""
 
-    def __init__(self, tr: CT_Row, parent: TableParent):
-        super(_Row, self).__init__(parent)
+    def __init__(
+        self,
+        tr: CT_Row,
+        parent: TableParent,
+        origin_cache: dict[CT_Tc, tuple[CT_Tc, int]] | None = None,
+    ):
         self._parent = parent
         self._tr = self._element = tr
+        self._origin_cache = origin_cache
 
     @property
     def cells(self) -> tuple[_Cell, ...]:
@@ -432,35 +524,60 @@ class _Row(Parented):
 
         """
 
-        def iter_tc_cells(tc: CT_Tc) -> Iterator[_Cell]:
-            """Generate a cell object for each layout-grid cell in `tc`.
-
-            In particular, a `<w:tc>` element with a horizontal "span" with generate the same cell
-            multiple times, one for each grid-cell being spanned. This approximates a row in a
-            "uniform" table, where each row has a cell for each column in the table.
-            """
-            # -- a cell comprising the second or later row of a vertical span is indicated by
-            # -- tc.vMerge="continue" (the default value of the `w:vMerge` attribute, when it is
-            # -- present in the XML). The `w:tc` element at the same grid-offset in the prior row
-            # -- is guaranteed to be the same width (gridSpan). So we can delegate content
-            # -- discovery to that prior-row `w:tc` element (recursively) until we arrive at the
-            # -- "root" cell -- for the vertical span.
-            if tc.vMerge == "continue":
-                yield from iter_tc_cells(tc._tc_above)  # pyright: ignore[reportPrivateUsage]
-                return
-
-            # -- Otherwise, vMerge is either "restart" or None, meaning this `tc` holds the actual
-            # -- content of the cell (whether it is vertically merged or not).
-            cell = _Cell(tc, self.table)
-            for _ in range(tc.grid_span):
-                yield cell
-
-        def _iter_row_cells() -> Iterator[_Cell]:
-            """Generate `_Cell` instance for each populated layout-grid cell in this row."""
-            for tc in self._tr.tc_lst:
-                yield from iter_tc_cells(tc)
-
-        return tuple(_iter_row_cells())
+        table = self.table
+        cells: list[_Cell] = []
+        current_offset = self._tr.grid_before
+        origin_cache = self._origin_cache
+        tcs = self._tr.tc_lst
+        above_by_offset: dict[int, tuple[CT_Tc, int]] | None = None
+        for tc in tcs:
+            if origin_cache is not None and tc in origin_cache:
+                origin_tc, span = origin_cache[tc]
+            else:
+                tc_vmerge, tc_span = tc._tc_pr_vmerge_and_span()
+                if tc_vmerge != ST_Merge.CONTINUE:
+                    if origin_cache is not None:
+                        origin_cache[tc] = (tc, tc_span)
+                    origin_tc, span = tc, tc_span
+                else:
+                    if origin_cache is not None:
+                        if above_by_offset is None:
+                            above_by_offset = {}
+                            if len(tcs) > 1:
+                                previous_tr = _prev_tr_or_none(self._tr)
+                                if previous_tr is not None:
+                                    previous_tcs = previous_tr.tc_lst
+                                    if all(
+                                        above_tc in origin_cache for above_tc in previous_tcs
+                                    ):
+                                        above_offset = previous_tr.grid_before
+                                        for above_tc in previous_tcs:
+                                            _, prev_own_span = (
+                                                above_tc._tc_pr_vmerge_and_span()
+                                            )
+                                            above_by_offset[above_offset] = (
+                                                above_tc,
+                                                prev_own_span,
+                                            )
+                                            above_offset += prev_own_span
+                        above_info = above_by_offset.get(current_offset)
+                        if above_info is not None and above_info[1] == tc_span:
+                            above_tc, _ = above_info
+                            origin_cache[tc] = origin_cache[above_tc]
+                    if origin_cache is not None and tc in origin_cache:
+                        origin_tc, span = origin_cache[tc]
+                    else:
+                        origin_tc, span = tc._vmerge_origin_and_span(
+                            grid_offset=current_offset,
+                            origin_cache=origin_cache,
+                        )
+            cell = _Cell(origin_tc, table)
+            if span == 1:
+                cells.append(cell)
+            else:
+                cells.extend([cell] * span)
+            current_offset += span
+        return tuple(cells)
 
     @property
     def grid_cols_after(self) -> int:
@@ -553,7 +670,6 @@ class _Rows(Parented):
     """
 
     def __init__(self, tbl: CT_Tbl, parent: TableParent):
-        super(_Rows, self).__init__(parent)
         self._parent = parent
         self._tbl = tbl
 
@@ -565,10 +681,15 @@ class _Rows(Parented):
 
     def __getitem__(self, idx: int | slice) -> _Row | list[_Row]:
         """Provide indexed access, (e.g. `rows[0]` or `rows[1:3]`)"""
-        return list(self)[idx]
+        trs = self._tbl.tr_lst
+        if isinstance(idx, slice):
+            origin_cache: dict[CT_Tc, tuple[CT_Tc, int]] = {}
+            return [_Row(tr, self, origin_cache) for tr in trs[idx]]
+        return _Row(trs[idx], self)
 
     def __iter__(self):
-        return (_Row(tr, self) for tr in self._tbl.tr_lst)
+        origin_cache: dict[CT_Tc, tuple[CT_Tc, int]] = {}
+        return (_Row(tr, self, origin_cache) for tr in self._tbl.tr_lst)
 
     def __len__(self):
         return len(self._tbl.tr_lst)
