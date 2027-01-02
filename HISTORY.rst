@@ -3,6 +3,24 @@
 Release History
 ---------------
 
+1.2.22 (2027-01-03)
+++++++++++++++++++++
+
+- Unify OXML text scanning across runs, hyperlinks, paragraphs, and table cells.
+- Resolve vertical table cell merges iteratively to avoid recursion limits and speed up
+  merged table traversal.
+- Speed up tail body insertions, style lookups, incremental table row/column growth, and
+  streaming ``BulkDocumentBuilder`` batch attachment.
+- Fix default paragraph style resolution when ``w:style/@w:type`` is omitted,
+  ``Document.add_comment(text=None)``, negative float validation in
+  ``first_line_indent``, ``TabStop.position`` proxy synchronization, and ``bytes``
+  package paths.
+- Migrate static type checking from Pyright to ``ty`` across ``src/docx``, ``tests``,
+  and CI.
+- Publish bilingual English and Simplified Chinese documentation with the Shibuya theme
+  on GitHub Pages.
+
+
 1.2.21 (2027-01-02)
 ++++++++++++++++++++
 
