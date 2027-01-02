@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import cast
 
+from lxml import etree
+
 from docx.oxml.parser import parse_xml
 from docx.oxml.text.paragraph import CT_P
 
@@ -78,3 +80,20 @@ class DescribeCT_P:
         )
 
         assert p.text == "beforeafterinsertedcustom"
+
+    def it_preserves_comments_and_processing_instructions_when_clearing_content(self):
+        p = cast(
+            CT_P,
+            parse_xml(
+                '<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                "<w:pPr/><!-- comment --><?instruction data?><w:r/></w:p>"
+            ),
+        )
+
+        p.clear_content()
+
+        assert [child.tag for child in p] == [
+            p.pPr.tag,
+            etree.Comment,
+            etree.ProcessingInstruction,
+        ]

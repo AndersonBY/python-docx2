@@ -4,7 +4,13 @@ import pytest
 from lxml import etree
 
 from docx.oxml.ns import qn
-from docx.oxml.parser import OxmlElement, oxml_parser, parse_xml, register_element_cls
+from docx.oxml.parser import (
+    _TAG_CACHE,
+    OxmlElement,
+    oxml_parser,
+    parse_xml,
+    register_element_cls,
+)
 from docx.oxml.shared import BaseOxmlElement
 
 
@@ -27,6 +33,28 @@ class DescribeOxmlElement:
         assert len(element.nsmap.items()) == 2
         assert element.nsmap["a"] == ns1
         assert element.nsmap["x"] == ns2
+
+    def it_rejects_an_invalid_tag_before_caching_it(self):
+        invalid_tag = "invalid-tag"
+        _TAG_CACHE.pop(invalid_tag, None)
+
+        with pytest.raises(
+            ValueError, match="not enough values to unpack|too many values to unpack"
+        ):
+            OxmlElement(invalid_tag)
+
+        assert invalid_tag not in _TAG_CACHE
+
+    def it_does_not_mutate_attribute_or_namespace_declaration_dicts(self):
+        attrs = {qn("w:val"): "value"}
+        nsdecls = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+        attrs_before = attrs.copy()
+        nsdecls_before = nsdecls.copy()
+
+        OxmlElement("w:foo", attrs=attrs, nsdecls=nsdecls)
+
+        assert attrs == attrs_before
+        assert nsdecls == nsdecls_before
 
 
 class DescribeOxmlParser:

@@ -24,6 +24,10 @@ if TYPE_CHECKING:
     from docx.oxml.text.pagebreak import CT_LastRenderedPageBreak
     from docx.oxml.text.parfmt import CT_TabStop
 
+
+_W_RPR = qn("w:rPr")
+_XML_SPACE = qn("xml:space")
+
 # ------------------------------------------------------------------------------------
 # Run-level elements
 
@@ -46,9 +50,11 @@ class CT_R(BaseOxmlElement):
 
     def add_t(self, text: str) -> CT_Text:
         """Return a newly added `<w:t>` element containing `text`."""
-        t = self._add_t(text=text)
-        if len(text.strip()) < len(text):
-            t.set(qn("xml:space"), "preserve")
+        t = cast(CT_Text, OxmlElement("w:t"))
+        t.text = text
+        if text and (text[0].isspace() or text[-1].isspace()):
+            t.set(_XML_SPACE, "preserve")
+        self.append(t)
         return t
 
     def add_drawing(self, inline_or_anchor: CT_Inline | CT_Anchor) -> CT_Drawing:
@@ -63,8 +69,11 @@ class CT_R(BaseOxmlElement):
     def clear_content(self) -> None:
         """Remove all child elements except a `w:rPr` element if present."""
         # -- remove all run inner-content except a `w:rPr` when present. --
-        for e in self.xpath("./*[not(self::w:rPr)]"):
-            self.remove(e)
+        if len(self) == 0:
+            return
+        for child in list(self):
+            if child.tag != _W_RPR and isinstance(child.tag, str):
+                self.remove(child)
 
     @property
     def inner_content_items(self) -> List[str | CT_Drawing | CT_LastRenderedPageBreak]:
@@ -291,8 +300,25 @@ class _RunContentAppender:
     @classmethod
     def append_to_run_from_text(cls, r: CT_R, text: str):
         """Append inner-content elements for `text` to `r` element."""
-        appender = cls(r)
-        appender.add_text(text)
+        if not text:
+            return
+        if "\t" not in text and "\n" not in text and "\r" not in text:
+            r.add_t(text)
+            return
+        start = 0
+        for idx, char in enumerate(text):
+            if char == "\t":
+                if start < idx:
+                    r.add_t(text[start:idx])
+                r.add_tab()
+                start = idx + 1
+            elif char == "\n" or char == "\r":
+                if start < idx:
+                    r.add_t(text[start:idx])
+                r.add_br()
+                start = idx + 1
+        if start < len(text):
+            r.add_t(text[start:])
 
     def add_text(self, text: str):
         """Append inner-content elements for `text` to the `w:r` element."""

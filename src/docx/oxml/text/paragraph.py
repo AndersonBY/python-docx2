@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Callable, List, cast
 
+from docx.oxml.ns import qn
 from docx.oxml.parser import OxmlElement
 from docx.oxml.text._scan import paragraph_text
 from docx.oxml.xmlchemy import BaseOxmlElement, ZeroOrMore, ZeroOrOne
@@ -17,6 +18,9 @@ if TYPE_CHECKING:
     from docx.oxml.text.pagebreak import CT_LastRenderedPageBreak
     from docx.oxml.text.parfmt import CT_PPr
     from docx.oxml.text.run import CT_R
+
+
+_W_PPR = qn("w:pPr")
 
 
 class CT_P(BaseOxmlElement):
@@ -60,8 +64,9 @@ class CT_P(BaseOxmlElement):
 
     def clear_content(self):
         """Remove all child elements, except the `<w:pPr>` element if present."""
-        for child in self.xpath("./*[not(self::w:pPr)]"):
-            self.remove(child)
+        for child in list(self):
+            if child.tag != _W_PPR and isinstance(child.tag, str):
+                self.remove(child)
 
     @property
     def inner_content_elements(self) -> List[CT_R | CT_Hyperlink]:

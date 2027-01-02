@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Callable, List
+from typing import TYPE_CHECKING, Callable, List, cast
 
+from docx.oxml.ns import qn
 from docx.oxml.section import CT_SectPr
 from docx.oxml.xmlchemy import BaseOxmlElement, ZeroOrMore, ZeroOrOne
 
 if TYPE_CHECKING:
     from docx.oxml.table import CT_Tbl
     from docx.oxml.text.paragraph import CT_P
+
+
+_W_SECT_PR = qn("w:sectPr")
 
 
 class CT_Document(BaseOxmlElement):
@@ -40,13 +44,25 @@ class CT_Body(BaseOxmlElement):
     p_lst: List[CT_P]
     tbl_lst: List[CT_Tbl]
 
-    _insert_tbl: Callable[[CT_Tbl], CT_Tbl]
-
     p = ZeroOrMore("w:p", successors=("w:sectPr",))
     tbl = ZeroOrMore("w:tbl", successors=("w:sectPr",))
     sectPr: CT_SectPr | None = ZeroOrOne(  # pyright: ignore[reportAssignmentType]
         "w:sectPr", successors=()
     )
+
+    def _insert_p(self, p: CT_P) -> CT_P:
+        last = next(self.iterchildren(reversed=True), None)
+        if last is not None and last.tag == _W_SECT_PR:
+            last.addprevious(p)
+            return p
+        return cast("CT_P", self.insert_element_before(p, "w:sectPr"))
+
+    def _insert_tbl(self, tbl: CT_Tbl) -> CT_Tbl:
+        last = next(self.iterchildren(reversed=True), None)
+        if last is not None and last.tag == _W_SECT_PR:
+            last.addprevious(tbl)
+            return tbl
+        return cast("CT_Tbl", self.insert_element_before(tbl, "w:sectPr"))
 
     def add_section_break(self) -> CT_SectPr:
         """Return `w:sectPr` element for new section added at end of document.
@@ -75,8 +91,9 @@ class CT_Body(BaseOxmlElement):
 
         Leave the <w:sectPr> element if it is present.
         """
-        for content_elm in self.xpath("./*[not(self::w:sectPr)]"):
-            self.remove(content_elm)
+        for content_elm in list(self):
+            if content_elm.tag != _W_SECT_PR and isinstance(content_elm.tag, str):
+                self.remove(content_elm)
 
     @property
     def inner_content_elements(self) -> List[CT_P | CT_Tbl]:

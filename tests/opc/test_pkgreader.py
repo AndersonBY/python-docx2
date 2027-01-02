@@ -163,6 +163,37 @@ class DescribePackageReader:
         ]
         assert generated_tuples == expected_tuples
 
+    def it_deduplicates_shared_diamond_targets_in_depth_first_order(self, _srels_for):
+        part_a, part_b, part_c = "/a.xml", "/b.xml", "/c.xml"
+        rel_a = Mock(is_external=False, reltype="a", target_partname=part_a)
+        rel_b = Mock(is_external=False, reltype="b", target_partname=part_b)
+        rel_c_from_a = Mock(is_external=False, reltype="c-a", target_partname=part_c)
+        rel_c_from_b = Mock(is_external=False, reltype="c-b", target_partname=part_c)
+        _srels_for.side_effect = [[rel_c_from_a], [rel_c_from_b], []]
+        phys_reader = Mock()
+        phys_reader.blob_for.side_effect = [b"a", b"c", b"b"]
+
+        actual = list(PackageReader._walk_phys_parts(phys_reader, [rel_a, rel_b]))
+
+        assert [partname for partname, _, _, _ in actual] == [part_a, part_c, part_b]
+
+    def it_accepts_a_list_for_visited_partnames(self, _srels_for):
+        partname = "/part/name.xml"
+        rel = Mock(is_external=False, reltype="reltype", target_partname=partname)
+        _srels_for.return_value = []
+        phys_reader = Mock()
+        phys_reader.blob_for.return_value = b"blob"
+        visited_partnames = []
+
+        generated = list(
+            PackageReader._walk_phys_parts(
+                phys_reader, [rel], visited_partnames=visited_partnames
+            )
+        )
+
+        assert [part[0] for part in generated] == [partname]
+        assert visited_partnames == [partname]
+
     def it_can_retrieve_srels_for_a_source_uri(self, _SerializedRelationships_):
         # mockery ----------------------
         phys_reader = Mock(name="phys_reader")

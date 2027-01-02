@@ -129,6 +129,64 @@ class DescribeTable:
         assert len(cells) == 1
         assert cells[0]._tc is table._tbl.tr_lst[1].tc_lst[0]
 
+    def it_builds_all_column_cells_in_the_same_order_as_individual_column_lookups(
+        self, document_: Mock
+    ):
+        tbl = cast(
+            CT_Tbl,
+            parse_xml(
+                '<w:tbl xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                "<w:tblGrid><w:gridCol/><w:gridCol/><w:gridCol/></w:tblGrid>"
+                '<w:tr><w:tc><w:tcPr><w:gridSpan w:val="2"/></w:tcPr><w:p/></w:tc>'
+                "<w:tc><w:p/></w:tc></w:tr>"
+                '<w:tr><w:trPr><w:gridBefore w:val="1"/><w:gridAfter w:val="1"/></w:trPr>'
+                '<w:tc><w:tcPr><w:vMerge w:val="continue"/></w:tcPr><w:p/></w:tc>'
+                "</w:tr></w:tbl>"
+            ),
+        )
+        table = Table(tbl, document_)
+
+        all_column_cells = table._all_column_cells()
+        expected = [tuple(table.column_cells(idx)) for idx in range(len(table.columns))]
+
+        assert [tuple(cell._tc for cell in all_column_cells[idx]) for idx in all_column_cells] == [
+            tuple(cell._tc for cell in cells) for cells in expected if cells
+        ]
+        assert all_column_cells[0][0] is all_column_cells[1][0]
+
+    def it_invalidates_shared_row_and_column_caches_after_table_mutation(
+        self, document_: Mock
+    ):
+        table = Table(CT_Tbl.new_tbl(rows=1, cols=2, width=Inches(2)), document_)
+        columns = list(table.columns)
+        rows = list(table.rows)
+
+        assert len(columns[0].cells) == 1
+        assert len(rows[0].cells) == 2
+
+        table.add_row()
+        assert len(columns[1].cells) == 2
+        rows_after_add = list(table.rows)
+        assert len(rows_after_add[1].cells) == 2
+
+        table.add_column(Inches(1))
+        assert len(columns[0].cells) == 2
+        assert len(list(table.columns)[2].cells) == 2
+
+        merged_cell = table.cell(0, 0).merge(table.cell(1, 1))
+        assert rows_after_add[1].cells[0]._tc is merged_cell._tc
+
+        table._tbl.remove(table._tbl.tr_lst[-1])
+        assert len(columns[1].cells) == 1
+
+    def it_supports_negative_column_indices_and_empty_tables(self, document_: Mock):
+        tbl = cast(CT_Tbl, element("w:tbl/w:tblGrid/(w:gridCol,w:gridCol)"))
+        table = Table(tbl, document_)
+
+        assert table.columns[-1].index == 1
+        assert table.columns[-1].cells == ()
+        assert table._all_column_cells() == {}
+
     @pytest.mark.parametrize(
         ("tbl_cxml", "expected_value"),
         [

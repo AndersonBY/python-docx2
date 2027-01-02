@@ -1,8 +1,12 @@
+# pyright: reportUnusedFunction=false
+
 """Custom element classes for tables."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Callable, cast
+
+from lxml.etree import _Element  # pyright: ignore[reportPrivateUsage]
 
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_ROW_HEIGHT_RULE, WD_TABLE_DIRECTION
 from docx.exceptions import InvalidSpanError
@@ -32,9 +36,42 @@ from docx.shared import Emu, Length, Twips
 _W_TC_PR = qn("w:tcPr")
 _W_GRID_SPAN = qn("w:gridSpan")
 _W_TBL = qn("w:tbl")
+_W_TBL_GRID = qn("w:tblGrid")
 _W_TC = qn("w:tc")
 _W_TR = qn("w:tr")
 _W_VMERGE = qn("w:vMerge")
+
+_table_mutation_epoch = 0
+
+
+def _bump_table_mutation_epoch() -> None:
+    global _table_mutation_epoch
+    _table_mutation_epoch += 1
+
+
+def _row_cache_token(tbl: CT_Tbl) -> tuple[int, object, object]:
+    return (
+        _table_mutation_epoch,
+        next(tbl.iterchildren(), None),
+        next(tbl.iterchildren(reversed=True), None),
+    )
+
+
+def _tbl_cache_token(
+    tbl: CT_Tbl, tblGrid: CT_TblGrid | None = None
+) -> tuple[int, int, int, object, object]:
+    if tblGrid is None:
+        found_tblGrid = tbl.find(_W_TBL_GRID)
+        if found_tblGrid is None:
+            raise ValueError("w:tblGrid element is required")
+        tblGrid = cast("CT_TblGrid", found_tblGrid)
+    return (
+        _table_mutation_epoch,
+        len(tbl),
+        len(tblGrid),
+        next(tbl.iterchildren(), None),
+        next(tbl.iterchildren(reversed=True), None),
+    )
 
 if TYPE_CHECKING:
     from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -67,6 +104,11 @@ class CT_Row(BaseOxmlElement):
     # -- custom inserter below --
     trPr: CT_TrPr | None = ZeroOrOne("w:trPr")  # pyright: ignore[reportAssignmentType]
     tc = ZeroOrMore("w:tc")
+
+    def _insert_tc(self, tc: CT_Tc) -> CT_Tc:
+        self.insert_element_before(tc)
+        _bump_table_mutation_epoch()
+        return tc
 
     @property
     def grid_after(self) -> int:
@@ -196,6 +238,15 @@ class CT_Tbl(BaseOxmlElement):
     tblGrid: CT_TblGrid = OneAndOnlyOne("w:tblGrid")  # pyright: ignore[reportAssignmentType]
     tr = ZeroOrMore("w:tr")
 
+    def _insert_tr(self, tr: CT_Row) -> CT_Row:
+        self.insert_element_before(tr)
+        _bump_table_mutation_epoch()
+        return tr
+
+    def remove(self, element: _Element) -> None:
+        super().remove(element)
+        _bump_table_mutation_epoch()
+
     @property
     def bidiVisual_val(self) -> bool | None:
         """Value of `./w:tblPr/w:bidiVisual/@w:val` or |None| if not present.
@@ -309,6 +360,11 @@ class CT_TblGrid(BaseOxmlElement):
     gridCol_lst: list[CT_TblGridCol]
 
     gridCol = ZeroOrMore("w:gridCol", successors=("w:tblGridChange",))
+
+    def _insert_gridCol(self, gridCol: CT_TblGridCol) -> CT_TblGridCol:
+        self.insert_element_before(gridCol, "w:tblGridChange")
+        _bump_table_mutation_epoch()
+        return gridCol
 
 
 class CT_TblGridCol(BaseOxmlElement):
@@ -511,8 +567,9 @@ class CT_Tc(BaseOxmlElement):
         `w:p`child element as the last content element.
         """
         # -- remove all cell inner-content except a `w:tcPr` when present. --
-        for e in self.xpath("./*[not(self::w:tcPr)]"):
-            self.remove(e)
+        for child in list(self):
+            if child.tag != _W_TC_PR and isinstance(child.tag, str):
+                self.remove(child)
 
     @property
     def grid_offset(self) -> int:
@@ -539,6 +596,7 @@ class CT_Tc(BaseOxmlElement):
 
     @grid_span.setter
     def grid_span(self, value: int):
+        _bump_table_mutation_epoch()
         tcPr = self.get_or_add_tcPr()
         tcPr.grid_span = value
 
@@ -610,6 +668,7 @@ class CT_Tc(BaseOxmlElement):
 
     @vMerge.setter
     def vMerge(self, value: str | None):
+        _bump_table_mutation_epoch()
         tcPr = self.get_or_add_tcPr()
         tcPr.vMerge_val = value
 
@@ -641,6 +700,7 @@ class CT_Tc(BaseOxmlElement):
         cells to form vertical spans.
         """
 
+        _bump_table_mutation_epoch()
         top_tc = self if top_tc is None else top_tc
         tc = self
         for row_idx in range(height):
@@ -708,6 +768,7 @@ class CT_Tc(BaseOxmlElement):
 
     def _remove(self):
         """Remove this `w:tc` element from the XML tree."""
+        _bump_table_mutation_epoch()
         parent_element = self.getparent()
         assert parent_element is not None
         parent_element.remove(self)

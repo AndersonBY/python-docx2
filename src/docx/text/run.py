@@ -33,7 +33,7 @@ class Run(StoryChild):
     """
 
     def __init__(self, r: CT_R, parent: t.ProvidesStoryPart):
-        super().__init__(parent)
+        self._parent = parent
         self._r = self._element = self.element = r
 
     def add_break(self, break_type: WD_BREAK = WD_BREAK.LINE):

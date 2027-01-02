@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, cast, overload
 
 from typing_extensions import TypeAlias
@@ -11,14 +12,20 @@ from typing_extensions import TypeAlias
 from docx.blkcntnr import BlockItemContainer
 from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
+from docx.oxml.ns import qn
 from docx.oxml.simpletypes import ST_Merge
-from docx.oxml.table import CT_TblGridCol, _prev_tr_or_none
+from docx.oxml.table import (
+    CT_TblGridCol,
+    _prev_tr_or_none,
+    _row_cache_token,
+    _tbl_cache_token,
+)
 from docx.shared import Inches, Parented, StoryChild, lazyproperty
 
 if TYPE_CHECKING:
     import docx.types as t
     from docx.enum.table import WD_ROW_HEIGHT_RULE, WD_TABLE_ALIGNMENT, WD_TABLE_DIRECTION
-    from docx.oxml.table import CT_Row, CT_Tbl, CT_TblPr, CT_Tc
+    from docx.oxml.table import CT_Row, CT_Tbl, CT_TblGrid, CT_TblPr, CT_Tc
     from docx.shared import Length
     from docx.styles.style import (
         ParagraphStyle,
@@ -26,6 +33,10 @@ if TYPE_CHECKING:
     )
 
 TableParent: TypeAlias = "Table | _Columns | _Rows"
+RowCacheToken: TypeAlias = tuple[int, object, object]
+TableCacheToken: TypeAlias = tuple[int, int, int, object, object]
+
+_W_TBL_GRID = qn("w:tblGrid")
 
 
 class Table(StoryChild):
@@ -101,6 +112,44 @@ class Table(StoryChild):
             except ValueError:
                 continue
         return cells
+
+    def _all_column_cells(self) -> dict[int, tuple[_Cell, ...]]:
+        """Return the cells occupying each present layout-grid column."""
+        columns_by_idx: dict[int, list[_Cell]] = {}
+        cell_cache: dict[CT_Tc, _Cell] = {}
+        prev_row_layout: list[tuple[int, CT_Tc, int]] | None = None
+        for tr in self._tbl.tr_lst:
+            tcs = tr.tc_lst
+            above_by_offset: dict[int, tuple[CT_Tc, int]] | None = None
+            row_layout: list[tuple[int, CT_Tc, int]] = []
+            current_offset = tr.grid_before
+            for tc in tcs:
+                vmerge, span = tc._tc_pr_vmerge_and_span()
+                row_layout.append((current_offset, tc, span))
+                if vmerge == ST_Merge.CONTINUE and prev_row_layout is not None:
+                    if above_by_offset is None:
+                        above_by_offset = {
+                            offset: (above_tc, above_span)
+                            for offset, above_tc, above_span in prev_row_layout
+                        }
+                    above_info = above_by_offset.get(current_offset)
+                    if (
+                        above_info is not None
+                        and above_info[1] == span
+                        and above_info[0] in cell_cache
+                    ):
+                        cell_cache[tc] = cell_cache[above_info[0]]
+                cell = self._cell_for_tc(
+                    tc,
+                    cell_cache,
+                    grid_offset=current_offset,
+                    vmerge_span=(vmerge, span),
+                )
+                for col_offset in range(current_offset, current_offset + span):
+                    columns_by_idx.setdefault(col_offset, []).append(cell)
+                current_offset += span
+            prev_row_layout = row_layout
+        return {col_idx: tuple(col_cells) for col_idx, col_cells in columns_by_idx.items()}
 
     @lazyproperty
     def columns(self):
@@ -421,17 +470,61 @@ class _Cell(BlockItemContainer):
         self._tc.width = value
 
 
+@dataclass
+class _ColumnCellsCache:
+    token: TableCacheToken | None = None
+    columns_map: dict[int, tuple[_Cell, ...]] | None = None
+
+
+def _new_origin_map() -> dict[CT_Tc, tuple[CT_Tc, int]]:
+    return {}
+
+
+@dataclass
+class _OriginCache:
+    token: RowCacheToken | None = None
+    origins: dict[CT_Tc, tuple[CT_Tc, int]] = field(default_factory=_new_origin_map)
+
+
+def _column_cache_token_for_tbl(tbl: CT_Tbl) -> TableCacheToken:
+    tblGrid = tbl.find(_W_TBL_GRID)
+    if tblGrid is None:
+        raise ValueError("w:tblGrid element is required")
+    return _tbl_cache_token(tbl, cast("CT_TblGrid", tblGrid))
+
+
+def _row_cache_token_for_tbl(tbl: CT_Tbl) -> RowCacheToken:
+    return _row_cache_token(tbl)
+
+
 class _Column(Parented):
     """Table column."""
 
-    def __init__(self, gridCol: CT_TblGridCol, parent: TableParent):
+    def __init__(
+        self,
+        gridCol: CT_TblGridCol,
+        parent: TableParent,
+        col_idx: int | None = None,
+        column_cells_box: _ColumnCellsCache | None = None,
+    ):
         self._parent = parent
         self._gridCol = gridCol
+        self._col_idx = col_idx
+        self._column_cells_box = column_cells_box
 
     @property
     def cells(self) -> tuple[_Cell, ...]:
         """Sequence of |_Cell| instances corresponding to cells in this column."""
-        return tuple(self.table.column_cells(self.index))
+        col_idx = self.index
+        table = self.table
+        cache = self._column_cells_box
+        if cache is None:
+            return tuple(table.column_cells(col_idx))
+        token = _column_cache_token_for_tbl(table._tbl)
+        if cache.token != token or cache.columns_map is None:
+            cache.columns_map = table._all_column_cells()
+            cache.token = token
+        return cache.columns_map.get(col_idx, ())
 
     @property
     def table(self) -> Table:
@@ -450,7 +543,7 @@ class _Column(Parented):
     @property
     def index(self) -> int:
         """Index of this column in its table, starting from zero."""
-        return self._gridCol.gridCol_idx
+        return self._col_idx if self._col_idx is not None else self._gridCol.gridCol_idx
 
     @property
     def _index(self):
@@ -469,16 +562,19 @@ class _Columns(Parented):
 
     def __getitem__(self, idx: int):
         """Provide indexed access, e.g. 'columns[0]'."""
+        gridCols = self._gridCol_lst
         try:
-            gridCol = self._gridCol_lst[idx]
+            gridCol = gridCols[idx]
         except IndexError:
             msg = "column index [%d] is out of range" % idx
             raise IndexError(msg)
-        return _Column(gridCol, self)
+        resolved_idx = idx if idx >= 0 else len(gridCols) + idx
+        return _Column(gridCol, self, resolved_idx)
 
     def __iter__(self):
-        for gridCol in self._gridCol_lst:
-            yield _Column(gridCol, self)
+        column_cells_box = _ColumnCellsCache(_column_cache_token_for_tbl(self._tbl))
+        for idx, gridCol in enumerate(self._gridCol_lst):
+            yield _Column(gridCol, self, idx, column_cells_box)
 
     def __len__(self):
         return len(self._gridCol_lst)
@@ -503,7 +599,7 @@ class _Row(Parented):
         self,
         tr: CT_Row,
         parent: TableParent,
-        origin_cache: dict[CT_Tc, tuple[CT_Tc, int]] | None = None,
+        origin_cache: _OriginCache | None = None,
     ):
         self._parent = parent
         self._tr = self._element = tr
@@ -527,7 +623,15 @@ class _Row(Parented):
         table = self.table
         cells: list[_Cell] = []
         current_offset = self._tr.grid_before
-        origin_cache = self._origin_cache
+        origin_cache_box = self._origin_cache
+        if origin_cache_box is None:
+            origin_cache = None
+        else:
+            token = _row_cache_token_for_tbl(table._tbl)
+            if token != origin_cache_box.token:
+                origin_cache_box.origins.clear()
+                origin_cache_box.token = token
+            origin_cache = origin_cache_box.origins
         tcs = self._tr.tc_lst
         above_by_offset: dict[int, tuple[CT_Tc, int]] | None = None
         for tc in tcs:
@@ -683,12 +787,12 @@ class _Rows(Parented):
         """Provide indexed access, (e.g. `rows[0]` or `rows[1:3]`)"""
         trs = self._tbl.tr_lst
         if isinstance(idx, slice):
-            origin_cache: dict[CT_Tc, tuple[CT_Tc, int]] = {}
+            origin_cache = _OriginCache(_row_cache_token_for_tbl(self._tbl))
             return [_Row(tr, self, origin_cache) for tr in trs[idx]]
         return _Row(trs[idx], self)
 
     def __iter__(self):
-        origin_cache: dict[CT_Tc, tuple[CT_Tc, int]] = {}
+        origin_cache = _OriginCache(_row_cache_token_for_tbl(self._tbl))
         return (_Row(tr, self, origin_cache) for tr in self._tbl.tr_lst)
 
     def __len__(self):

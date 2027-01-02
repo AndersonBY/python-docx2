@@ -18,6 +18,7 @@ if TYPE_CHECKING:
 element_class_lookup = etree.ElementNamespaceClassLookup()
 oxml_parser = etree.XMLParser(remove_blank_text=True, resolve_entities=False)
 oxml_parser.set_element_class_lookup(element_class_lookup)
+_TAG_CACHE: dict[str, tuple[str, Dict[str, str]]] = {}
 
 
 def parse_xml(xml: str | bytes) -> "BaseOxmlElement":
@@ -56,7 +57,14 @@ def OxmlElement(
     `nsdecls` is not provided, a single namespace declaration is added based on the
     prefix on `nsptag_str`.
     """
-    nsptag = NamespacePrefixedTag(nsptag_str)
-    if nsdecls is None:
-        nsdecls = nsptag.nsmap
-    return oxml_parser.makeelement(nsptag.clark_name, attrib=attrs, nsmap=nsdecls)
+    cached = _TAG_CACHE.get(nsptag_str)
+    if cached is None:
+        nsptag = NamespacePrefixedTag(nsptag_str)
+        cached = (nsptag.clark_name, nsptag.nsmap)
+        _TAG_CACHE[nsptag_str] = cached
+    clark_name, default_nsdecls = cached
+    return oxml_parser.makeelement(
+        clark_name,
+        attrib=None if attrs is None else dict(attrs),
+        nsmap=default_nsdecls if nsdecls is None else dict(nsdecls),
+    )

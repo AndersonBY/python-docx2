@@ -67,21 +67,34 @@ class PackageReader:
         """Generate a 4-tuple `(partname, blob, reltype, srels)` for each of the parts
         in `phys_reader` by walking the relationship graph rooted at srels."""
         if visited_partnames is None:
-            visited_partnames = []
-        for srel in srels:
-            if srel.is_external:
-                continue
-            partname = srel.target_partname
-            if partname in visited_partnames:
-                continue
-            visited_partnames.append(partname)
-            reltype = srel.reltype
-            part_srels = PackageReader._srels_for(phys_reader, partname)
-            blob = phys_reader.blob_for(partname)
-            yield (partname, blob, reltype, part_srels)
-            next_walker = PackageReader._walk_phys_parts(phys_reader, part_srels, visited_partnames)
-            for partname, blob, reltype, srels in next_walker:
-                yield (partname, blob, reltype, srels)
+            visited = set()
+            visited_list = None
+        elif isinstance(visited_partnames, set):
+            visited = visited_partnames
+            visited_list = None
+        elif isinstance(visited_partnames, list):
+            visited = set(visited_partnames)
+            visited_list = visited_partnames
+        else:
+            raise TypeError("visited_partnames must be None, a set, or a list")
+
+        def walk(current_srels):
+            for srel in current_srels:
+                if srel.is_external:
+                    continue
+                partname = srel.target_partname
+                if partname in visited:
+                    continue
+                visited.add(partname)
+                if visited_list is not None:
+                    visited_list.append(partname)
+                reltype = srel.reltype
+                part_srels = PackageReader._srels_for(phys_reader, partname)
+                blob = phys_reader.blob_for(partname)
+                yield (partname, blob, reltype, part_srels)
+                yield from walk(part_srels)
+
+        yield from walk(srels)
 
 
 class _ContentTypeMap:

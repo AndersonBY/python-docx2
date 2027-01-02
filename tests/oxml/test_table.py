@@ -7,6 +7,7 @@ from __future__ import annotations
 from typing import cast
 
 import pytest
+from lxml import etree
 
 from docx.exceptions import InvalidSpanError
 from docx.oxml.exceptions import InvalidXmlError
@@ -357,6 +358,23 @@ class DescribeCT_Tc:
     def it_knows_its_inner_content_block_item_elements(self):
         tc = cast(CT_Tc, element("w:tc/(w:p,w:tbl,w:p)"))
         assert [type(e) for e in tc.inner_content_elements] == [CT_P, CT_Tbl, CT_P]
+
+    def it_preserves_comments_and_processing_instructions_when_clearing_content(self):
+        tc = cast(
+            CT_Tc,
+            parse_xml(
+                '<w:tc xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                "<w:tcPr/><!-- comment --><?instruction data?><w:p/><w:tbl/></w:tc>"
+            ),
+        )
+
+        tc.clear_content()
+
+        assert [child.tag for child in tc] == [
+            tc.tcPr.tag,
+            etree.Comment,
+            etree.ProcessingInstruction,
+        ]
 
     @pytest.mark.parametrize(
         ("tr_cxml", "tc_idx", "grid_width", "expected_cxml"),
