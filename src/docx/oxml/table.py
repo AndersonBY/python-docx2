@@ -16,6 +16,7 @@ from docx.oxml.simpletypes import (
     ST_TwipsMeasure,
     XsdInt,
 )
+from docx.oxml.text._scan import tc_text
 from docx.oxml.text.paragraph import CT_P
 from docx.oxml.xmlchemy import (
     BaseOxmlElement,
@@ -546,6 +547,11 @@ class CT_Tc(BaseOxmlElement):
         to how a slice of the cell's columns would be specified.
         """
         return self.grid_offset + self.grid_span
+
+    @property
+    def text(self) -> str:  # pyright: ignore[reportIncompatibleMethodOverride]
+        """The semantic text of direct paragraph children of this cell."""
+        return tc_text(self)
 
     @property
     def top(self) -> int:

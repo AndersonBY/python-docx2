@@ -6,12 +6,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Callable, List, cast
 
-from docx.oxml.ns import qn
 from docx.oxml.parser import OxmlElement
+from docx.oxml.text._scan import paragraph_text
 from docx.oxml.xmlchemy import BaseOxmlElement, ZeroOrMore, ZeroOrOne
-
-_W_R = qn("w:r")
-_W_HYPERLINK = qn("w:hyperlink")
 
 if TYPE_CHECKING:
     from docx.enum.text import WD_PARAGRAPH_ALIGNMENT
@@ -105,21 +102,14 @@ class CT_P(BaseOxmlElement):
         pPr.style = style
 
     @property
-    def text(self):  # pyright: ignore[reportIncompatibleMethodOverride]
+    def text(self) -> str:  # pyright: ignore[reportIncompatibleMethodOverride]
         """The textual content of this paragraph.
 
         Inner-content child elements like `w:r` and `w:hyperlink` are translated to
         their text equivalent.
         """
 
-        def iter_text(element: BaseOxmlElement):
-            for child in element:
-                if child.tag in (_W_R, _W_HYPERLINK):
-                    yield child.text
-                elif child.tag != qn("w:pPr"):
-                    yield from iter_text(child)
-
-        return "".join(iter_text(self))
+        return paragraph_text(self)
 
     def _insert_pPr(self, pPr: CT_PPr) -> CT_PPr:
         self.insert(0, pPr)

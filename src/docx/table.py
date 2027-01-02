@@ -289,7 +289,7 @@ class _Cell(BlockItemContainer):
         Assigning a string to this property replaces all existing content with a single
         paragraph containing the assigned text in a single run.
         """
-        return "\n".join(p.text for p in self.paragraphs)
+        return self._tc.text
 
     @text.setter
     def text(self, text: str):

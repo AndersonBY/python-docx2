@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+from io import BytesIO
 from typing import cast
 
 import pytest
@@ -370,12 +371,37 @@ class Describe_Cell:
             ('w:tc/(w:p/w:r/w:t"foo",w:p/w:r/w:t"bar")', "foo\nbar"),
             ('w:tc/(w:tcPr,w:p/w:r/w:t"foobar")', "foobar"),
             ('w:tc/w:p/w:r/(w:t"fo",w:tab,w:t"ob",w:br,w:t"ar",w:br)', "fo\tob\nar\n"),
+            (
+                'w:tc/(w:p/w:r/w:t"outer",w:tbl/w:tr/w:tc/w:p/w:r/w:t"inner",w:p/w:r/w:t"tail")',
+                "outer\ntail",
+            ),
+            (
+                'w:tc/w:p/(w:hyperlink/w:r/w:t"link",w:ins/w:r/w:t"insert",'
+                'w:del/w:r/w:delText"deleted",w:sdt/w:sdtContent/w:r/w:t"sdt",'
+                'w:r/(w:sym{w:char=f0dc},w:tab,w:br))',
+                "linkinsertsdt\uf0dc\t\n",
+            ),
         ],
     )
     def it_knows_what_text_it_contains(self, tc_cxml: str, expected_text: str, parent_: Mock):
         cell = _Cell(cast(CT_Tc, element(tc_cxml)), parent_)
         text = cell.text
         assert text == expected_text
+
+    def it_matches_paragraph_text_when_block_wrappers_are_present(self, parent_: Mock):
+        cell = _Cell(
+            cast(
+                CT_Tc,
+                element(
+                    'w:tc/(w:p/w:r/w:t"direct",w:ins/w:p/w:r/w:t"inserted",'
+                    'w:sdt/w:sdtContent/w:p/w:r/w:t"sdt",w:customXml/w:p/w:r/w:t"custom")'
+                ),
+            ),
+            parent_,
+        )
+
+        assert cell.text == "\n".join(p.text for p in cell.paragraphs)
+        assert cell.text == "direct"
 
     @pytest.mark.parametrize(
         ("tc_cxml", "new_text", "expected_cxml"),
@@ -399,6 +425,31 @@ class Describe_Cell:
         cell = _Cell(cast(CT_Tc, element(tc_cxml)), parent_)
         cell.text = new_text
         assert cell._tc.xml == xml(expected_cxml)
+
+    def it_reads_nested_table_cells_independently(self):
+        document = DocumentFactoryFn()
+        outer = document.add_table(rows=1, cols=1).cell(0, 0)
+        outer.text = "outer"
+        nested = outer.add_table(rows=1, cols=1)
+        nested.cell(0, 0).text = "inner"
+
+        assert outer.text == "outer\n"
+        assert nested.cell(0, 0).text == "inner"
+        assert outer.text == "\n".join(p.text for p in outer.paragraphs)
+
+    def it_round_trips_replaced_cell_text_through_a_saved_document(self):
+        document = DocumentFactoryFn()
+        cell = document.add_table(rows=1, cols=1).cell(0, 0)
+        cell.add_table(rows=1, cols=1).cell(0, 0).text = "nested"
+
+        cell.text = "a\tb\nc\rd"
+        stream = BytesIO()
+        document.save(stream)
+        stream.seek(0)
+
+        reloaded = DocumentFactoryFn(stream)
+
+        assert reloaded.tables[0].cell(0, 0).text == "a\tb\nc\nd"
 
     @pytest.mark.parametrize(
         ("tc_cxml", "expected_value"),

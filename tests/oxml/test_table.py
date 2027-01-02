@@ -45,6 +45,42 @@ class DescribeCT_Tc:
     """Unit-test suite for `docx.oxml.table.CT_Tc` objects."""
 
     @pytest.mark.parametrize(
+        ("tc_cxml", "expected_text"),
+        [
+            ("w:tc", ""),
+            ("w:tc/w:tcPr", ""),
+            ("w:tc/w:p", ""),
+            ("w:tc/(w:p,w:p)", "\n"),
+            (
+                'w:tc/(w:p/w:r/w:t"outer",w:tbl/w:tr/w:tc/w:p/w:r/w:t"inner",w:p/w:r/w:t"tail")',
+                "outer\ntail",
+            ),
+            (
+                'w:tc/w:p/(w:hyperlink/w:r/w:t"link",w:ins/w:r/w:t"insert",'
+                'w:del/w:r/w:delText"deleted",w:sdt/w:sdtContent/w:r/w:t"sdt",'
+                'w:r/(w:sym{w:char=f0dc},w:tab,w:br))',
+                "linkinsertsdt\uf0dc\t\n",
+            ),
+        ],
+    )
+    def it_scans_only_direct_paragraph_children(self, tc_cxml: str, expected_text: str):
+        tc = cast(CT_Tc, element(tc_cxml))
+
+        assert tc.text == expected_text
+
+    def it_matches_the_text_of_its_direct_paragraphs_when_block_wrappers_are_present(self):
+        tc = cast(
+            CT_Tc,
+            element(
+                'w:tc/(w:p/w:r/w:t"direct",w:ins/w:p/w:r/w:t"inserted",'
+                'w:sdt/w:sdtContent/w:p/w:r/w:t"sdt",w:customXml/w:p/w:r/w:t"custom")'
+            ),
+        )
+
+        assert tc.text == "\n".join(p.text for p in tc.p_lst)
+        assert tc.text == "direct"
+
+    @pytest.mark.parametrize(
         ("tr_cxml", "tc_idx", "expected_value"),
         [
             ("w:tr/(w:tc/w:p,w:tc/w:p)", 0, 0),

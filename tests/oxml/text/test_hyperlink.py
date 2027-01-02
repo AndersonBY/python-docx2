@@ -43,3 +43,22 @@ class DescribeCT_Hyperlink:
         assert [type(r) for r in rs] == [CT_R, CT_R]
         assert rs[0].text == "blog"
         assert rs[1].text == " post"
+
+    def it_scans_tabs_breaks_and_symbols_in_direct_runs(self):
+        hyperlink = cast(
+            CT_Hyperlink,
+            element('w:hyperlink/(w:proofErr,w:r/(w:t"a",w:tab,w:br),w:r/w:sym{w:char=F0DC})'),
+        )
+
+        assert hyperlink.text == "a\t\n\uf0dc"
+
+    def it_ignores_runs_wrapped_in_non_direct_children(self):
+        hyperlink = cast(
+            CT_Hyperlink,
+            element(
+                'w:hyperlink/(w:r/w:t"direct",w:ins/w:r/w:t"inserted",'
+                'w:del/w:r/w:delText"deleted",w:r/w:t"tail")'
+            ),
+        )
+
+        assert hyperlink.text == "directtail"
