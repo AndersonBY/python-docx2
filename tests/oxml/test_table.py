@@ -48,6 +48,22 @@ class DescribeCT_Tc:
     """Unit-test suite for `docx.oxml.table.CT_Tc` objects."""
 
     @pytest.mark.parametrize(
+        ("width_twips", "expected_cxml"),
+        [
+            (None, "w:tc/w:p"),
+            (0, "w:tc/(w:tcPr/w:tcW{w:type=dxa,w:w=0},w:p)"),
+            (-720, "w:tc/(w:tcPr/w:tcW{w:type=dxa,w:w=-720},w:p)"),
+            (720, "w:tc/(w:tcPr/w:tcW{w:type=dxa,w:w=720},w:p)"),
+        ],
+    )
+    def it_constructs_cells_without_xml_parsing(
+        self, width_twips: int | None, expected_cxml: str
+    ):
+        tc = CT_Tc.new() if width_twips is None else CT_Tc._new_with_width_twips(width_twips)
+
+        assert tc.xml == xml(expected_cxml)
+
+    @pytest.mark.parametrize(
         ("tc_cxml", "expected_text"),
         [
             ("w:tc", ""),

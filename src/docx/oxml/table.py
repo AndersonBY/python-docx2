@@ -11,7 +11,7 @@ from lxml.etree import _Element  # pyright: ignore[reportPrivateUsage]
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_ROW_HEIGHT_RULE, WD_TABLE_DIRECTION
 from docx.exceptions import InvalidSpanError
 from docx.oxml.ns import nsdecls, qn
-from docx.oxml.parser import parse_xml
+from docx.oxml.parser import OxmlElement, parse_xml
 from docx.oxml.shared import CT_DecimalNumber
 from docx.oxml.simpletypes import (
     ST_Merge,
@@ -40,6 +40,8 @@ _W_TBL_GRID = qn("w:tblGrid")
 _W_TC = qn("w:tc")
 _W_TR = qn("w:tr")
 _W_VMERGE = qn("w:vMerge")
+_W_TYPE = qn("w:type")
+_W_W = qn("w:w")
 
 _table_mutation_epoch = 0
 
@@ -107,6 +109,12 @@ class CT_Row(BaseOxmlElement):
 
     def _insert_tc(self, tc: CT_Tc) -> CT_Tc:
         self.insert_element_before(tc)
+        _bump_table_mutation_epoch()
+        return tc
+
+    def _add_tc_with_width_twips(self, width_twips: int | None) -> CT_Tc:
+        tc = CT_Tc._new_with_width_twips(width_twips)  # pyright: ignore[reportPrivateUsage]
+        self.append(tc)
         _bump_table_mutation_epoch()
         return tc
 
@@ -328,11 +336,11 @@ class CT_Tbl(BaseOxmlElement):
 
     @classmethod
     def _tblGrid_xml(cls, col_count: int, col_width: Length) -> str:
-        xml = "  <w:tblGrid>\n"
-        for _ in range(col_count):
-            xml += '    <w:gridCol w:w="%d"/>\n' % col_width.twips
-        xml += "  </w:tblGrid>\n"
-        return xml
+        return (
+            f"  <w:tblGrid>\n"
+            f"{'    <w:gridCol w:w=\"%d\"/>\n' % col_width.twips * col_count}"
+            f"  </w:tblGrid>\n"
+        )
 
     @classmethod
     def _trs_xml(cls, row_count: int, col_count: int, col_width: Length) -> str:
@@ -635,7 +643,21 @@ class CT_Tc(BaseOxmlElement):
     @classmethod
     def new(cls) -> CT_Tc:
         """A new `w:tc` element, containing an empty paragraph as the required EG_BlockLevelElt."""
-        return cast(CT_Tc, parse_xml("<w:tc %s><w:p/></w:tc>" % nsdecls("w")))
+        tc = cast(CT_Tc, OxmlElement("w:tc"))
+        tc.append(OxmlElement("w:p"))
+        return tc
+
+    @classmethod
+    def _new_with_width_twips(cls, width_twips: int | None) -> CT_Tc:
+        tc = cast(CT_Tc, OxmlElement("w:tc"))
+        if width_twips is not None:
+            tcPr = OxmlElement("w:tcPr")
+            tcPr.append(
+                OxmlElement("w:tcW", attrs={_W_TYPE: "dxa", _W_W: str(width_twips)})
+            )
+            tc.append(tcPr)
+        tc.append(OxmlElement("w:p"))
+        return tc
 
     @property
     def right(self) -> int:

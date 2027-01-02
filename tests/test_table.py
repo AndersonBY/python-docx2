@@ -59,6 +59,46 @@ class DescribeTable:
         assert column._gridCol is table._tbl.tblGrid.gridCol_lst[-1]
         assert column._parent is table
 
+    def it_adds_row_cells_with_and_without_grid_widths(self, document_: Mock):
+        tbl = cast(
+            CT_Tbl,
+            element("w:tbl/(w:tblPr,w:tblGrid/(w:gridCol,w:gridCol{w:w=720}),w:tr)"),
+        )
+        table = Table(tbl, document_)
+
+        row = table.add_row()
+
+        assert row._tr.tc_lst[0].tcPr is None
+        assert row._tr.tc_lst[1].width.twips == 720
+        assert row._tr.xml == xml(
+            "w:tr/(w:tc/w:p,w:tc/(w:tcPr/w:tcW{w:type=dxa,w:w=720},w:p))"
+        )
+
+    def it_invalidates_existing_row_and_column_views_after_adding_a_column(
+        self, document_: Mock
+    ):
+        table = Table(CT_Tbl.new_tbl(rows=1, cols=2, width=Inches(2)), document_)
+        rows = list(table.rows)
+        columns = list(table.columns)
+
+        table.add_column(Inches(1))
+
+        assert len(rows[0].cells) == 3
+        assert len(columns) == 2
+        assert len(list(table.columns)) == 3
+
+    def it_invalidates_row_and_column_cell_views_after_adding_a_cell(
+        self, document_: Mock
+    ):
+        table = Table(CT_Tbl.new_tbl(rows=1, cols=2, width=Inches(2)), document_)
+        rows = list(table.rows)
+        columns = list(table.columns)
+
+        table._tbl.tr_lst[0].add_tc()
+
+        assert len(rows[0].cells) == 3
+        assert len(columns[0].cells) == 1
+
     def it_provides_access_to_a_cell_by_row_and_col_indices(self, table: Table):
         for row_idx in range(2):
             for col_idx in range(2):

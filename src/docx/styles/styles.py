@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from warnings import warn
 
 from docx.enum.style import WD_STYLE_TYPE
@@ -19,16 +20,20 @@ class Styles(ElementProxy):
     and dictionary-style access by style name.
     """
 
+    _element: CT_Styles
+
     def __init__(self, styles: CT_Styles):
         super().__init__(styles)
         self._element = styles
 
-    def __contains__(self, name):
+    def __contains__(self, name: object) -> bool:
         """Enables `in` operator on style name."""
+        if not isinstance(name, str):
+            return False
         internal_name = BabelFish.ui2internal(name)
-        return any(style.name_val == internal_name for style in self._element.style_lst)
+        return self._element.get_by_name(internal_name) is not None
 
-    def __getitem__(self, key: str):
+    def __getitem__(self, key: str) -> BaseStyle:
         """Enables dictionary-style access by UI name.
 
         Lookup by style id is deprecated, triggers a warning, and will be removed in a
@@ -46,13 +51,15 @@ class Styles(ElementProxy):
 
         raise KeyError("no style with name '%s'" % key)
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[BaseStyle]:
         return (StyleFactory(style) for style in self._element.style_lst)
 
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self._element.style_lst)
 
-    def add_style(self, name, style_type, builtin=False):
+    def add_style(
+        self, name: str, style_type: WD_STYLE_TYPE, builtin: bool = False
+    ) -> BaseStyle:
         """Return a newly added style object of `style_type` and identified by `name`.
 
         A builtin style can be defined by passing True for the optional `builtin`
@@ -64,7 +71,7 @@ class Styles(ElementProxy):
         style = self._element.add_style_of_type(style_name, style_type, builtin)
         return StyleFactory(style)
 
-    def default(self, style_type: WD_STYLE_TYPE):
+    def default(self, style_type: WD_STYLE_TYPE) -> BaseStyle | None:
         """Return the default style for `style_type` or |None| if no default is defined
         for that type (not common)."""
         style = self._element.default_for(style_type)
@@ -72,7 +79,9 @@ class Styles(ElementProxy):
             return None
         return StyleFactory(style)
 
-    def get_by_id(self, style_id: str | None, style_type: WD_STYLE_TYPE):
+    def get_by_id(
+        self, style_id: str | None, style_type: WD_STYLE_TYPE
+    ) -> BaseStyle | None:
         """Return the style of `style_type` matching `style_id`.
 
         Returns the default for `style_type` if `style_id` is not found or is |None|, or
@@ -82,7 +91,9 @@ class Styles(ElementProxy):
             return self.default(style_type)
         return self._get_by_id(style_id, style_type)
 
-    def get_style_id(self, style_or_name, style_type):
+    def get_style_id(
+        self, style_or_name: str | BaseStyle | None, style_type: WD_STYLE_TYPE
+    ) -> str | None:
         """Return the id of the style corresponding to `style_or_name`, or |None| if
         `style_or_name` is |None|.
 
@@ -98,13 +109,15 @@ class Styles(ElementProxy):
             return self._get_style_id_from_name(style_or_name, style_type)
 
     @property
-    def latent_styles(self):
+    def latent_styles(self) -> LatentStyles:
         """A |LatentStyles| object providing access to the default behaviors for latent
         styles and the collection of |_LatentStyle| objects that define overrides of
         those defaults for a particular named latent style."""
         return LatentStyles(self._element.get_or_add_latentStyles())
 
-    def _get_by_id(self, style_id: str | None, style_type: WD_STYLE_TYPE):
+    def _get_by_id(
+        self, style_id: str | None, style_type: WD_STYLE_TYPE
+    ) -> BaseStyle | None:
         """Return the style of `style_type` matching `style_id`.
 
         Returns the default for `style_type` if `style_id` is not found or if the style
@@ -115,7 +128,9 @@ class Styles(ElementProxy):
             return self.default(style_type)
         return StyleFactory(style)
 
-    def _get_style_id_from_name(self, style_name: str, style_type: WD_STYLE_TYPE) -> str | None:
+    def _get_style_id_from_name(
+        self, style_name: str, style_type: WD_STYLE_TYPE
+    ) -> str | None:
         """Return the id of the style of `style_type` corresponding to `style_name`.
 
         Returns |None| if that style is the default style for `style_type`. Raises

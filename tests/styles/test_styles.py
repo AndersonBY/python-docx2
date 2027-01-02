@@ -2,7 +2,7 @@
 
 import pytest
 
-from docx.enum.style import WD_STYLE_TYPE
+from docx.enum.style import WD_STYLE, WD_STYLE_TYPE
 from docx.oxml.styles import CT_Style, CT_Styles
 from docx.styles.latent import LatentStyles
 from docx.styles.style import BaseStyle
@@ -16,6 +16,14 @@ class DescribeStyles:
     def it_supports_the_in_operator_on_style_name(self, in_fixture):
         styles, name, expected_value = in_fixture
         assert (name in styles) is expected_value
+
+    def it_returns_false_for_non_string_membership_values(self):
+        styles = Styles(element("w:styles"))
+
+        assert WD_STYLE.BODY_TEXT not in styles
+        assert None not in styles
+        assert 42 not in styles
+        assert ("style",) not in styles
 
     def it_knows_its_length(self, len_fixture):
         styles, expected_value = len_fixture
@@ -60,6 +68,21 @@ class DescribeStyles:
         styles, name = add_raises_fixture
         with pytest.raises(ValueError, match="document already contains style 'Hea"):
             styles.add_style(name, None)
+
+    def it_updates_the_style_index_after_proxy_mutations(self):
+        styles = Styles(
+            element("w:styles/w:style{w:type=paragraph,w:styleId=Old}/w:name{w:val=Old}")
+        )
+        style = styles["Old"]
+
+        style.name = "Renamed"
+        style.style_id = "New"
+        assert "Renamed" in styles
+        assert "Old" not in styles
+        assert styles["Renamed"].style_id == "New"
+
+        style.delete()
+        assert "Renamed" not in styles
 
     def it_can_get_the_default_style_for_a_type(self, default_fixture):
         styles, style_type, StyleFactory_ = default_fixture[:3]
@@ -172,6 +195,7 @@ class DescribeStyles:
         styles = Styles(styles_elm_)
         _getitem_.return_value = None
         styles_elm_.add_style_of_type.return_value = style_elm_
+        styles_elm_.get_by_name.return_value = None
         StyleFactory_.return_value = style_
         return (
             styles,

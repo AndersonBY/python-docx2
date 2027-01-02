@@ -2,12 +2,19 @@
 
 from __future__ import annotations
 
-from typing import cast
+from typing import TYPE_CHECKING, cast
+
+from lxml.etree import QName
+
+if TYPE_CHECKING:
+    from lxml.etree import _Attrib  # pyright: ignore[reportPrivateUsage]
 
 from docx.oxml.ns import qn
 from docx.oxml.parser import OxmlElement
 from docx.oxml.simpletypes import ST_DecimalNumber, ST_OnOff, ST_String
 from docx.oxml.xmlchemy import BaseOxmlElement, OptionalAttribute, RequiredAttribute
+
+_W_NAME = qn("w:name")
 
 
 class CT_DecimalNumber(BaseOxmlElement):
@@ -43,6 +50,30 @@ class CT_String(BaseOxmlElement):
     """
 
     val: str = RequiredAttribute("w:val", ST_String)  # pyright: ignore[reportAssignmentType]
+
+    def set(
+        self, key: str | bytes | bytearray | QName, value: str | bytes | bytearray | QName
+    ) -> None:
+        if self.tag == _W_NAME:
+            from docx.oxml.styles import bump_styles_mutation_epoch
+
+            bump_styles_mutation_epoch()
+        super().set(key, value)
+
+    @property
+    def attrib(self) -> _Attrib:
+        attr = super().attrib
+        if self.tag == _W_NAME:
+            from docx.oxml.styles import (
+                bump_styles_mutation_epoch,
+                register_live_attrib,
+                register_styles_attrib_access,
+            )
+
+            bump_styles_mutation_epoch()
+            register_live_attrib(attr)
+            register_styles_attrib_access(self)
+        return attr
 
     @classmethod
     def new(cls, nsptagname: str, val: str):

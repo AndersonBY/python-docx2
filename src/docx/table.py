@@ -20,7 +20,7 @@ from docx.oxml.table import (
     _row_cache_token,
     _tbl_cache_token,
 )
-from docx.shared import Inches, Parented, StoryChild, lazyproperty
+from docx.shared import Emu, Inches, Parented, StoryChild, lazyproperty
 
 if TYPE_CHECKING:
     import docx.types as t
@@ -51,9 +51,9 @@ class Table(StoryChild):
         tblGrid = self._tbl.tblGrid
         gridCol = tblGrid.add_gridCol()
         gridCol.w = width
+        width_twips = Emu(width).twips
         for tr in self._tbl.tr_lst:
-            tc = tr.add_tc()
-            tc.width = width
+            tr._add_tc_with_width_twips(width_twips)
         return _Column(gridCol, self)
 
     def add_row(self):
@@ -61,9 +61,9 @@ class Table(StoryChild):
         tbl = self._tbl
         tr = tbl.add_tr()
         for gridCol in tbl.tblGrid.gridCol_lst:
-            tc = tr.add_tc()
-            if gridCol.w is not None:
-                tc.width = gridCol.w
+            width = gridCol.w
+            width_twips = None if width is None else Emu(width).twips
+            tr._add_tc_with_width_twips(width_twips)
         return _Row(tr, self)
 
     @property

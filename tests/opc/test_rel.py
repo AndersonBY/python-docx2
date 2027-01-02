@@ -104,6 +104,20 @@ class DescribeRelationships:
         part = rels.part_with_reltype(reltype)
         assert part is known_target_part
 
+    def it_reports_exact_errors_for_missing_and_duplicate_reltypes(self):
+        rels = Relationships(None)
+        with pytest.raises(KeyError) as exc_info:
+            rels._get_rel_of_type("missing")
+        assert exc_info.value.args[0] == "no relationship of type 'missing' in collection"
+
+        rels.add_relationship("duplicate", "target-1", "rId1")
+        rels.add_relationship("duplicate", "target-2", "rId2")
+        with pytest.raises(
+            ValueError, match=r"^multiple relationships of type 'duplicate' in collection$"
+        ) as exc_info:
+            rels._get_rel_of_type("duplicate")
+        assert str(exc_info.value) == "multiple relationships of type 'duplicate' in collection"
+
     def it_can_compose_rels_xml(self, rels, rels_elm):
         # exercise ---------------------
         rels.xml

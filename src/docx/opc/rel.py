@@ -65,7 +65,7 @@ class Relationships(Dict[str, "_Relationship"]):
         rels_elm = CT_Relationships.new()
         for rel in self.values():
             rels_elm.add_rel(rel.rId, rel.reltype, rel.target_ref, rel.is_external)
-        return rels_elm.xml
+        return cast(str, rels_elm.xml)
 
     def _get_matching(
         self, reltype: str, target: Part | str, is_external: bool = False
@@ -92,23 +92,27 @@ class Relationships(Dict[str, "_Relationship"]):
         Raises |KeyError| if no matching relationship is found. Raises |ValueError| if
         more than one matching relationship is found.
         """
-        matching = [rel for rel in self.values() if rel.reltype == reltype]
-        if len(matching) == 0:
+        matching: _Relationship | None = None
+        for rel in self.values():
+            if rel.reltype == reltype:
+                if matching is not None:
+                    tmpl = "multiple relationships of type '%s' in collection"
+                    raise ValueError(tmpl % reltype)
+                matching = rel
+        if matching is None:
             tmpl = "no relationship of type '%s' in collection"
             raise KeyError(tmpl % reltype)
-        if len(matching) > 1:
-            tmpl = "multiple relationships of type '%s' in collection"
-            raise ValueError(tmpl % reltype)
-        return matching[0]
+        return matching
 
     @property
-    def _next_rId(self) -> str:  # pyright: ignore[reportReturnType]
+    def _next_rId(self) -> str:
         """Next available rId in collection, starting from 'rId1' and making use of any
         gaps in numbering, e.g. 'rId2' for rIds ['rId1', 'rId3']."""
         for n in range(1, len(self) + 2):
             rId_candidate = "rId%d" % n  # like 'rId19'
             if rId_candidate not in self:
                 return rId_candidate
+        raise RuntimeError("unreachable")
 
 
 class _Relationship:
