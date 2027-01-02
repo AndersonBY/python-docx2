@@ -18,17 +18,13 @@ from docx.oxml.xmlchemy import (
 )
 from docx.shared import TextAccumulator
 
-_TEXT_CONTENT_TAGS = frozenset(
-    {
-        qn("w:br"),
-        qn("w:cr"),
-        qn("w:noBreakHyphen"),
-        qn("w:ptab"),
-        qn("w:sym"),
-        qn("w:t"),
-        qn("w:tab"),
-    }
-)
+_W_BR = qn("w:br")
+_W_CR = qn("w:cr")
+_W_NOBREAK_HYPHEN = qn("w:noBreakHyphen")
+_W_PTAB = qn("w:ptab")
+_W_SYM = qn("w:sym")
+_W_TAB = qn("w:tab")
+_W_T = qn("w:t")
 
 if TYPE_CHECKING:
     from docx.oxml.shape import CT_Anchor, CT_Inline
@@ -152,7 +148,22 @@ class CT_R(BaseOxmlElement):
         Inner-content child elements like `w:tab` are translated to their text
         equivalent.
         """
-        return "".join(str(child) for child in self if child.tag in _TEXT_CONTENT_TAGS)
+        text: List[str] = []
+        for child in self:
+            tag = child.tag
+            if tag == _W_T:
+                text.append(child.text or "")
+            elif tag in (_W_TAB, _W_PTAB):
+                text.append("\t")
+            elif tag == _W_CR:
+                text.append("\n")
+            elif tag == _W_NOBREAK_HYPHEN:
+                text.append("-")
+            elif tag == _W_BR:
+                text.append("\n" if cast(CT_Br, child).type == "textWrapping" else "")
+            elif tag == _W_SYM:
+                text.append(chr(int(cast(CT_Sym, child).char, 16)))
+        return "".join(text)
 
     @text.setter
     def text(self, text: str):  # pyright: ignore[reportIncompatibleMethodOverride]
